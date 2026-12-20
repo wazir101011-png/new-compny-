@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Center</title>
+<meta name="theme-color" content="#061a1c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2222%22%20width%3D%2264%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23f2c879%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2272%22%20width%3D%2228%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%234fd1c5%22%2F%3E%3C%2Fsvg%3E" id="favIcon">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2222%22%20width%3D%2264%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23f2c879%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2272%22%20width%3D%2228%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%234fd1c5%22%2F%3E%3C%2Fsvg%3E" id="touchIcon">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#070b10;
+  --bg2:#101822;
+  --card:#111923;
+  --input-bg:#182433;
+  --accent:#a3e635;
+  --accent2:#38bdf8;
+  --accent-soft:rgba(163,230,53,.18);
+  --accent-text:#d9f99d;
+  --gold-btn-text:#071202;
+  --border:rgba(255,255,255,.16);
+  --text:#f1f5f9;
+  --heading:#ffffff;
+  --muted:#94a3b8;
+  --sb-track:#0b1118;
+  --sb-thumb:#65a30d;
+}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:auto;scrollbar-color:var(--sb-thumb) var(--sb-track)}
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--sb-track);border-radius:8px;border:1px solid var(--border)}
+::-webkit-scrollbar-thumb{background:var(--sb-thumb);border-radius:8px;border:2px solid var(--sb-track)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+html[data-dir=rtl]{--d:rtl;--ta:right}
+html[data-dir=ltr]{--d:ltr;--ta:left}
+html,body{direction:ltr;min-height:100dvh;overflow-y:scroll}
+body{
+  font-family:'Poppins','Noto Nastaliq Urdu',sans-serif;
+  color:var(--text);
+  background:radial-gradient(ellipse at 20% 10%,var(--bg2),var(--bg1) 65%);
+  background-color:var(--bg1);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100dvh;padding:16px;
+}
+html[lang="ur"] body{font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;line-height:2}
+body::before,body::after{
+  content:"";position:fixed;border-radius:50%;filter:blur(90px);opacity:.25;z-index:0;pointer-events:none;
+}
+body::before{width:380px;height:380px;background:var(--accent2);top:-120px;left:-100px}
+body::after{width:340px;height:340px;background:var(--accent);bottom:-120px;right:-90px;opacity:.18}
+
+.scene{direction:var(--d);perspective:1100px;width:100%;max-width:410px;position:relative;z-index:1}
+.card{
+  background:var(--card);
+  color:var(--text);
+  border:1.5px solid var(--border);
+  border-radius:26px;
+  padding:32px 26px 28px;
+  box-shadow:0 24px 50px rgba(0,0,0,.35);
+  transform-style:preserve-3d;
+  transition:transform .15s ease-out, background .2s, color .2s;
+  text-align:center;
+  position:relative;
+}
+.hide{display:none!important}
+.logo-wrap{
+  width:116px;height:116px;margin:10px auto 16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--input-bg);
+  border:1.5px solid var(--accent);
+  box-shadow:0 14px 28px rgba(0,0,0,.25),0 0 0 6px var(--accent-soft);
+  transform:translateZ(50px);overflow:hidden;
+}
+.logo-wrap img{width:78%;height:78%;object-fit:contain;display:block}
+h1{font-size:24px;color:var(--heading);margin-bottom:4px;transform:translateZ(30px)}
+.sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.field{position:relative;margin-bottom:14px;transform:translateZ(20px)}
+.field input{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1.5px solid var(--border);background:var(--input-bg);
+  color:var(--text);font-size:15.5px;outline:none;font-family:inherit;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+button.login{
+  width:100%;margin-top:8px;padding:13px;border:0;border-radius:14px;cursor:pointer;
+  font-size:17px;font-weight:700;font-family:inherit;color:var(--gold-btn-text);
+  background:var(--accent);
+  box-shadow:0 10px 22px var(--accent-soft);
+  transform:translateZ(30px);transition:transform .15s, filter .2s;
+}
+button.login:hover{filter:brightness(1.07)}
+button.login:active{transform:translateZ(30px) scale(.98)}
+button.login:disabled{opacity:.6;cursor:wait}
+.msg{min-height:24px;margin-top:12px;font-size:14px;color:#ef4444}
+.install{
+  display:none;margin-top:10px;background:none;border:1px dashed var(--border);
+  color:var(--text);padding:8px 14px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px
+}
+
+@media (max-width:480px){
+  .card{padding:26px 18px 22px;border-radius:22px}
+  .logo-wrap{width:100px;height:100px}
+}
+@media (min-width:1024px){
+  .scene{max-width:430px}
+}
+</style>
+<script>
+/* ====== لوگو کنکشن اور آٹو فال بیک ====== */
+const LOGO_PATHS = [
+  "./logo.webp",
+  "logo.png",
+  "./Logo.png",
+  "./LOGO.PNG",
+  "./logo.PNG",
+  "./logo.png.png",
+  "./logo.png.jpg",
+  "./logo.png.jpeg",
+  "./logo.jpg",
+  "./logo.jpeg",
+  "./logo.webp",
+  "./images/logo.png",
+  "./assets/logo.png",
+  "/logo.png"
+];
+const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<rect x="18" y="22" width="64" height="44" rx="8" fill="none" stroke="#f2c879" stroke-width="6"/>' +
+  '<rect x="36" y="72" width="28" height="6" rx="3" fill="#4fd1c5"/></svg>'
+);
+function initLogo() {
+  const img = document.getElementById("logoImg");
+  if (!img) return;
+  if (location.protocol === "blob:" || location.hostname.endsWith(".goog") || location.protocol === "about:") {
+    img.src = FALLBACK_LOGO_SVG;
+    return;
+  }
+  let idx = 0;
+  const tryNext = () => {
+    if (idx >= LOGO_PATHS.length) {
+      img.src = FALLBACK_LOGO_SVG;
+      return;
+    }
+    const candidate = LOGO_PATHS[idx++];
+    const probe = new Image();
+    probe.onload = () => {
+      img.src = candidate;
+      const fav = document.getElementById("favIcon");
+      const touch = document.getElementById("touchIcon");
+      if (fav) fav.href = candidate;
+      if (touch) touch.href = candidate;
+    };
+    probe.onerror = tryNext;
+    probe.src = candidate;
+  };
+  tryNext();
+}
+</script>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="card" id="card">
+
+    <div class="logo-wrap">
+      <!-- اپنا لوگو اسی فولڈر میں logo.png نام سے رکھیں -->
+      <img id="logoImg" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2222%22%20width%3D%2264%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23f2c879%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2272%22%20width%3D%2228%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%234fd1c5%22%2F%3E%3C%2Fsvg%3E" alt="Logo">
+    </div>
+
+    <h1 data-i18n="title">کمپیوٹر سینٹر</h1>
+    <p class="sub" data-i18n="sub">لاگ اِن کریں</p>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <input id="username" name="username" type="text" autocomplete="username"
+               data-i18n-ph="user" placeholder="یوزر نیم" required dir="auto">
+      </div>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               data-i18n-ph="pass" placeholder="پاس ورڈ" required dir="auto">
+      </div>
+      <button class="login" id="loginBtn" type="submit" data-i18n="login">لاگ اِن</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <button class="install" id="installBtn" type="button" data-i18n="install">ایپ انسٹال کریں</button>
+  </div>
+</div>
+
+<script>
+/* ====== سیٹنگز ======
+   بیک اینڈ (Node.js) جب Render/Railway وغیرہ پر ہوسٹ ہو جائے تو اس کا ایڈریس یہاں لگائیں */
+const API_URL = "http://localhost:3000";
+/* ٹیسٹ موڈ: true ہو تو بیک اینڈ کے بغیر صرف یوزر نیم admin اور پاس ورڈ admin123 چلے گا۔
+   بیک اینڈ تیار ہونے پر اسے false کر دیں */
+const DEMO_MODE = true;
+
+/* ====== اردو / انگریزی ====== */
+const T = {
+  ur:{title:"کمپیوٹر سینٹر",sub:"لاگ اِن کریں",user:"یوزر نیم",pass:"پاس ورڈ",login:"لاگ اِن",
+      install:"ایپ انسٹال کریں",wait:"براہِ کرم انتظار کریں...",bad:"یوزر نیم یا پاس ورڈ غلط ہے",
+      net:"سرور سے رابطہ نہیں ہو سکا",btn:"English",th0:"ڈارک گرین",th1:"سفید لائٹ",th2:"رائل بلیو",th3:"کریم گولڈ"},
+  en:{title:"Computer Center",sub:"Please sign in",user:"Username",pass:"Password",login:"Login",
+      install:"Install App",wait:"Please wait...",bad:"Wrong username or password",
+      net:"Could not reach the server",btn:"اردو",th0:"Dark Green",th1:"White Light",th2:"Royal Blue",th3:"Cream Gold"}
+};
+let lang = "ur";
+try { lang = localStorage.getItem("lang") || "ur"; } catch(e) {}
+function applyLang(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = "ltr";
+  document.documentElement.setAttribute("data-dir", lang==="ur" ? "rtl" : "ltr");
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t[e.dataset.i18nPh]);
+}
+
+const PAL=[
+  {
+    bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",
+    stage:"#0b1118",input:"#182433",btn:"#1a2636",
+    node1:"#18293b",node2:"#111e2c",nodeOn1:"#1e3a24",nodeOn2:"#142818",
+    text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",
+    gold:"#a3e635",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",
+    line:"rgba(255,255,255,.15)",sbTrack:"#0b1118",sbThumb:"#65a30d",sw:"#111923",mode:"dark"
+  },
+  {
+    bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",
+    stage:"#e2e8f0",input:"#f1f5f9",btn:"#e2e8f0",
+    node1:"#ffffff",node2:"#e2e8f0",nodeOn1:"#dcfce7",nodeOn2:"#bbf7d0",
+    text:"#0f172a",heading:"#020617",muted:"#475569",
+    gold:"#15803d",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",
+    line:"rgba(15,23,42,.18)",sbTrack:"#cbd5e1",sbThumb:"#334155",sw:"#ffffff",mode:"light"
+  },
+  {
+    bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",
+    stage:"#091933",input:"#173564",btn:"#1b3d73",
+    node1:"#15315c",node2:"#0e2445",nodeOn1:"#0c4a6e",nodeOn2:"#083344",
+    text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",
+    gold:"#38bdf8",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",
+    line:"rgba(147,197,253,.22)",sbTrack:"#071326",sbThumb:"#38bdf8",sw:"#1d4ed8",mode:"dark"
+  },
+  {
+    bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",
+    stage:"#e6dec8",input:"#f3ece0",btn:"#e8dfd1",
+    node1:"#fffdf9",node2:"#efe5d4",nodeOn1:"#fef3c7",nodeOn2:"#fde68a",
+    text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",
+    gold:"#b45309",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",
+    line:"rgba(120,53,15,.22)",sbTrack:"#dcd0be",sbThumb:"#78350f",sw:"#f59e0b",mode:"light"
+  }
+];
+let pal = 0;
+try { pal = +localStorage.getItem("pal") || 0; } catch(e) {}
+if (pal < 0 || pal >= PAL.length) pal = 0;
+function applyPal() {
+  const p = PAL[pal], r = document.documentElement.style;
+  r.setProperty("--bg1", p.bg1);
+  r.setProperty("--bg2", p.bg2);
+  r.setProperty("--card", p.card);
+  r.setProperty("--input-bg", p.input);
+  r.setProperty("--accent", p.gold);
+  r.setProperty("--accent2", p.lime);
+  r.setProperty("--accent-soft", p.accentSoft);
+  r.setProperty("--accent-text", p.accentText);
+  r.setProperty("--gold-btn-text", p.goldBtnText);
+  r.setProperty("--border", p.line);
+  r.setProperty("--text", p.text);
+  r.setProperty("--heading", p.heading);
+  r.setProperty("--muted", p.muted);
+  r.setProperty("--sb-track", p.sbTrack);
+  r.setProperty("--sb-thumb", p.sbThumb);
+}
+/* भाषा और रंग सिर्फ होम से बदलते हैं */
+function syncFromHome(){
+  let nl="ur",np=0;
+  try{nl=localStorage.getItem("lang")||"ur";np=+localStorage.getItem("pal")||0}catch(e){}
+  if(np<0||np>=PAL.length)np=0;
+  if(nl!==lang){lang=nl;applyLang()}
+  if(np!==pal){pal=np;applyPal()}
+}
+window.addEventListener("storage",syncFromHome);
+window.addEventListener("pageshow",syncFromHome);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFromHome()});
+
+applyLang();
+applyPal();
+initLogo();
+
+/* ====== لاگ اِن ====== */
+const goPage=(p,q,rep)=>{
+  if(location.protocol==="blob:"||location.hostname.endsWith(".goog")||location.protocol==="about:")return false;
+  const u=p+".ht"+"ml"+(q||"");
+  if(rep)location.replace(u);else location.href=u;
+  return true;
+};
+/* لاگ اِن بٹن دبانے پر اگلے پیج پر جائے گا */
+
+const form = document.getElementById("loginForm");
+const msg = document.getElementById("msg");
+const btn = document.getElementById("loginBtn");
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  if (DEMO_MODE) {
+    if (document.getElementById("username").value.trim() === "admin" && document.getElementById("password").value === "admin123") {
+      try { localStorage.setItem("token","demo"); } catch(e) {}
+      goPage("home","",false);
+    } else { msg.style.color="#ff9b9b"; msg.textContent = T[lang].bad; }
+    return;
+  }
+  msg.style.color="#cfeeea"; msg.textContent = T[lang].wait; btn.disabled = true;
+  try{
+    const r = await fetch(API_URL + "/api/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        username:document.getElementById("username").value.trim(),
+        password:document.getElementById("password").value
+      })
+    });
+    const data = await r.json().catch(()=>({}));
+    if(r.ok && data.token){
+      try { localStorage.setItem("token",data.token); } catch(e) {}
+      goPage("home","",false);
+    }else{
+      msg.style.color="#ff9b9b"; msg.textContent = T[lang].bad;
+    }
+  }catch(err){
+    msg.style.color="#ff9b9b"; msg.textContent = T[lang].net;
+  }
+  btn.disabled = false;
+});
+
+/* ====== 3D ٹلٹ (ماؤس / موبائل) ====== */
+const scene = document.getElementById("scene"), card = document.getElementById("card");
+scene.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch") return;
+  const r = scene.getBoundingClientRect();
+  const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+  card.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+});
+scene.addEventListener("pointerleave",()=>card.style.transform="");
+
+/* ====== انسٹال بٹن (کمپیوٹر اور موبائل) ====== */
+let deferred;
+const ib = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; ib.style.display="inline-block"; });
+ib.onclick = async ()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; ib.style.display="none"; };
+</script>
+</body>
+</html>

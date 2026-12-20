@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ur" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charts — Computer Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;--topbar-bg:rgba(11,16,24,.95);--stage-bg:#0b1118;--input-bg:#182433;--btn-bg:#1a2636;--text:#f1f5f9;--heading:#fff;--muted:#94a3b8;--lime:#a3e635;--gold:#a3e635;--accent-soft:rgba(163,230,53,.18);--accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);background:radial-gradient(ellipse 75% 80% at 50% 50%,var(--bg2) 0%,var(--bg1) 75%) fixed;background-color:var(--bg1);overflow:hidden;padding:10px 14px}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,select,textarea{font-family:inherit;color:inherit;font-size:13px}
+button{cursor:pointer;background:none;border:0}
+.hide{display:none!important}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:calc(100dvh - 20px)}
+/* ٹاپ بار — ہوم جیسی */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:16px;background:var(--topbar-bg);border:1px solid var(--line);backdrop-filter:blur(16px);position:relative;z-index:40;flex-wrap:wrap}
+.tl,.tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--lime);font-size:18px}
+.brand b{display:block;font-size:15px;color:var(--heading);line-height:1.2}.brand small{display:block;font-size:11px;color:var(--muted)}
+.fname{background:var(--input-bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;width:min(220px,40vw);outline:none}
+.fname:focus{border-color:var(--lime);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 13px;border-radius:10px;background:var(--btn-bg);border:1px solid var(--line);color:var(--text);font-weight:600;white-space:nowrap;transition:.2s}
+.btn:hover{border-color:var(--lime)}.btn.on,.btn.primary{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.btn.danger{color:#f87171}.btn.sm{padding:4px 9px}.btn.wide{width:100%;margin:4px 0}
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);align-items:center}
+.seg button{min-width:30px;height:30px;border-radius:8px;padding:0 6px}.seg button:hover{background:var(--btn-bg)}
+#zoomTxt{font-size:11px;color:var(--muted);min-width:38px;text-align:center}
+.rel{position:relative}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:60}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;text-align:start}.menu button:hover,.menu button.on{background:var(--accent-soft);color:var(--accent-text)}
+#thmenu i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+/* مین ایریا */
+.main{display:grid;grid-template-columns:76px 300px minmax(0,1fr);gap:8px;min-height:0;transition:grid-template-columns .2s}
+#app.pclosed .main{grid-template-columns:76px 0 minmax(0,1fr)}
+#rail{display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
+.rb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;color:var(--muted)}
+.rb span{font-size:20px}.rb small{font-size:10.5px;font-weight:600}.rb:hover{background:var(--btn-bg);color:var(--text)}.rb.on{background:var(--accent-soft);color:var(--accent-text)}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#app.pclosed #panel{border:0;padding:0}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ph b{color:var(--heading);font-size:15px}
+#panelBody{padding:10px 12px;overflow:auto;flex:1}
+#panelBody h4{font-size:12px;color:var(--muted);margin:12px 0 6px;display:flex;justify-content:space-between}
+.inp{width:100%;background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;outline:none;color:var(--text)}
+.inp:focus{border-color:var(--lime)}
+textarea.inp{resize:vertical;min-height:60px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.chip{padding:5px 10px;border-radius:999px;background:var(--btn-bg);border:1px solid var(--line);font-size:12px}.chip.on{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcard{position:relative;border-radius:10px;border:1.5px solid var(--line);overflow:hidden;cursor:pointer;background:var(--card2);transition:.15s}
+.tcard:hover,.tcard.on{border-color:var(--lime);transform:translateY(-1px)}
+.tth{aspect-ratio:16/9;display:block;background:#fff}.tth svg{display:block;width:100%;height:100%}
+.tcard span{display:block;font-size:10.5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdel{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.egrid.em{grid-template-columns:repeat(6,1fr)}
+.eb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:10px;background:var(--btn-bg);border:1px solid var(--line)}
+.eb:hover,.eb.on{border-color:var(--lime)}.eb span{font-size:20px}.eb small{font-size:10.5px;color:var(--muted)}
+.eb.wide{width:100%;margin-bottom:6px;align-items:flex-start;padding:12px}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.ugrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:8px;border-radius:10px;border:1.5px solid var(--line)}.pal.on{border-color:var(--lime)}
+.pal i{width:14px;height:14px;border-radius:50%}.pal small{width:100%;text-align:start;font-size:10.5px;font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.sw>button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line)}
+.cpick{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 6px;border-radius:8px;background:var(--btn-bg);border:1px solid var(--line);cursor:pointer}
+.cpick input{width:26px;height:22px;border:0;background:none;padding:0;cursor:pointer}
+.row2{display:flex;gap:6px;align-items:center;margin-top:8px}.row2 .inp{width:80px}
+.sz{flex-direction:row!important;justify-content:space-between;align-items:center!important}
+.tools{display:flex;flex-wrap:wrap;gap:5px}
+.cks{display:flex;flex-direction:column;gap:4px}.cks label,.ck{display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.g4 label{font-size:11px;color:var(--muted)}
+.lay{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:12.5px}
+.lay b{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lay:hover{background:var(--btn-bg)}.lay.on{border-color:var(--lime);background:var(--accent-soft)}
+.lay button{width:24px;height:24px;border-radius:6px;background:var(--btn-bg)}
+/* کینوس + ٹیبل */
+.work{display:grid;grid-template-rows:minmax(0,1fr) 0;gap:8px;min-height:0;min-width:0;transition:grid-template-rows .2s}
+#app.tbl .work{grid-template-rows:minmax(0,1fr) minmax(0,42%)}
+#canvasWrap{background:var(--stage-bg);border:1px solid var(--line);border-radius:16px;overflow:auto;display:grid;place-items:center;padding:16px;min-height:0}
+#stage{line-height:0}#stage svg{display:block;box-shadow:0 8px 30px rgba(0,0,0,.25);border-radius:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage [data-id]{cursor:move}
+#tablePane{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#app:not(.tbl) #tablePane{border:0}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbar .btn{padding:5px 10px;font-size:12px}
+.tbar b{color:var(--heading);font-size:14px;margin-inline-end:4px}
+#tblInfo{font-size:11px;color:var(--muted);margin-inline-start:auto}
+.tbody{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;min-height:0;flex:1}
+.meta{padding:10px;border-inline-end:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:6px}
+.meta label{font-size:11px;color:var(--muted)}
+.lrow{display:flex;gap:8px;align-items:center}
+#dLogo{width:54px;height:54px;border-radius:12px;background:var(--input-bg);border:1.5px dashed var(--line);display:grid;place-items:center;overflow:hidden;font-size:22px;flex:none}#dLogo img{width:100%;height:100%;object-fit:cover}
+#dIcon{width:56px;text-align:center}
+.gridWrap{overflow:auto;min-height:0}
+#grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+#grid th,#grid td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:0;min-width:110px;text-align:start}
+#grid th{position:sticky;top:0;background:var(--card2);z-index:2;font-weight:700;color:var(--heading)}
+#grid th small{display:block;font-size:9px;color:var(--muted);padding:0 8px 3px;font-weight:400}
+#grid .rn{min-width:38px;width:38px;text-align:center;color:var(--muted);font-size:11px;background:var(--card2)}
+#grid div[contenteditable]{padding:6px 8px;outline:none;min-height:30px;white-space:nowrap}
+#grid td.nc div,#grid th.nc div{text-align:end;font-variant-numeric:tabular-nums}
+#grid .cur{background:var(--accent-soft)}#grid div[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--lime);background:var(--input-bg)}
+#tblRes{display:flex;flex-wrap:wrap;gap:8px;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px}#tblRes span{padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}#tblRes .neg{background:rgba(248,113,113,.18);color:#f87171}
+#grid tfoot td{position:sticky;bottom:0;background:var(--card2);font-weight:700;border-top:2px solid var(--lime)}#grid td.calc div{color:var(--accent-text);font-weight:600;background:var(--accent-soft);cursor:not-allowed}
+.tip{font-size:11px;color:var(--muted);padding:6px 10px;border-top:1px solid var(--line)}
+/* پیسٹ ڈائیلاگ */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:100;padding:14px}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(680px,100%);display:flex;flex-direction:column;gap:10px}
+.dlg textarea{min-height:240px;font-family:Consolas,monospace;direction:ltr;white-space:pre}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--lime);color:var(--gold-btn-text);padding:9px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:120;pointer-events:none}#toast.on{opacity:1;transform:translateX(-50%)}
+/* موبائل */
+@media (max-width:820px){
+ body{padding:6px}
+ #app{height:calc(100dvh - 12px);gap:6px}
+ .topbar{padding:6px 8px;gap:6px}.brand .bt{display:none}.fname{width:120px}
+ .hide-m{display:none!important}
+ .main,#app.pclosed .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ #rail{grid-row:2;flex-direction:row;overflow-x:auto;padding:4px;border-radius:14px}
+ .rb{min-width:58px;padding:5px 2px}.rb span{font-size:18px}
+ #panel{position:fixed;left:6px;right:6px;bottom:78px;max-height:58dvh;z-index:50;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+ #app.pclosed #panel{display:none}
+ .work{grid-row:1}
+ #app.tbl .work{grid-template-rows:minmax(0,45%) minmax(0,1fr)}
+ .tbody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .meta{border-inline-end:0;border-bottom:1px solid var(--line);max-height:150px}
+ #canvasWrap{padding:8px}
+ .tbar{flex-wrap:nowrap;overflow-x:auto}.tbar>*{flex:none}#tblInfo{display:none}
+ .tip{display:none}
+ .meta{max-height:110px}
+}
+</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+</head>
+<body>
+<div id="app" class="tbl">
+ <div class="topbar">
+  <div class="tl">
+   <button type="button" class="back-btn btn" id="backHomeBtn">← <span data-i18n="home"></span></button>
+   <div class="brand" id="brandHome"><div class="logo">📈</div><div class="bt"><b data-i18n="title"></b><small>Computer Center</small></div></div>
+   <input class="fname" id="fileName" value="Chart" aria-label="name">
+  </div>
+  <div class="tr">
+   <div class="seg"><button type="button" id="undoBtn" title="Undo">↶</button><button type="button" id="redoBtn" title="Redo">↷</button></div>
+   <div class="seg hide-m"><button type="button" id="zOut">−</button><span id="zoomTxt">100%</span><button type="button" id="zIn">+</button><button type="button" id="zFit" data-i18n="fit"></button></div>
+   <button type="button" class="btn" id="tblBtn">📋 <span data-i18n="table"></span></button>
+   <div class="rel"><button type="button" class="btn" id="themeBtn" title="Theme">🌙</button><div id="thmenu" class="menu hide"></div></div>
+   <button type="button" class="btn" id="langBtn"></button>
+   <button type="button" class="btn" id="saveBtn">💾 <span data-i18n="save" class="hide-m"></span></button>
+   <div class="rel"><button type="button" class="btn primary pb" id="dlBtn">⬇ <span data-i18n="download"></span></button>
+    <div id="dlMenu" class="menu hide">
+     <button type="button" data-dl="png">🖼️ <span data-i18n="png"></span></button>
+     <button type="button" data-dl="jpg">🖼️ <span data-i18n="jpg"></span></button>
+     <button type="button" data-dl="pdf">📄 <span data-i18n="pdf"></span></button>
+     <button type="button" data-dl="json">💾 <span data-i18n="json"></span></button>
+     <button type="button" data-dl="open">📂 <span data-i18n="open"></span></button>
+     <button type="button" data-dl="new">➕ <span data-i18n="newd"></span></button>
+    </div></div>
+  </div>
+ </div>
+ <div class="main">
+  <nav id="rail"></nav>
+  <aside id="panel"><div class="ph"><b id="panelTitle"></b><button type="button" class="btn sm" id="panelClose">✕</button></div><div id="panelBody"></div></aside>
+  <section class="work">
+   <div id="canvasWrap"><div id="stage"></div></div>
+   <div id="tablePane">
+    <div class="tbar">
+     <b>📋 <span data-i18n="table"></span></b>
+     <button type="button" class="btn primary" id="pasteBtn">📥 <span data-i18n="paste"></span></button>
+     <button type="button" class="btn" id="xlsBtn">📂 <span data-i18n="import"></span></button>
+     <button type="button" class="btn" id="addRow" data-i18n="addRow"></button>
+     <button type="button" class="btn" id="delRow" data-i18n="delRow"></button>
+     <button type="button" class="btn" id="addCol" data-i18n="addCol"></button>
+     <button type="button" class="btn" id="delCol" data-i18n="delCol"></button>
+     <button type="button" class="btn" id="sortA" data-i18n="sortA"></button>
+     <button type="button" class="btn" id="sortD" data-i18n="sortD"></button>
+     <button type="button" class="btn" id="clearBtn" data-i18n="clear"></button>
+     <button type="button" class="btn" id="csvBtn" data-i18n="csv"></button>
+     <button type="button" class="btn primary" id="autoBtn" data-i18n="auto"></button>
+     <span id="tblInfo"></span>
+     <button type="button" class="btn sm" id="tblClose">✕</button>
+     <input type="file" id="xlsIn" accept=".xlsx,.xls,.csv,.tsv,.txt,.ods" hidden>
+    </div>
+    <div class="tbody">
+     <div class="meta">
+      <label data-i18n="dtitle"></label><input class="inp" id="dTitle">
+      <label data-i18n="dsub"></label><input class="inp" id="dSub">
+      <label data-i18n="dnote"></label><textarea class="inp" id="dNote" rows="3"></textarea>
+      <label data-i18n="dphoto"></label>
+      <div class="lrow"><div id="dLogo"></div><label class="btn sm">⬆<input type="file" accept="image/*" id="dLogoIn" hidden></label><button type="button" class="btn sm" id="dLogoRm" data-i18n="dremove"></button><input class="inp" id="dIcon" title="Icon"></div>
+     </div>
+     <div class="gridWrap"><table id="grid"></table></div>
+    </div>
+    <div id="tblRes"></div>
+    <div class="tip" data-i18n="tableTip"></div>
+   </div>
+  </section>
+ </div>
+</div>
+<div class="dlg hide" id="pasteDlg"><div><b data-i18n="paste"></b><p class="muted" data-i18n="pasteTip"></p><textarea class="inp" id="pasteBox" placeholder="Month	Sales	Profit&#10;Jan	42000	9800&#10;Feb	46500	10200"></textarea><div class="acts"><button type="button" class="btn" id="pasteCancel" data-i18n="cancel"></button><button type="button" class="btn primary" id="pasteOk" data-i18n="apply"></button></div></div></div>
+<input type="file" id="openIn" accept=".json" hidden>
+<div id="toast"></div>
+<script>
+/* ===== نمونہ ڈیٹا (ہر ڈیزائن کا اپنا ٹیبل) ===== */
+const TOPICS=[
+ {ur:"سیلز ڈیش بورڈ",en:"Sales Dashboard",sub:"Monthly sales report 2026",ic:"💰",
+  h:["Month","Sales","Profit","Orders"],r:[["Jan",42000,9800,320],["Feb",46500,10200,345],["Mar",51200,12100,390],["Apr",48900,11000,372],["May",55400,13500,410],["Jun",61800,15900,455]]},
+ {ur:"مارکیٹنگ ڈیش بورڈ",en:"Marketing Dashboard",sub:"Campaign performance",ic:"📣",
+  h:["Channel","Visitors","Leads","Conversions"],r:[["Facebook",18200,1450,320],["Google",15400,1820,410],["Instagram",12100,980,190],["YouTube",9800,640,120],["WhatsApp",7600,1120,280],["Email",4300,520,150]]},
+ {ur:"فنانس ڈیش بورڈ",en:"Finance Dashboard",sub:"Income vs expense",ic:"🏦",
+  h:["Month","Income","Expense","Savings"],r:[["Jan",120000,86000,34000],["Feb",118000,91000,27000],["Mar",131000,88000,43000],["Apr",127000,95000,32000],["May",142000,99000,43000],["Jun",150000,101000,49000]]},
+ {ur:"ایچ آر ڈیش بورڈ",en:"HR Dashboard",sub:"Staff overview",ic:"👥",
+  h:["Department","Employees","Hired","Left"],r:[["Sales",42,8,3],["IT",28,6,2],["Accounts",15,2,1],["Admin",12,1,1],["Support",22,5,4],["Marketing",18,4,2]]},
+ {ur:"رزلٹ ڈیش بورڈ",en:"Student Result Dashboard",sub:"Class 10 — final term",ic:"🎓",
+  h:["Student","Math","English","Science","Urdu"],r:[["Ali",88,76,91,84],["Sara",94,89,87,92],["Usman",71,68,75,80],["Ayesha",85,92,88,95],["Hamza",79,74,82,77],["Fatima",91,86,94,89]]},
+ {ur:"کمپیوٹر سینٹر ڈیش بورڈ",en:"Computer Center Dashboard",sub:"Admissions & fee",ic:"💻",
+  h:["Month","Admissions","Fee Collected","Certificates"],r:[["Jan",35,105000,22],["Feb",41,123000,28],["Mar",38,114000,31],["Apr",46,138000,29],["May",52,156000,36],["Jun",49,147000,40]]},
+ {ur:"دکان / اسٹاک ڈیش بورڈ",en:"Shop Inventory Dashboard",sub:"Stock & sales",ic:"🛒",
+  h:["Product","Stock","Sold","Price"],r:[["Rice 5kg",120,86,1650],["Sugar 1kg",240,190,155],["Oil 5L",80,61,2850],["Tea 900g",95,70,1450],["Flour 10kg",60,52,1200],["Soap",300,210,120]]},
+ {ur:"سوشل میڈیا ڈیش بورڈ",en:"Social Media Dashboard",sub:"Page growth",ic:"📱",
+  h:["Month","Followers","Likes","Shares"],r:[["Jan",12000,34000,2100],["Feb",13800,39000,2600],["Mar",15100,42500,2900],["Apr",17400,51000,3500],["May",19900,58200,4100],["Jun",22600,66000,4800]]},
+ {ur:"پراجیکٹ ڈیش بورڈ",en:"Project Tracker",sub:"Tasks & progress",ic:"📋",
+  h:["Task","Progress %","Hours","Budget"],r:[["Design",100,40,50000],["Frontend",80,96,120000],["Backend",65,110,150000],["Testing",40,30,40000],["Content",90,25,20000],["Launch",10,8,30000]]},
+ {ur:"ہسپتال ڈیش بورڈ",en:"Hospital Dashboard",sub:"Patient statistics",ic:"🏥",
+  h:["Month","Patients","Admitted","Discharged"],r:[["Jan",1820,240,228],["Feb",1710,215,220],["Mar",1950,262,250],["Apr",2080,281,270],["May",2210,300,291],["Jun",2140,288,295]]},
+ {ur:"ویب سائٹ اینالٹکس",en:"Website Analytics",sub:"Last 7 days",ic:"🌐",
+  h:["Day","Users","Sessions","Page Views"],r:[["Mon",1200,1680,5100],["Tue",1350,1890,5600],["Wed",1280,1750,5300],["Thu",1490,2050,6200],["Fri",1620,2240,6900],["Sat",980,1310,3900],["Sun",870,1150,3400]]},
+ {ur:"ریسٹورنٹ ڈیش بورڈ",en:"Restaurant Dashboard",sub:"Top dishes this month",ic:"🍽️",
+  h:["Dish","Orders","Revenue","Rating"],r:[["Biryani",420,168000,4.8],["Karahi",310,248000,4.7],["BBQ",280,196000,4.6],["Nihari",190,95000,4.5],["Burger",350,122500,4.2],["Pizza",260,182000,4.3]]}
+];
+TOPICS.push({ur:"کھاتہ / روزنامچہ",en:"Ledger / Cash Book",sub:"بنام · جمع · کیش",ic:"📒",
+  h:["Date","Detail","بنام (Debit)","جمع (Credit)","کیش (Balance)"],r:[["01-10","Opening",0,50000,0],["03-10","Ali — sale",0,12000,0],["05-10","Rent",25000,0,0],["08-10","Usman — fee",0,8000,0],["12-10","Electricity bill",6500,0,0],["15-10","Sara — sale",0,15500,0],["20-10","Stock purchase",18000,0,0],["25-10","Salary",20000,0,0],["28-10","Hamza — payment",0,9000,0]]});
+const PALS=[
+ {n:"Blue",bg:"#f4f7fb",bg2:"#e8eef8",card:"#ffffff",text:"#0f172a",muted:"#64748b",acc:["#2563eb","#22c55e","#f59e0b","#ef4444","#8b5cf6"]},
+ {n:"Navy",bg:"#0b1220",bg2:"#111c33",card:"#121b2e",text:"#e2e8f0",muted:"#94a3b8",acc:["#38bdf8","#a3e635","#f472b6","#facc15","#818cf8"]},
+ {n:"Green",bg:"#f0fdf4",bg2:"#dcfce7",card:"#ffffff",text:"#052e16",muted:"#4b7a5a",acc:["#16a34a","#84cc16","#0ea5e9","#f97316","#14b8a6"]},
+ {n:"Purple",bg:"#faf5ff",bg2:"#ede9fe",card:"#ffffff",text:"#2e1065",muted:"#7c6a9a",acc:["#7c3aed","#ec4899","#06b6d4","#f59e0b","#10b981"]},
+ {n:"Lime dark",bg:"#070b10",bg2:"#101822",card:"#111923",text:"#f1f5f9",muted:"#94a3b8",acc:["#a3e635","#22d3ee","#f59e0b","#f87171","#c084fc"]},
+ {n:"Warm",bg:"#fdf6ec",bg2:"#f4ece1",card:"#fffdf9",text:"#291811",muted:"#6b4c3b",acc:["#b45309","#dc2626","#0f766e","#ca8a04","#7c3aed"]},
+ {n:"Teal",bg:"#042f2e",bg2:"#0b3b3a",card:"#0b3b3a",text:"#ecfeff",muted:"#99f6e4",acc:["#2dd4bf","#fbbf24","#fb7185","#a78bfa","#60a5fa"]},
+ {n:"Rose",bg:"#fff1f2",bg2:"#ffe4e6",card:"#ffffff",text:"#3f0d1a",muted:"#9f5c6b",acc:["#e11d48","#f97316","#0891b2","#65a30d","#7c3aed"]}
+];
+/* لے آؤٹ: 12 کالم × 24 قطاریں۔ n = ٹیبل کا نمبر والا کالم (0 = پہلا نمبر کالم) */
+const LAYOUTS=[
+ {ur:"کلاسک",en:"Classic",s:[["logo",0,0,1,3],["title",1,0,8,3],["note",9,0,3,3],
+   ["kpi",0,3,3,4,{n:0}],["kpi",3,3,3,4,{n:1}],["kpi",6,3,3,4,{n:2}],["kpi",9,3,3,4,{n:0,agg:"avg"}],
+   ["bar",0,7,8,9,{n:[0,1]}],["donut",8,7,4,9,{n:0}],["line",0,16,6,8,{n:[0,1]}],["table",6,16,6,8]]},
+ {ur:"سائیڈ بار",en:"Sidebar",s:[["panel",0,0,3,24],["logo",1,1,1,3,{round:1}],["title",0,4,3,5,{light:1,center:1}],["note",0,10,3,10,{light:1,center:1}],
+   ["kpi",3,0,3,5,{n:0}],["kpi",6,0,3,5,{n:1}],["kpi",9,0,3,5,{n:2}],
+   ["area",3,5,9,10,{n:[0,1]}],["hbar",3,15,5,9,{n:0}],["progress",8,15,4,9,{n:1}]]},
+ {ur:"اینالٹکس",en:"Analytics",s:[["title",0,0,10,3],["logo",11,0,1,3],
+   ["kpi",0,3,3,5,{n:0}],["kpi",0,8,3,5,{n:1}],["kpi",0,13,3,5,{n:2}],["gauge",0,18,3,6,{n:0}],
+   ["line",3,3,6,11,{n:[0,1,2]}],["pie",9,3,3,11,{n:1}],["table",3,14,9,10]]},
+ {ur:"کھاتہ",en:"Ledger",s:[["logo",0,0,1,3],["title",1,0,11,3],
+   ["kpi",0,3,4,4,{n:0,agg:"sum"}],["kpi",4,3,4,4,{n:1,agg:"sum"}],["kpi",8,3,4,4,{n:2,agg:"last"}],
+   ["bar",0,7,7,8,{n:[0,1]}],["line",7,7,5,8,{n:[2]}],["table",0,15,12,9]]},
+ {ur:"رپورٹ",en:"Report",s:[["title",0,0,9,3],["logo",11,0,1,3],["note",0,3,12,2],
+   ["kpi",0,5,3,4,{n:0}],["kpi",3,5,3,4,{n:1}],["kpi",6,5,3,4,{n:2}],["kpi",9,5,3,4,{n:0,agg:"max"}],
+   ["table",0,9,7,15],["donut",7,9,5,8,{n:0}],["progress",7,17,5,7,{n:1}]]},
+ {ur:"منیمل",en:"Minimal",s:[["title",0,0,4,5],["note",0,5,4,6],["hbar",0,11,4,13,{n:0}],
+   ["area",4,0,8,13,{n:[0,1]}],["kpi",4,13,4,5,{n:0}],["kpi",8,13,4,5,{n:1}],["gauge",4,18,4,6,{n:2}],["pie",8,18,4,6,{n:2}]]}
+];
+
+/* ===== چارٹ لائبریری — ہر قسم کے چارٹ ===== */
+const XR={};
+const SC=(o,A)=>(Array.isArray(o.n)?o.n:[o.n||0]).map(n=>colOf(A,n)).filter((c,i,a)=>c>=0&&a.indexOf(c)===i);
+const CL=(o,i)=>o.acc[i%o.acc.length];
+const BGC=o=>o.fill==="none"?"#ffffff":o.fill;
+const f1=v=>(+v).toFixed(1);
+function lgd(o,names,y){if(names.length<2)return"";let x=14,s="";names.forEach((nm,k)=>{const l=clip(nm,130,11);s+=`<rect x="${x}" y="${y-9}" width="10" height="10" rx="3" fill="${CL(o,k)}"/>`+txt(x+14,y,l,11,o.muted);x+=tw(l,11)+30});return s}
+function nice(lo,hi){if(lo===hi){lo-=1;hi+=1}const sp=hi-lo,st=niceMax(sp/4)/ (niceMax(sp/4)>=sp/4*2?2:1);const s2=niceMax(sp/5);const a=Math.floor(lo/s2)*s2,b=Math.ceil(hi/s2)*s2;return{lo:a,hi:b,st:s2}}
+/* عمودی محور */
+function axisV(o,A,cols,mn,mx,opt){opt=opt||{};const{p,top,head}=chartHead(o,A,cols);const lg=(opt.lg!=null?opt.lg:cols.length>1)?18:0;
+ const MX=mx>0?niceMax(mx):0,MN=mn<0?-niceMax(-mn):0,rg=(MX-MN)||1;
+ const x0=p+(opt.noY?6:46),x1=o.w-p-(opt.rAxis?46:4),y0=top+10,y1=o.h-p-(opt.noX?4:20)-lg;const Y=v=>y1-(v-MN)/rg*(y1-y0);
+ let s=head;if(!opt.noGrid)for(let k=0;k<=4;k++){const v=MN+rg*k/4,y=Y(v);s+=`<line x1="${x0}" x2="${x1}" y1="${f1(y)}" y2="${f1(y)}" stroke="${o.muted}" stroke-opacity="${Math.abs(v)<1e-9&&MN<0?.6:.18}"/>`;if(!opt.noY)s+=txt(x0-6,y+4,fmt(v)+(opt.pct?"%":""),10,o.muted,400,"end")}
+ return{s,p,top,x0,x1,y0,y1,Y,MN,MX,lg}}
+function xLabels(o,A,F,X,n){let s="";n=Math.min(n,A.labels.length);if(!n)return s;const room=(F.x1-F.x0)/n;const step=Math.max(1,Math.ceil(44/Math.max(1,room)));for(let i=0;i<n;i+=step)s+=txt(X(i),F.y1+15,clip(A.labels[i],room*step-2,11),11,o.muted,400,"middle");return s}
+const vlab=(o,x,y,v,col,pct)=>o.vals?txt(x,y,pct?Math.round(v)+"%":fmt(v),10,col||o.color,600,"middle"):"";
+
+/* ---------- کالم ---------- */
+function colsR(o,A,mode){const cols=mode==="neg"?SC(o,A).slice(0,1):SC(o,A);if(!cols.length)return"";const D=cols.map(c=>vals(A,c)),n=A.R.length;const stk=mode==="stack"||mode==="pct";
+ let mn=0,mx=1;if(stk&&mode==="stack"){for(let i=0;i<n;i++){let ps=0,ng=0;D.forEach(d=>{d[i]>=0?ps+=d[i]:ng+=d[i]});mx=Math.max(mx,ps);mn=Math.min(mn,ng)}}else if(mode==="pct")mx=100;else{mx=Math.max(1,...D.flat());mn=Math.min(0,...D.flat())}
+ const F=axisV(o,A,cols,mn,mx,{pct:mode==="pct"});let s=F.s;const gw=(F.x1-F.x0)/Math.max(1,n),one=stk?1:cols.length;const bw=Math.min(mode==="lolli"?34:48,gw*0.72/one);const X=i=>F.x0+gw*i+gw/2;
+ if(mode==="grad")cols.forEach((c,k)=>s+=`<linearGradient id="gr_${o.id}_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CL(o,k)}"/><stop offset="1" stop-color="${CL(o,k)}" stop-opacity=".22"/></linearGradient>`);
+ for(let i=0;i<n;i++){const gx=X(i)-bw*one/2;
+  if(stk){let ps=0,ng=0;const tot=D.reduce((a,d)=>a+Math.abs(d[i]),0)||1;D.forEach((d,k)=>{let v=d[i];if(mode==="pct")v=Math.abs(v)/tot*100;const b=v>=0?ps:ng;if(v>=0)ps+=v;else ng+=v;const ya=F.Y(b),yb=F.Y(b+v),tp=Math.min(ya,yb),h=Math.abs(ya-yb);
+    s+=`<rect x="${f1(gx)}" y="${f1(tp)}" width="${f1(bw-2)}" height="${f1(Math.max(.5,h))}" fill="${CL(o,k)}"/>`;if(o.vals&&h>15&&bw>26)s+=txt(gx+bw/2-1,tp+h/2+4,mode==="pct"?Math.round(v)+"%":fmt(v),10,"#fff",600,"middle")})}
+  else cols.forEach((c,k)=>{const v=D[k][i],x=gx+k*bw,w=Math.max(2,bw-3),tp=Math.min(F.Y(v),F.Y(0)),h=Math.max(1,Math.abs(F.Y(v)-F.Y(0)));const col=mode==="neg"?(v<0?CL(o,3):CL(o,1)):CL(o,k);
+   if(mode==="3d"){const d=Math.min(12,w*0.38);s+=`<polygon points="${f1(x)},${f1(tp)} ${f1(x+d)},${f1(tp-d)} ${f1(x+w+d)},${f1(tp-d)} ${f1(x+w)},${f1(tp)}" fill="${col}" opacity=".7"/><polygon points="${f1(x+w)},${f1(tp)} ${f1(x+w+d)},${f1(tp-d)} ${f1(x+w+d)},${f1(tp+h-d)} ${f1(x+w)},${f1(tp+h)}" fill="${col}" opacity=".5"/><rect x="${f1(x)}" y="${f1(tp)}" width="${f1(w)}" height="${f1(h)}" fill="${col}"/>`}
+   else if(mode==="pill")s+=`<rect x="${f1(x)}" y="${F.y0}" width="${f1(w)}" height="${f1(F.Y(0)-F.y0)}" rx="${w/2}" fill="${col}" opacity=".12"/><rect x="${f1(x)}" y="${f1(tp)}" width="${f1(w)}" height="${f1(h)}" rx="${Math.min(w/2,h/2)}" fill="${col}"/>`;
+   else if(mode==="grad")s+=`<rect x="${f1(x)}" y="${f1(tp)}" width="${f1(w)}" height="${f1(h)}" rx="${Math.min(8,w/3)}" fill="url(#gr_${o.id}_${k})" stroke="${col}" stroke-width="1.2"/>`;
+   else if(mode==="lolli"){const cx=x+w/2;s+=`<line x1="${f1(cx)}" x2="${f1(cx)}" y1="${f1(F.Y(0))}" y2="${f1(F.Y(v))}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><circle cx="${f1(cx)}" cy="${f1(F.Y(v))}" r="${Math.min(9,w/2+3)}" fill="${col}" stroke="${BGC(o)}" stroke-width="2"/>`}
+   else s+=`<rect x="${f1(x)}" y="${f1(tp)}" width="${f1(w)}" height="${f1(h)}" rx="${Math.min(6,w/3)}" fill="${col}"/>`;
+   if(one===1&&n<=14)s+=vlab(o,x+w/2,v<0?tp+h+13:tp-(mode==="3d"?14:mode==="lolli"?13:5),v)})}
+ return s+xLabels(o,A,F,X,n)+lgd(o,cols.map(c=>A.H[c]),o.h-F.p+2)}
+["stack","pct","3d","pill","grad","lolli","neg"].forEach(m=>XR["col_"+m]=(o,A)=>colsR(o,A,m));
+
+/* ---------- افقی بار ---------- */
+function barsH(o,A,mode){let cols=SC(o,A);if(mode==="butterfly"||mode==="bullet")cols=cols.slice(0,2);if(!cols.length)return"";const D=cols.map(c=>vals(A,c));const{p,top,head}=chartHead(o,A,cols);let s=head;const lg=cols.length>1?18:0;
+ const n=Math.min(A.R.length,Math.max(1,Math.floor((o.h-top-p-lg-18)/16)));const L=A.labels.slice(0,n);
+ const y0=top+4,y1=o.h-p-lg-18,rowH=(y1-y0)/n;const stk=mode==="stack"||mode==="pct";
+ if(mode==="butterfly"){const lw=Math.min(o.w*0.22,Math.max(40,...L.map(l=>tw(l,12)))+14),cx=o.w/2,half=(o.w-2*p-lw)/2-30,mx=niceMax(Math.max(1,...D.flat()));const bh=Math.min(26,rowH*0.7);
+  for(let i=0;i<n;i++){const y=y0+i*rowH+(rowH-bh)/2,a=D[0][i],b=(D[1]||D[0])[i],la=half*a/mx,lb=half*b/mx;
+   s+=`<rect x="${f1(cx-lw/2-la)}" y="${f1(y)}" width="${f1(la)}" height="${f1(bh)}" rx="4" fill="${CL(o,0)}"/><rect x="${f1(cx+lw/2)}" y="${f1(y)}" width="${f1(lb)}" height="${f1(bh)}" rx="4" fill="${CL(o,1)}"/>`+txt(cx,y+bh/2+4,clip(L[i],lw-6,12),12,o.color,600,"middle");
+   if(o.vals)s+=txt(cx-lw/2-la-5,y+bh/2+4,fmt(a),10,o.muted,600,"end")+txt(cx+lw/2+lb+5,y+bh/2+4,fmt(b),10,o.muted,600)}
+  return s+lgd(o,cols.map(c=>A.H[c]),o.h-p+2)}
+ const lw=Math.min(o.w*0.3,Math.max(30,...L.map(l=>tw(l,12)))+12),x0=p+lw,x1=o.w-p-(o.vals&&!stk?46:10);
+ let mx=1;if(mode==="stack")for(let i=0;i<n;i++)mx=Math.max(mx,D.reduce((a,d)=>a+Math.max(0,d[i]),0));else if(mode==="pct")mx=100;else mx=Math.max(1,...D.map(d=>Math.max(...d.slice(0,n))));
+ const MX=mode==="pct"?100:niceMax(mx),X=v=>x0+(x1-x0)*Math.max(0,v)/MX;
+ for(let k=0;k<=4;k++){const x=x0+(x1-x0)*k/4;s+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${y0}" y2="${f1(y1)}" stroke="${o.muted}" stroke-opacity=".16"/>`+txt(x,y1+14,fmt(MX*k/4)+(mode==="pct"?"%":""),10,o.muted,400,"middle")}
+ for(let i=0;i<n;i++){const ry=y0+i*rowH;s+=txt(x0-8,ry+rowH/2+4,clip(L[i],lw-12,12),12,o.muted,400,"end");
+  if(mode==="bullet"){const a=D[0][i],tg=(D[1]||D[0])[i],bh=Math.min(22,rowH*0.62),y=ry+(rowH-bh)/2;
+   s+=`<rect x="${x0}" y="${f1(y-3)}" width="${f1(x1-x0)}" height="${f1(bh+6)}" fill="${CL(o,0)}" opacity=".08"/><rect x="${x0}" y="${f1(y-3)}" width="${f1(X(tg*1.15)-x0)}" height="${f1(bh+6)}" fill="${CL(o,0)}" opacity=".1"/><rect x="${x0}" y="${f1(y+bh*0.25)}" width="${f1(Math.max(2,X(a)-x0))}" height="${f1(bh*0.5)}" rx="2" fill="${a>=tg?CL(o,1):CL(o,0)}"/><rect x="${f1(X(tg)-1.5)}" y="${f1(y-4)}" width="3" height="${f1(bh+8)}" fill="${o.color}"/>`;
+   if(o.vals)s+=txt(Math.min(x1+40,X(Math.max(a,tg))+6),y+bh/2+4,fmt(a)+" / "+fmt(tg),10,o.muted,600);continue}
+  if(stk){let acc=0;const tot=D.reduce((a,d)=>a+Math.abs(d[i]),0)||1,bh=Math.min(26,rowH*0.7),y=ry+(rowH-bh)/2;D.forEach((d,k)=>{let v=Math.abs(d[i]);if(mode==="pct")v=v/tot*100;const xa=X(acc),xb=X(acc+v);acc+=v;s+=`<rect x="${f1(xa)}" y="${f1(y)}" width="${f1(Math.max(.5,xb-xa))}" height="${f1(bh)}" fill="${CL(o,k)}"/>`;if(o.vals&&xb-xa>30)s+=txt((xa+xb)/2,y+bh/2+4,mode==="pct"?Math.round(v)+"%":fmt(v),10,"#fff",600,"middle")})}
+  else{const bh=Math.min(22,rowH*0.8/cols.length);cols.forEach((c,k)=>{const v=D[k][i],y=ry+(rowH-bh*cols.length)/2+k*bh;s+=`<rect x="${x0}" y="${f1(y)}" width="${f1(Math.max(2,X(v)-x0))}" height="${f1(bh-2)}" rx="${Math.min(5,bh/3)}" fill="${CL(o,k)}"/>`;if(o.vals)s+=txt(X(v)+5,y+bh/2+3,fmt(v),10,o.color,600)})}}
+ return s+lgd(o,mode==="bullet"?[A.H[cols[0]],A.H[cols[1]||cols[0]]]:cols.map(c=>A.H[c]),o.h-p+2)}
+["cluster","stack","pct","butterfly","bullet"].forEach(m=>XR["bar_"+m]=(o,A)=>barsH(o,A,m));
+
+/* ---------- لائن / ایریا ---------- */
+function smoothP(pts){if(pts.length<3)return pts.map((q,i)=>(i?"L":"M")+f1(q[0])+" "+f1(q[1])).join(" ");let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`}return d}
+function lineR(o,A,mode){const cols=SC(o,A);if(!cols.length)return"";let D=cols.map(c=>vals(A,c));const n=A.R.length;const stk=mode==="astack"||mode==="apct";
+ if(mode==="apct")D=D.map(d=>d.map((v,i)=>Math.abs(v)/(D.reduce((a,q)=>a+Math.abs(q[i]),0)||1)*100));
+ let C=D;if(stk){C=[];let acc=D[0].map(()=>0);D.forEach(d=>{acc=acc.map((a,i)=>a+Math.max(0,d[i]));C.push(acc.slice())})}
+ const mx=mode==="apct"?100:Math.max(1,...C.flat()),mn=stk?0:Math.min(0,...C.flat());const F=axisV(o,A,cols,mn,mx,{pct:mode==="apct"});let s=F.s;
+ const X=i=>n<2?(F.x0+F.x1)/2:F.x0+12+(F.x1-F.x0-24)*i/(n-1);const base=F.Y(Math.max(0,F.MN));
+ C.forEach((d,k)=>{const pts=d.map((v,i)=>[X(i),F.Y(v)]);const col=CL(o,k);let path;
+  if(mode==="step")path=pts.map((q,i)=>i?`H${f1((pts[i-1][0]+q[0])/2)} V${f1(q[1])} H${f1(q[0])}`:`M${f1(q[0])} ${f1(q[1])}`).join(" ");
+  else if(mode==="smooth"||mode==="asmooth"||stk)path=smoothP(pts);else path=pts.map((q,i)=>(i?"L":"M")+f1(q[0])+" "+f1(q[1])).join(" ");
+  if(stk){const low=k?C[k-1].map((v,i)=>[X(i),F.Y(v)]).reverse():[[X(n-1),base],[X(0),base]];s+=`<path d="${path} ${k?smoothP(low).replace(/^M/,"L"):`L${f1(low[0][0])} ${f1(low[0][1])} L${f1(low[1][0])} ${f1(low[1][1])}`} Z" fill="${col}" opacity=".88"/>`;s+=`<path d="${path}" fill="none" stroke="${BGC(o)}" stroke-width="1.5" stroke-opacity=".7"/>`;return}
+  if(mode==="asmooth"){s+=`<linearGradient id="ag_${o.id}_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="${col}" stop-opacity=".03"/></linearGradient><path d="${path} L${f1(X(n-1))} ${f1(base)} L${f1(X(0))} ${f1(base)}Z" fill="url(#ag_${o.id}_${k})"/>`}
+  s+=`<path d="${path}" fill="none" stroke="${col}" stroke-width="${mode==="markers"?3.5:3}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(mode==="markers")pts.forEach((q,i)=>{s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6.5" fill="${col}" stroke="${BGC(o)}" stroke-width="2.5"/>`;if(cols.length===1&&n<=14)s+=vlab(o,q[0],q[1]-12,d[i])});
+  else if(mode==="dots")pts.forEach(q=>s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4" fill="${BGC(o)}" stroke="${col}" stroke-width="2.5"/>`)});
+ return s+xLabels(o,A,F,X,n)+lgd(o,cols.map(c=>A.H[c]),o.h-F.p+2)}
+["smooth","step","markers","dots"].forEach(m=>XR["line_"+m]=(o,A)=>lineR(o,A,m));
+XR.area_smooth=(o,A)=>lineR(o,A,"asmooth");XR.area_stack=(o,A)=>lineR(o,A,"astack");XR.area_pct=(o,A)=>lineR(o,A,"apct");
+/* سلوپ */
+XR.slope=(o,A)=>{const cols=SC(o,A).slice(0,2);if(cols.length<2)return colsR(o,A,"cluster");const{p,top,head}=chartHead(o,A,cols);let s=head;const a=vals(A,cols[0]),b=vals(A,cols[1]),all=a.concat(b),lo=Math.min(...all),hi=Math.max(...all),rg=hi-lo||1;
+ const lw=Math.min(o.w*0.28,Math.max(...A.labels.map(l=>tw(l,11)))+50),xa=p+lw,xb=o.w-p-lw,ya=top+24,yb=o.h-p-10,Y=v=>yb-(v-lo)/rg*(yb-ya);
+ s+=`<line x1="${xa}" x2="${xa}" y1="${ya-8}" y2="${yb+4}" stroke="${o.muted}" stroke-opacity=".35" stroke-width="2"/><line x1="${xb}" x2="${xb}" y1="${ya-8}" y2="${yb+4}" stroke="${o.muted}" stroke-opacity=".35" stroke-width="2"/>`+txt(xa,top+8,clip(A.H[cols[0]],lw,12,700),12,o.color,700,"middle")+txt(xb,top+8,clip(A.H[cols[1]],lw,12,700),12,o.color,700,"middle");
+ A.labels.forEach((l,i)=>{const col=b[i]>=a[i]?CL(o,i):CL(o,i);s+=`<line x1="${xa}" x2="${xb}" y1="${f1(Y(a[i]))}" y2="${f1(Y(b[i]))}" stroke="${col}" stroke-width="3"/><circle cx="${xa}" cy="${f1(Y(a[i]))}" r="5" fill="${col}"/><circle cx="${xb}" cy="${f1(Y(b[i]))}" r="5" fill="${col}"/>`+txt(xa-9,Y(a[i])+4,clip(l,lw-50,11)+"  "+fmt(a[i]),11,o.muted,400,"end")+txt(xb+9,Y(b[i])+4,fmt(b[i])+"  "+clip(l,lw-50,11),11,o.muted)});return s};
+/* ڈمبل */
+XR.dumbbell=(o,A)=>{const cols=SC(o,A).slice(0,2);if(cols.length<2)return barsH(o,A,"cluster");const{p,top,head}=chartHead(o,A,cols);let s=head;const a=vals(A,cols[0]),b=vals(A,cols[1]);const n=Math.min(A.R.length,Math.max(1,Math.floor((o.h-top-p-40)/18)));
+ const lw=Math.min(o.w*0.28,Math.max(30,...A.labels.slice(0,n).map(l=>tw(l,12)))+12),x0=p+lw,x1=o.w-p-10,y0=top+4,y1=o.h-p-36,rowH=(y1-y0)/n;const all=a.concat(b),lo=Math.min(0,...all),MX=niceMax(Math.max(...all)),X=v=>x0+(x1-x0)*(v-lo)/(MX-lo||1);
+ for(let k=0;k<=4;k++){const v=lo+(MX-lo)*k/4,x=X(v);s+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${y0}" y2="${f1(y1)}" stroke="${o.muted}" stroke-opacity=".15"/>`+txt(x,y1+14,fmt(v),10,o.muted,400,"middle")}
+ for(let i=0;i<n;i++){const y=y0+i*rowH+rowH/2;s+=txt(x0-8,y+4,clip(A.labels[i],lw-12,12),12,o.muted,400,"end")+`<line x1="${f1(X(a[i]))}" x2="${f1(X(b[i]))}" y1="${f1(y)}" y2="${f1(y)}" stroke="${o.muted}" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><circle cx="${f1(X(a[i]))}" cy="${f1(y)}" r="7" fill="${CL(o,0)}"/><circle cx="${f1(X(b[i]))}" cy="${f1(y)}" r="7" fill="${CL(o,1)}"/>`}
+ return s+lgd(o,cols.map(c=>A.H[c]),o.h-p+2)};
+/* اسپارک لائن گرڈ */
+XR.spark=(o,A)=>{const cols=A.numCols.slice(0,8);if(!cols.length)return"";const{p,top,head}=chartHead(o,{H:["x"]},[]);let s=o.ttl?txt(14,31,clip(o.ttl,o.w-28,15,700),15,o.color,700):"";const t0=o.ttl?44:p;const n=cols.length,rh=(o.h-t0-p)/n;
+ cols.forEach((c,k)=>{const d=vals(A,c),y=t0+k*rh,mxv=Math.max(...d),mnv=Math.min(...d),rg=mxv-mnv||1,lw=Math.min(o.w*0.3,150),sx=p+lw,sw=o.w-2*p-lw-110;const pts=d.map((v,i)=>[sx+sw*i/Math.max(1,d.length-1),y+rh*0.82-(v-mnv)/rg*rh*0.62]);const col=CL(o,k);const last=d[d.length-1],prev=d[d.length-2]||last,ch=prev?((last-prev)/Math.abs(prev))*100:0;
+  if(k)s+=`<line x1="${p}" x2="${o.w-p}" y1="${f1(y)}" y2="${f1(y)}" stroke="${o.muted}" stroke-opacity=".14"/>`;
+  s+=txt(p,y+rh/2+5,clip(A.H[c],lw-10,13,600),13,o.color,600)+`<path d="${smoothP(pts)} L${f1(pts[pts.length-1][0])} ${f1(y+rh*0.86)} L${f1(pts[0][0])} ${f1(y+rh*0.86)}Z" fill="${col}" opacity=".14"/><path d="${smoothP(pts)}" fill="none" stroke="${col}" stroke-width="2.4"/><circle cx="${f1(pts[pts.length-1][0])}" cy="${f1(pts[pts.length-1][1])}" r="4" fill="${col}"/>`+txt(o.w-p-50,y+rh/2+5,fmt(last),14,o.color,700,"end")+txt(o.w-p,y+rh/2+5,(ch>=0?"▲":"▼")+Math.abs(ch).toFixed(0)+"%",11,ch>=0?"#16a34a":"#dc2626",700,"end")});return s};
+
+/* ---------- پائی خاندان ---------- */
+function pieBox(o,A,c,top,p){const side=o.w>o.h*1.2;const cw=side?o.w*0.56:o.w,ch=side?o.h-top-p:(o.h-top-p)*0.66;return{side,cw,ch,R:Math.max(12,Math.min(cw-2*p,ch)/2-6),cx:side?p+cw/2-4:o.w/2,cy:top+ch/2}}
+function pieLeg(o,A,d,tot,B,top,p,nm){let s="";const lx=B.side?p+B.cw+6:p,ly=B.side?top+12:top+B.ch+18,rowH=19,c2=B.side?1:2,maxR=Math.max(1,Math.floor((B.side?o.h-top-p:o.h-ly-p+12)/rowH))*c2;
+ (nm||A.labels).slice(0,maxR).forEach((l,i)=>{const x=lx+(i%c2)*((o.w-2*p)/c2),y=ly+Math.floor(i/c2)*rowH,lw=(B.side?o.w-lx-p:(o.w-2*p)/c2)-16;s+=`<rect x="${x}" y="${y-9}" width="10" height="10" rx="3" fill="${CL(o,i)}" fill-opacity="${i>=o.acc.length?.6:1}"/>`+txt(x+15,y,clip(l+(o.vals&&tot?"  "+Math.round(d[i]/tot*100)+"%":""),lw,11),11,o.muted)});return s}
+function slice(cx,cy,R,r,a0,a1,ry){ry=ry||1;const P=(rr,a)=>`${f1(cx+rr*Math.cos(a))} ${f1(cy+rr*ry*Math.sin(a))}`;const L=a1-a0>Math.PI?1:0;if(a1-a0>=2*Math.PI-1e-4)a1=a0+2*Math.PI-1e-4;
+ return r>0?`M${P(R,a0)} A${f1(R)} ${f1(R*ry)} 0 ${L} 1 ${P(R,a1)} L${P(r,a1)} A${f1(r)} ${f1(r*ry)} 0 ${L} 0 ${P(r,a0)}Z`:`M${f1(cx)} ${f1(cy)} L${P(R,a0)} A${f1(R)} ${f1(R*ry)} 0 ${L} 1 ${P(R,a1)}Z`}
+function pieX(o,A,mode){const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c).map(v=>Math.max(0,v)),tot=d.reduce((a,b)=>a+b,0)||1,B=pieBox(o,A,c,top,p);const st=BGC(o);
+ if(mode==="semi"){const R=Math.min(B.R*1.25,(B.cw-2*p)/2-4,B.ch-24),cy=B.cy+R*0.45;let a=Math.PI;d.forEach((v,i)=>{const a1=a+Math.PI*v/tot;s+=`<path d="${slice(B.cx,cy,R,R*0.6,a,a1)}" fill="${CL(o,i)}" stroke="${st}" stroke-width="2"/>`;a=a1});s+=txt(B.cx,cy-8,fmt(tot),Math.max(14,R*0.26),o.color,700,"middle")+txt(B.cx,cy+10,A.H[c],11,o.muted,400,"middle")}
+ else if(mode==="explode"){let a=-Math.PI/2;d.forEach((v,i)=>{const a1=a+2*Math.PI*v/tot,m=(a+a1)/2,off=B.R*0.07;s+=`<path d="${slice(B.cx+off*Math.cos(m),B.cy+off*Math.sin(m),B.R*0.92,0,a,a1)}" fill="${CL(o,i)}"/>`;if(o.vals&&v/tot>0.06)s+=txt(B.cx+B.R*0.58*Math.cos(m),B.cy+B.R*0.58*Math.sin(m)+4,Math.round(v/tot*100)+"%",11,"#fff",700,"middle");a=a1})}
+ else if(mode==="rose"){const mx=Math.max(...d)||1,n=d.length,da=2*Math.PI/n;d.forEach((v,i)=>{const a=-Math.PI/2+i*da;s+=`<path d="${slice(B.cx,B.cy,Math.max(4,B.R*Math.sqrt(v/mx)),B.R*0.12,a+0.02,a+da-0.02)}" fill="${CL(o,i)}" opacity=".9"/>`});for(let k=1;k<=3;k++)s+=`<circle cx="${B.cx}" cy="${B.cy}" r="${f1(B.R*k/3)}" fill="none" stroke="${o.muted}" stroke-opacity=".2"/>`}
+ else if(mode==="p3d"){const R=B.R*1.08,ry=0.55,dep=R*0.16,cy=B.cy-dep/2;for(let z=dep;z>0;z-=2){let a=-Math.PI/2;d.forEach((v,i)=>{const a1=a+2*Math.PI*v/tot;s+=`<path d="${slice(B.cx,cy+z,R,0,a,a1,ry)}" fill="${CL(o,i)}"/>`;a=a1})}s+=`<ellipse cx="${B.cx}" cy="${f1(cy+dep/2)}" rx="${f1(R)}" ry="${f1(R*ry+dep/2)}" fill="#000" opacity=".12"/>`;let a=-Math.PI/2;d.forEach((v,i)=>{const a1=a+2*Math.PI*v/tot;s+=`<path d="${slice(B.cx,cy,R,0,a,a1,ry)}" fill="${CL(o,i)}" stroke="${st}" stroke-opacity=".5" stroke-width="1"/>`;a=a1})}
+ else if(mode==="waffle"){const sz=Math.min(B.cw-2*p,B.ch)/10,x0=B.cx-sz*5,y0=B.cy-sz*5;let cells=[];d.forEach((v,i)=>{const k=Math.round(v/tot*100);for(let j=0;j<k;j++)cells.push(i)});while(cells.length<100)cells.push(-1);cells=cells.slice(0,100);cells.forEach((ci,j)=>{const x=x0+(j%10)*sz,y=y0+Math.floor(j/10)*sz;s+=`<rect x="${f1(x+1.5)}" y="${f1(y+1.5)}" width="${f1(sz-3)}" height="${f1(sz-3)}" rx="${f1(sz*0.2)}" fill="${ci<0?o.muted:CL(o,ci)}" opacity="${ci<0?.15:1}"/>`})}
+ else if(mode==="rings"){const n=Math.min(d.length,6),mx=/%/.test(A.H[c])?100:Math.max(...d)||1,bw=B.R/(n+1)*0.85;for(let i=0;i<n;i++){const r=B.R-i*(bw*1.2),pc=Math.min(0.999,d[i]/mx);s+=`<circle cx="${B.cx}" cy="${B.cy}" r="${f1(r)}" fill="none" stroke="${CL(o,i)}" stroke-opacity=".15" stroke-width="${f1(bw)}"/>`;if(pc>0)s+=`<path d="${arc(B.cx,B.cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*pc)}" fill="none" stroke="${CL(o,i)}" stroke-width="${f1(bw)}" stroke-linecap="round"/>`}return s+pieLeg(o,A,d.slice(0,n),0,B,top,p,A.labels.slice(0,n).map((l,i)=>l+"  "+(/%/.test(A.H[c])?Math.round(d[i])+"%":fmt(d[i]))))}
+ else if(mode==="nested"){const cols=SC(o,A).slice(0,2);const D2=cols.map(cc=>vals(A,cc).map(v=>Math.max(0,v)));D2.forEach((dd,k)=>{const tt=dd.reduce((a,b)=>a+b,0)||1;let a=-Math.PI/2;const R=k?B.R*0.62:B.R,r=k?B.R*0.3:B.R*0.68;dd.forEach((v,i)=>{const a1=a+2*Math.PI*v/tt;s+=`<path d="${slice(B.cx,B.cy,R,r,a,a1)}" fill="${CL(o,i)}" fill-opacity="${k?.65:1}" stroke="${st}" stroke-width="2"/>`;a=a1})});s+=txt(B.cx,B.cy-B.R-4<top?top:B.cy+4,"",1,o.color);return s+pieLeg(o,A,d,tot,B,top,p)+txt(p,o.h-6,cols.map(cc=>A.H[cc]).join(" ◎ "),10,o.muted)}
+ return s+pieLeg(o,A,d,tot,B,top,p)}
+["semi","explode","rose","p3d","waffle","rings","nested"].forEach(m=>XR["pie_"+m]=(o,A)=>pieX(o,A,m));
+
+/* ---------- اسکیٹر / ببل ---------- */
+function scatR(o,A,mode){const cols=SC(o,A);if(cols.length<2)return colsR(o,A,"cluster");const xs=vals(A,cols[0]),ys=vals(A,cols[1]),zs=mode==="bubble"&&cols[2]!=null?vals(A,cols[2]):null;const{p,top,head}=chartHead(o,A,cols.slice(0,mode==="bubble"?3:2));let s=head;
+ const nx=nice(Math.min(...xs),Math.max(...xs)),ny=nice(Math.min(...ys),Math.max(...ys));const x0=p+46,x1=o.w-p-8,y0=top+10,y1=o.h-p-34;const X=v=>x0+(v-nx.lo)/(nx.hi-nx.lo||1)*(x1-x0),Y=v=>y1-(v-ny.lo)/(ny.hi-ny.lo||1)*(y1-y0);
+ for(let v=ny.lo;v<=ny.hi+1e-9;v+=ny.st){s+=`<line x1="${x0}" x2="${x1}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${o.muted}" stroke-opacity=".16"/>`+txt(x0-6,Y(v)+4,fmt(v),10,o.muted,400,"end")}
+ for(let v=nx.lo;v<=nx.hi+1e-9;v+=nx.st){s+=`<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${y0}" y2="${y1}" stroke="${o.muted}" stroke-opacity=".1"/>`+txt(X(v),y1+14,fmt(v),10,o.muted,400,"middle")}
+ s+=txt((x0+x1)/2,o.h-p+2,A.H[cols[0]],11,o.muted,600,"middle")+txt(x0-40,y0-2,A.H[cols[1]],11,o.muted,600);
+ const zm=zs?Math.max(...zs.map(Math.abs))||1:1,rmx=Math.min(o.w,o.h)*0.08;
+ if(mode==="trend"&&xs.length>1){const n=xs.length,mxv=xs.reduce((a,b)=>a+b,0)/n,myv=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mxv)*(ys[i]-myv);sxx+=(x-mxv)**2;syy+=(ys[i]-myv)**2});const b=sxx?sxy/sxx:0,a=myv-b*mxv,r2=sxx&&syy?(sxy*sxy)/(sxx*syy):0;
+  s+=`<line x1="${f1(X(nx.lo))}" y1="${f1(Y(a+b*nx.lo))}" x2="${f1(X(nx.hi))}" y2="${f1(Y(a+b*nx.hi))}" stroke="${CL(o,3)}" stroke-width="2.5" stroke-dasharray="7 5" clip-path="url(#cp_${o.id})"/><clipPath id="cp_${o.id}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`+txt(x1,y0+4,"R² = "+r2.toFixed(2),12,CL(o,3),700,"end")}
+ xs.forEach((x,i)=>{const r=zs?Math.max(5,rmx*Math.sqrt(Math.abs(zs[i])/zm)):6;s+=`<circle cx="${f1(X(x))}" cy="${f1(Y(ys[i]))}" r="${f1(r)}" fill="${CL(o,zs?i:0)}" fill-opacity="${zs?.6:.85}" stroke="${zs?CL(o,i):BGC(o)}" stroke-width="1.5"/>`;if((zs||o.vals)&&xs.length<=14)s+=txt(X(x),Y(ys[i])-r-4,clip(A.labels[i],90,10),10,o.muted,600,"middle")});return s}
+XR.scatter=(o,A)=>scatR(o,A,"scatter");XR.bubble=(o,A)=>scatR(o,A,"bubble");XR.trend=(o,A)=>scatR(o,A,"trend");
+
+/* ---------- شماریاتی ---------- */
+XR.hist=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const d=vals(A,c);const lo=Math.min(...d),hi=Math.max(...d);const k=Math.max(4,Math.min(12,Math.ceil(Math.sqrt(d.length))+1)),w=(hi-lo)/k||1;const B=new Array(k).fill(0);d.forEach(v=>B[Math.min(k-1,Math.floor((v-lo)/w))]++);
+ const F=axisV(o,A,[c],0,Math.max(...B),{});let s=F.s;const gw=(F.x1-F.x0)/k;B.forEach((v,i)=>{const x=F.x0+i*gw,y=F.Y(v);s+=`<rect x="${f1(x+1)}" y="${f1(y)}" width="${f1(gw-2)}" height="${f1(F.y1-y)}" fill="${CL(o,0)}" rx="2"/>`;if(o.vals&&v)s+=txt(x+gw/2,y-5,v,10,o.color,600,"middle");if(k<=10||i%2===0)s+=txt(x+gw/2,F.y1+15,fmt(lo+i*w)+"–"+fmt(lo+(i+1)*w),9.5,o.muted,400,"middle")});return s};
+function quart(a){a=a.slice().sort((x,y)=>x-y);const q=p=>{const i=(a.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return a[l]+(a[h]-a[l])*(i-l)};return{mn:a[0],q1:q(.25),md:q(.5),q3:q(.75),mx:a[a.length-1],avg:a.reduce((x,y)=>x+y,0)/a.length}}
+XR.box=(o,A)=>{let cols=SC(o,A);if(cols.length<2)cols=A.numCols.slice(0,8);if(!cols.length)return"";const Q=cols.map(c=>quart(vals(A,c)));const F=axisV(o,A,cols,Math.min(0,...Q.map(q=>q.mn)),Math.max(...Q.map(q=>q.mx)),{lg:false});let s=F.s;const gw=(F.x1-F.x0)/cols.length,bw=Math.min(60,gw*0.5);
+ Q.forEach((q,k)=>{const cx=F.x0+gw*k+gw/2,col=CL(o,k);s+=`<line x1="${f1(cx)}" x2="${f1(cx)}" y1="${f1(F.Y(q.mx))}" y2="${f1(F.Y(q.mn))}" stroke="${col}" stroke-width="2"/><line x1="${f1(cx-bw/4)}" x2="${f1(cx+bw/4)}" y1="${f1(F.Y(q.mx))}" y2="${f1(F.Y(q.mx))}" stroke="${col}" stroke-width="2"/><line x1="${f1(cx-bw/4)}" x2="${f1(cx+bw/4)}" y1="${f1(F.Y(q.mn))}" y2="${f1(F.Y(q.mn))}" stroke="${col}" stroke-width="2"/><rect x="${f1(cx-bw/2)}" y="${f1(F.Y(q.q3))}" width="${f1(bw)}" height="${f1(Math.max(1,F.Y(q.q1)-F.Y(q.q3)))}" rx="5" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/><line x1="${f1(cx-bw/2)}" x2="${f1(cx+bw/2)}" y1="${f1(F.Y(q.md))}" y2="${f1(F.Y(q.md))}" stroke="${col}" stroke-width="3"/><circle cx="${f1(cx)}" cy="${f1(F.Y(q.avg))}" r="3.5" fill="${BGC(o)}" stroke="${col}" stroke-width="2"/>`+txt(cx,F.y1+15,clip(A.H[cols[k]],gw-4,11),11,o.muted,400,"middle");if(o.vals)s+=txt(cx+bw/2+4,F.Y(q.md)+4,fmt(q.md),10,o.color,600)});return s};
+XR.pareto=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const idx=A.labels.map((_,i)=>i),d0=vals(A,c);idx.sort((a,b)=>d0[b]-d0[a]);const d=idx.map(i=>d0[i]),L=idx.map(i=>A.labels[i]),tot=d.reduce((a,b)=>a+b,0)||1;
+ const F=axisV(o,A,[c],0,Math.max(...d),{rAxis:true});let s=F.s;const n=d.length,gw=(F.x1-F.x0)/n,bw=Math.min(50,gw*0.7);let cum=0;const pts=[];
+ d.forEach((v,i)=>{const x=F.x0+gw*i+gw/2;s+=`<rect x="${f1(x-bw/2)}" y="${f1(F.Y(v))}" width="${f1(bw)}" height="${f1(F.y1-F.Y(v))}" rx="4" fill="${CL(o,0)}"/>`;cum+=v;pts.push([x,F.y1-(cum/tot)*(F.y1-F.y0)])});
+ for(let k=0;k<=4;k++)s+=txt(F.x1+6,F.y1-(F.y1-F.y0)*k/4+4,k*25+"%",10,CL(o,3),600);s+=`<line x1="${F.x0}" x2="${F.x1}" y1="${f1(F.y1-(F.y1-F.y0)*0.8)}" y2="${f1(F.y1-(F.y1-F.y0)*0.8)}" stroke="${CL(o,3)}" stroke-dasharray="4 4" stroke-opacity=".6"/>`;
+ s+=`<path d="${pts.map((q,i)=>(i?"L":"M")+f1(q[0])+" "+f1(q[1])).join(" ")}" fill="none" stroke="${CL(o,3)}" stroke-width="2.5"/>`+pts.map(q=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4" fill="${CL(o,3)}"/>`).join("");
+ return s+xLabels(o,{labels:L},F,i=>F.x0+gw*i+gw/2,n)};
+XR.heat=(o,A)=>{let cols=SC(o,A);if(cols.length<2)cols=A.numCols.slice(0,10);if(!cols.length)return"";const{p,top,head}=chartHead(o,A,[]);let s=o.ttl?head:"";const t0=o.ttl?top:p;const n=A.R.length,lw=Math.min(o.w*0.22,Math.max(30,...A.labels.map(l=>tw(l,12)))+12);
+ const D=cols.map(c=>vals(A,c)),all=D.flat(),lo=Math.min(...all),hi=Math.max(...all),rg=hi-lo||1;const x0=p+lw,cw=(o.w-p-x0)/cols.length,ch=(o.h-t0-p-22)/n;
+ cols.forEach((c,k)=>s+=txt(x0+k*cw+cw/2,t0+12,clip(A.H[c],cw-4,11,600),11,o.muted,600,"middle"));
+ for(let i=0;i<n;i++){const y=t0+20+i*ch;s+=txt(x0-8,y+ch/2+4,clip(A.labels[i],lw-10,12),12,o.muted,400,"end");cols.forEach((c,k)=>{const v=D[k][i],a=(v-lo)/rg;s+=`<rect x="${f1(x0+k*cw+1.5)}" y="${f1(y+1.5)}" width="${f1(cw-3)}" height="${f1(ch-3)}" rx="5" fill="${CL(o,0)}" fill-opacity="${f1(0.08+a*0.92)}"/>`;if(o.vals&&ch>14&&cw>28)s+=txt(x0+k*cw+cw/2,y+ch/2+4,fmt(v),Math.min(12,ch*0.45),a>0.55?"#fff":o.color,600,"middle")})}return s};
+function radarR(o,A,fill){let cols=SC(o,A);if(!cols.length)return"";const{p,top,head}=chartHead(o,A,cols);let s=head;const n=Math.min(A.R.length,12);if(n<3)return colsR(o,A,"cluster");const lg=cols.length>1?20:0;
+ const R=Math.max(20,Math.min(o.w-2*p-120,o.h-top-p-lg-30)/2),cx=o.w/2,cy=top+(o.h-top-p-lg)/2;const mx=niceMax(Math.max(1,...cols.map(c=>Math.max(...vals(A,c).slice(0,n)))));const P=(i,r)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ for(let k=1;k<=4;k++)s+=`<polygon points="${Array.from({length:n},(_,i)=>P(i,R*k/4).map(f1).join(",")).join(" ")}" fill="${k%2?o.muted:"none"}" fill-opacity=".05" stroke="${o.muted}" stroke-opacity=".25"/>`;
+ for(let i=0;i<n;i++){const q=P(i,R),q2=P(i,R+16);s+=`<line x1="${cx}" y1="${cy}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="${o.muted}" stroke-opacity=".25"/>`+txt(q2[0],q2[1]+4,clip(A.labels[i],100,11),11,o.muted,600,Math.abs(q2[0]-cx)<8?"middle":q2[0]>cx?"start":"end")}
+ cols.forEach((c,k)=>{const d=vals(A,c);const pts=Array.from({length:n},(_,i)=>P(i,R*Math.max(0,d[i])/mx));s+=`<polygon points="${pts.map(q=>q.map(f1).join(",")).join(" ")}" fill="${CL(o,k)}" fill-opacity="${fill?.35:.06}" stroke="${CL(o,k)}" stroke-width="2.5"/>`+pts.map(q=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.5" fill="${CL(o,k)}"/>`).join("")});return s+lgd(o,cols.map(c=>A.H[c]),o.h-p+2)}
+XR.radar=(o,A)=>radarR(o,A,false);XR.radar_fill=(o,A)=>radarR(o,A,true);
+
+/* ---------- مالیاتی ---------- */
+XR.waterfall=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const d=vals(A,c);let run=0,lo=0,hi=0;const st=d.map(v=>{const a=run;run+=v;lo=Math.min(lo,run);hi=Math.max(hi,run);return[a,run]});
+ const F=axisV(o,A,[c],lo,hi,{});let s=F.s;const n=d.length+1,gw=(F.x1-F.x0)/n,bw=Math.min(54,gw*0.66);const X=i=>F.x0+gw*i+gw/2;
+ st.forEach(([a,b],i)=>{const v=d[i],tp=F.Y(Math.max(a,b)),h=Math.max(1,Math.abs(F.Y(a)-F.Y(b)));s+=`<rect x="${f1(X(i)-bw/2)}" y="${f1(tp)}" width="${f1(bw)}" height="${f1(h)}" rx="3" fill="${v>=0?CL(o,1):CL(o,3)}"/>`;if(i<st.length-1)s+=`<line x1="${f1(X(i)+bw/2)}" x2="${f1(X(i+1)-bw/2)}" y1="${f1(F.Y(b))}" y2="${f1(F.Y(b))}" stroke="${o.muted}" stroke-dasharray="3 3"/>`;s+=vlab(o,X(i),tp-5,v)});
+ const tp=Math.min(F.Y(run),F.Y(0)),h=Math.max(1,Math.abs(F.Y(run)-F.Y(0)));s+=`<rect x="${f1(X(n-1)-bw/2)}" y="${f1(tp)}" width="${f1(bw)}" height="${f1(h)}" rx="3" fill="${CL(o,0)}"/>`+vlab(o,X(n-1),tp-5,run);
+ return s+xLabels(o,{labels:A.labels.concat([t("total")])},F,X,n)};
+function ohlcR(o,A,candle){let cols=SC(o,A);if(cols.length<4)cols=A.numCols.slice(0,4);if(cols.length<4)return lineR(o,A,"line");const[O,H,L,C]=cols.map(c=>vals(A,c));const lo=Math.min(...L),hi=Math.max(...H);
+ const{p,top,head}=chartHead(o,{H:A.H},[]);let s=o.ttl?head:"";const ny=nice(lo,hi),x0=p+50,x1=o.w-p-4,y0=(o.ttl?top:p)+6,y1=o.h-p-20,Y=v=>y1-(v-ny.lo)/(ny.hi-ny.lo||1)*(y1-y0);
+ for(let v=ny.lo;v<=ny.hi+1e-9;v+=ny.st)s+=`<line x1="${x0}" x2="${x1}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${o.muted}" stroke-opacity=".16"/>`+txt(x0-6,Y(v)+4,fmt(v),10,o.muted,400,"end");
+ const n=O.length,gw=(x1-x0)/n,bw=Math.min(22,gw*0.6);const up="#16a34a",dn="#dc2626";
+ for(let i=0;i<n;i++){const cx=x0+gw*i+gw/2,u=C[i]>=O[i],col=u?up:dn;s+=`<line x1="${f1(cx)}" x2="${f1(cx)}" y1="${f1(Y(H[i]))}" y2="${f1(Y(L[i]))}" stroke="${col}" stroke-width="1.6"/>`;
+  if(candle)s+=`<rect x="${f1(cx-bw/2)}" y="${f1(Y(Math.max(O[i],C[i])))}" width="${f1(bw)}" height="${f1(Math.max(1.5,Math.abs(Y(O[i])-Y(C[i]))))}" rx="2" fill="${u?up:dn}" fill-opacity="${u?.85:1}"/>`;
+  else s+=`<line x1="${f1(cx-bw/2)}" x2="${f1(cx)}" y1="${f1(Y(O[i]))}" y2="${f1(Y(O[i]))}" stroke="${col}" stroke-width="2.2"/><line x1="${f1(cx)}" x2="${f1(cx+bw/2)}" y1="${f1(Y(C[i]))}" y2="${f1(Y(C[i]))}" stroke="${col}" stroke-width="2.2"/>`}
+ return s+xLabels(o,A,{x0,x1,y1},i=>x0+gw*i+gw/2,n)}
+XR.candle=(o,A)=>ohlcR(o,A,true);XR.ohlc=(o,A)=>ohlcR(o,A,false);
+function comboR(o,A,dual){const cols=SC(o,A);if(cols.length<2)return colsR(o,A,"cluster");const b=vals(A,cols[0]),L=cols.slice(1).map(c=>vals(A,c));const n=b.length;
+ const mxA=dual?Math.max(1,...b):Math.max(1,...b,...L.flat());const F=axisV(o,A,cols,Math.min(0,...b),mxA,{rAxis:dual});let s=F.s;const gw=(F.x1-F.x0)/n,bw=Math.min(46,gw*0.6),X=i=>F.x0+gw*i+gw/2;
+ b.forEach((v,i)=>s+=`<rect x="${f1(X(i)-bw/2)}" y="${f1(Math.min(F.Y(v),F.Y(0)))}" width="${f1(bw)}" height="${f1(Math.max(1,Math.abs(F.Y(v)-F.Y(0))))}" rx="5" fill="${CL(o,0)}" opacity=".9"/>`);
+ let Y2=F.Y;if(dual){const m2=niceMax(Math.max(1,...L[0])),l2=Math.min(0,...L[0])<0?-niceMax(-Math.min(...L[0])):0,r2=m2-l2||1;Y2=v=>F.y1-(v-l2)/r2*(F.y1-F.y0);for(let k=0;k<=4;k++)s+=txt(F.x1+6,F.y1-(F.y1-F.y0)*k/4+4,fmt(l2+r2*k/4),10,CL(o,1),600)}
+ L.forEach((d,k)=>{const Yk=dual&&k===0?Y2:F.Y;const pts=d.map((v,i)=>[X(i),Yk(v)]);s+=`<path d="${dual?pts.map((q,i)=>(i?"L":"M")+f1(q[0])+" "+f1(q[1])).join(" "):smoothP(pts)}" fill="none" stroke="${CL(o,k+1)}" stroke-width="3"/>`+pts.map(q=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4.5" fill="${BGC(o)}" stroke="${CL(o,k+1)}" stroke-width="2.5"/>`).join("")});
+ return s+xLabels(o,A,F,X,n)+lgd(o,cols.map(c=>A.H[c]),o.h-F.p+2)}
+XR.combo=(o,A)=>comboR(o,A,false);XR.dual=(o,A)=>comboR(o,A,true);
+
+/* ---------- خاص / انفوگرافک ---------- */
+XR.funnel=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),n=Math.min(d.length,10),mx=Math.max(...d)||1,W=o.w-2*p-10,rh=(o.h-top-p)/n;
+ for(let i=0;i<n;i++){const w1=W*Math.max(0.12,d[i]/mx),w2=W*Math.max(0.12,(i<n-1?d[i+1]:d[i]*0.8)/mx),y=top+i*rh,cx=o.w/2;s+=`<path d="M${f1(cx-w1/2)} ${f1(y)} L${f1(cx+w1/2)} ${f1(y)} L${f1(cx+w2/2)} ${f1(y+rh-3)} L${f1(cx-w2/2)} ${f1(y+rh-3)}Z" fill="${CL(o,i)}"/>`+txt(cx,y+rh/2-(rh>34?2:-4),clip(A.labels[i],w2-10,Math.min(13,rh*0.36),700),Math.min(13,rh*0.36),"#fff",700,"middle");if(rh>34)s+=txt(cx,y+rh/2+13,fmt(d[i])+"  ·  "+Math.round(d[i]/(d[0]||1)*100)+"%",11,"#fff",400,"middle")}return s};
+XR.pyramid=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),n=Math.min(d.length,8);const H=o.h-top-p,Wb=Math.min(o.w*0.55,H*1.2),cx=p+Wb/2+10,rh=H/n,tot=d.slice(0,n).reduce((a,b)=>a+b,0)||1;
+ for(let i=0;i<n;i++){const ya=top+i*rh,yb=ya+rh-3,wa=Wb*(i/n),wb=Wb*((i+1)/n);s+=`<path d="M${f1(cx-wa/2)} ${f1(ya)} L${f1(cx+wa/2)} ${f1(ya)} L${f1(cx+wb/2)} ${f1(yb)} L${f1(cx-wb/2)} ${f1(yb)}Z" fill="${CL(o,i)}"/>`;const lx=cx+Wb/2+18;s+=`<line x1="${f1(cx+(wa+wb)/4+4)}" x2="${f1(lx-4)}" y1="${f1(ya+rh/2)}" y2="${f1(ya+rh/2)}" stroke="${CL(o,i)}" stroke-opacity=".6"/>`+txt(lx,ya+rh/2-2,clip(A.labels[i],o.w-lx-p,13,700),13,o.color,700)+txt(lx,ya+rh/2+13,fmt(d[i])+(o.vals?"  ("+Math.round(d[i]/tot*100)+"%)":""),11,o.muted)}return s};
+function tmap(it,x,y,w,h,out){if(!it.length)return;if(it.length===1){out.push(Object.assign({x,y,w,h},it[0]));return}const tot=it.reduce((a,b)=>a+b.v,0)||1;let acc=0,k=0;while(k<it.length-1&&acc+it[k].v<=tot/2){acc+=it[k].v;k++}if(k===0){acc=it[0].v;k=1}const r=acc/tot;if(w>=h){tmap(it.slice(0,k),x,y,w*r,h,out);tmap(it.slice(k),x+w*r,y,w*(1-r),h,out)}else{tmap(it.slice(0,k),x,y,w,h*r,out);tmap(it.slice(k),x,y+h*r,w,h*(1-r),out)}}
+XR.treemap=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),tot=d.reduce((a,b)=>a+Math.max(0,b),0)||1;const it=d.map((v,i)=>({v:Math.max(0,v),i})).filter(q=>q.v>0).sort((a,b)=>b.v-a.v);const out=[];tmap(it,p,top,o.w-2*p,o.h-top-p,out);
+ out.forEach(r=>{s+=`<rect x="${f1(r.x+2)}" y="${f1(r.y+2)}" width="${f1(Math.max(1,r.w-4))}" height="${f1(Math.max(1,r.h-4))}" rx="8" fill="${CL(o,r.i)}" fill-opacity="${r.i>=o.acc.length?.7:1}"/>`;if(r.w>50&&r.h>30){const fs=Math.max(10,Math.min(18,r.w/9,r.h/3.5));s+=txt(r.x+10,r.y+fs+8,clip(A.labels[r.i],r.w-18,fs,700),fs,"#fff",700);if(r.h>fs*2.6)s+=txt(r.x+10,r.y+fs*2+14,fmt(r.v)+(o.vals?"  ·  "+Math.round(r.v/tot*100)+"%":""),Math.max(10,fs*0.72),"#fff",400)}});return s};
+XR.gantt=(o,A)=>{const cols=SC(o,A);if(cols.length<2)return barsH(o,A,"cluster");const S=vals(A,cols[0]),Dd=vals(A,cols[1]);const{p,top,head}=chartHead(o,A,cols);let s=head;const n=Math.min(S.length,Math.max(1,Math.floor((o.h-top-p-20)/18)));
+ const lw=Math.min(o.w*0.28,Math.max(30,...A.labels.slice(0,n).map(l=>tw(l,12)))+14),x0=p+lw,x1=o.w-p-8,y0=top+18,y1=o.h-p,rowH=(y1-y0)/n;const lo=Math.min(...S),hi=Math.max(...S.map((v,i)=>v+Dd[i])),X=v=>x0+(v-lo)/(hi-lo||1)*(x1-x0);const step=niceMax((hi-lo)/8)||1;
+ for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step){s+=`<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${top+6}" y2="${y1}" stroke="${o.muted}" stroke-opacity=".15"/>`+txt(X(v),top+12,fmt(v),10,o.muted,400,"middle")}
+ for(let i=0;i<n;i++){const y=y0+i*rowH,bh=Math.min(24,rowH*0.66);if(i%2)s+=`<rect x="${p}" y="${f1(y)}" width="${o.w-2*p}" height="${f1(rowH)}" fill="${o.muted}" opacity=".06"/>`;s+=txt(x0-10,y+rowH/2+4,clip(A.labels[i],lw-14,12),12,o.color,600,"end")+`<rect x="${f1(X(S[i]))}" y="${f1(y+(rowH-bh)/2)}" width="${f1(Math.max(4,X(S[i]+Dd[i])-X(S[i])))}" height="${f1(bh)}" rx="${bh/2}" fill="${CL(o,i)}"/>`;if(o.vals&&X(S[i]+Dd[i])-X(S[i])>34)s+=txt((X(S[i])+X(S[i]+Dd[i]))/2,y+rowH/2+4,fmt(Dd[i]),10,"#fff",700,"middle")}return s};
+XR.timeline=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);const{p,top,head}=chartHead(o,A,c>=0?[c]:[]);let s=head;const n=Math.min(A.R.length,10),d=c>=0?vals(A,c):[];const y=top+(o.h-top-p)/2,cw0=Math.min(160,(o.w-2*p)/Math.max(1,Math.ceil(n/2))*0.92),x0=p+cw0/2,x1=o.w-p-cw0/2,gx=(x1-x0)/Math.max(1,n-1);
+ s+=`<line x1="${x0-10}" x2="${x1+10}" y1="${f1(y)}" y2="${f1(y)}" stroke="${o.muted}" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
+ for(let i=0;i<n;i++){const x=n<2?(x0+x1)/2:x0+gx*i,up=i%2===0,col=CL(o,i),cw=Math.min(cw0,n<2?cw0:gx*1.9),ch=Math.min(70,(o.h-top-p)/2-24),cy=up?y-22-ch:y+22;
+  s+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${f1(y)}" y2="${f1(up?y-22:y+22)}" stroke="${col}" stroke-width="2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${col}" stroke="${BGC(o)}" stroke-width="3"/><rect x="${f1(x-cw/2)}" y="${f1(cy)}" width="${f1(cw)}" height="${f1(ch)}" rx="10" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-opacity=".5"/>`+txt(x,cy+ch*0.42,clip(A.labels[i],cw-10,12,700),12,o.color,700,"middle");if(c>=0)s+=txt(x,cy+ch*0.42+17,fmt(d[i]),12,col,700,"middle")}return s};
+XR.picto=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),n=Math.min(d.length,Math.max(1,Math.floor((o.h-top-p)/26))),mx=Math.max(...d)||1,lw=Math.min(o.w*0.26,Math.max(...A.labels.slice(0,n).map(l=>tw(l,12)))+12),rh=(o.h-top-p)/n,K=10;
+ const ic=o.ico||(RS&&RS.icon)||"●";const sz=Math.min(rh*0.8,(o.w-2*p-lw-60)/K);
+ for(let i=0;i<n;i++){const y=top+i*rh,u=d[i]/mx*K;s+=txt(p+lw-10,y+rh/2+4,clip(A.labels[i],lw-12,12),12,o.muted,400,"end");for(let k=0;k<K;k++){const on=k<Math.floor(u)?1:k<u?0.55:0.13;s+=`<g opacity="${on}">`+txt(p+lw+k*sz+sz/2,y+rh/2+sz*0.36,ic,sz*0.9,CL(o,i),400,"middle")+`</g>`}s+=txt(p+lw+K*sz+8,y+rh/2+4,fmt(d[i]),12,o.color,700)}return s};
+XR.thermo=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),v=agg(d,o.agg||autoAgg(A.H[c])),mx=/%/.test(A.H[c])?100:niceMax(Math.max(...d,v)),pc=Math.max(0,Math.min(1,v/mx));
+ const H=o.h-top-p-10,bw=Math.min(36,o.w*0.12),cx=o.w*0.38,br=bw*0.95,ty=top+6,by=top+H-br;const col=CL(o,3);
+ s+=`<rect x="${f1(cx-bw/2)}" y="${f1(ty)}" width="${f1(bw)}" height="${f1(by-ty)}" rx="${bw/2}" fill="${o.muted}" fill-opacity=".15"/><circle cx="${f1(cx)}" cy="${f1(by)}" r="${f1(br)}" fill="${col}"/><rect x="${f1(cx-bw/2+6)}" y="${f1(by-(by-ty-10)*pc)}" width="${f1(bw-12)}" height="${f1((by-ty-10)*pc+4)}" rx="${(bw-12)/2}" fill="${col}"/>`;
+ for(let k=0;k<=5;k++){const y=by-(by-ty-10)*k/5;s+=`<line x1="${f1(cx+bw/2+4)}" x2="${f1(cx+bw/2+14)}" y1="${f1(y)}" y2="${f1(y)}" stroke="${o.muted}"/>`+txt(cx+bw/2+18,y+4,fmt(mx*k/5),10,o.muted)}
+ return s+txt(o.w*0.75,top+H*0.45,fmt(v),Math.max(16,Math.min(42,o.w*0.09)),o.color,700,"middle")+txt(o.w*0.75,top+H*0.45+22,Math.round(pc*100)+"%",13,col,700,"middle")};
+XR.speedo=(o,A)=>{const c=colOf(A,Array.isArray(o.n)?o.n[0]:o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),v=agg(d,o.agg||"avg"),mx=/%/.test(A.H[c])?100:niceMax(Math.max(...d)),pc=Math.max(0,Math.min(1,v/mx));
+ const R=Math.max(16,Math.min((o.w-2*p)/2-8,o.h-top-p-40)),cx=o.w/2,cy=top+R+8;const zc=["#ef4444","#f59e0b","#eab308","#84cc16","#22c55e"];
+ zc.forEach((z,i)=>s+=`<path d="${slice(cx,cy,R,R*0.78,Math.PI+Math.PI*i/5+0.01,Math.PI+Math.PI*(i+1)/5-0.01)}" fill="${z}"/>`);
+ for(let k=0;k<=10;k++){const a=Math.PI+Math.PI*k/10;s+=`<line x1="${f1(cx+R*0.72*Math.cos(a))}" y1="${f1(cy+R*0.72*Math.sin(a))}" x2="${f1(cx+R*0.66*Math.cos(a))}" y2="${f1(cy+R*0.66*Math.sin(a))}" stroke="${o.muted}" stroke-width="${k%5?1:2}"/>`;if(k%2===0)s+=txt(cx+R*0.56*Math.cos(a),cy+R*0.56*Math.sin(a)+4,fmt(mx*k/10),9.5,o.muted,400,"middle")}
+ const a=Math.PI+Math.PI*pc;s+=`<path d="M${f1(cx+R*0.7*Math.cos(a))} ${f1(cy+R*0.7*Math.sin(a))} L${f1(cx+7*Math.cos(a+Math.PI/2))} ${f1(cy+7*Math.sin(a+Math.PI/2))} L${f1(cx-7*Math.cos(a+Math.PI/2))} ${f1(cy-7*Math.sin(a+Math.PI/2))}Z" fill="${o.color}"/><circle cx="${cx}" cy="${cy}" r="10" fill="${o.color}"/>`;
+ return s+txt(cx,cy+30,fmt(v),Math.max(14,R*0.2),o.color,700,"middle")};
+XR.kpis=(o,A)=>{let cols=SC(o,A);if(cols.length<2)cols=A.numCols.slice(0,6);if(!cols.length)return"";const n=cols.length,c2=n<=3?n:Math.ceil(n/2),r2=Math.ceil(n/c2),g=12,p=12,cw=(o.w-2*p-(c2-1)*g)/c2,ch=(o.h-2*p-(r2-1)*g)/r2;let s="";
+ cols.forEach((c,k)=>{const x=p+(k%c2)*(cw+g),y=p+Math.floor(k/c2)*(ch+g),d=vals(A,c),how=autoAgg(A.H[c]),v=agg(d,how),col=CL(o,k);const last=d[d.length-1],prev=d[d.length-2]||last,chg=prev?((last-prev)/Math.abs(prev))*100:0;
+  s+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(cw)}" height="${f1(ch)}" rx="14" fill="${col}" fill-opacity=".1" stroke="${col}" stroke-opacity=".35"/><circle cx="${f1(x+22)}" cy="${f1(y+22)}" r="6" fill="${col}"/>`+txt(x+36,y+26,clip(A.H[c],cw-50,12,600),12,o.muted,600)+txt(x+16,y+30+Math.min(34,ch*0.3),fmt(v),Math.max(14,Math.min(32,ch*0.28,cw/5)),o.color,700)+txt(x+cw-12,y+26,(chg>=0?"▲":"▼")+Math.abs(chg).toFixed(1)+"%",11,chg>=0?"#16a34a":"#dc2626",700,"end");
+  const sy=y+ch*0.62,sh=ch*0.3,mxv=Math.max(...d),mnv=Math.min(...d),rg=mxv-mnv||1;if(d.length>1&&sh>10){const pts=d.map((q,i)=>[x+14+(cw-28)*i/(d.length-1),sy+sh-(q-mnv)/rg*sh]);s+=`<path d="${smoothP(pts)}" fill="none" stroke="${col}" stroke-width="2.2"/>`}});return s};
+
+/* ---------- کیٹلاگ (ہر قسم) ---------- */
+const FAMS=[["col","📊","کالم","Column"],["bar","📶","بار","Bar"],["line","📈","لائن","Line"],["area","🏔️","ایریا","Area"],["pie","🥧","پائی / ڈونٹ","Pie / Donut"],["scat","✳️","اسکیٹر / ببل","Scatter / Bubble"],["stat","📐","شماریاتی","Statistical"],["fin","💹","مالیاتی","Financial"],["info","🎯","انفوگرافک","Infographic"]];
+/* [kind, icon, اردو, English, family, dataset, n] */
+const CT=[
+ ["bar","📊","کلسٹرڈ کالم","Clustered Column","col","sales",[0,1]],["col_stack","🧱","اسٹیکڈ کالم","Stacked Column","col","quarter",[0,1,2]],["col_pct","💯","100% کالم","100% Column","col","quarter",[0,1,2]],["col_3d","🧊","3D کالم","3D Column","col","sales",[0]],
+ ["col_pill","💊","گول کالم","Rounded Column","col","week",[0]],["col_grad","🌈","گریڈینٹ کالم","Gradient Column","col","sales",[0,1]],["col_lolli","🍭","لالی پاپ","Lollipop","col","score",[0]],["col_neg","➕","مثبت / منفی","Positive / Negative","col","profit",[0]],
+ ["hbar","📶","افقی بار","Horizontal Bar","bar","country",0],["bar_cluster","📊","کلسٹرڈ بار","Clustered Bar","bar","quarter",[0,1]],["bar_stack","🧱","اسٹیکڈ بار","Stacked Bar","bar","quarter",[0,1,2]],["bar_pct","💯","100% بار","100% Bar","bar","survey",[0,1,2]],
+ ["bar_butterfly","🦋","بٹر فلائی / آبادی","Butterfly / Population","bar","pop",[0,1]],["bar_bullet","🎯","بلٹ چارٹ","Bullet Chart","bar","target",[0,1]],["progress","⏳","پروگریس بار","Progress Bars","bar","task",0],
+ ["line","📈","لائن","Line","line","sales",[0,1]],["line_smooth","〰️","اسموتھ لائن","Smooth Line","line","year",[0,1,2]],["line_step","📶","اسٹیپ لائن","Step Line","line","price",[0]],["line_markers","🔵","مارکر لائن","Line with Markers","line","sales",[0]],
+ ["line_dots","⚬","ڈاٹ لائن","Dotted Line","line","year",[0,1]],["slope","↗️","سلوپ چارٹ","Slope Chart","line","slope",[0,1]],["dumbbell","🏋️","ڈمبل چارٹ","Dumbbell Chart","line","slope",[0,1]],["spark","⚡","اسپارک لائنز","Sparklines","line","year",[0,1,2]],
+ ["area","🏔️","ایریا","Area","area","sales",[0,1]],["area_smooth","🌊","اسموتھ ایریا","Smooth Area","area","visits",[0,1]],["area_stack","⛰️","اسٹیکڈ ایریا","Stacked Area","area","year",[0,1,2]],["area_pct","💯","100% ایریا","100% Area","area","year",[0,1,2]],
+ ["pie","🥧","پائی","Pie","pie","share",0],["donut","🍩","ڈونٹ","Donut","pie","share",0],["pie_semi","🌗","ہاف ڈونٹ","Half Donut","pie","budget",0],["pie_explode","💥","الگ پائی","Exploded Pie","pie","share",0],
+ ["pie_p3d","🧁","3D پائی","3D Pie","pie","budget",0],["pie_rose","🌹","روز / پولر","Rose / Polar","pie","month12",0],["pie_nested","🎯","ڈبل ڈونٹ","Nested Donut","pie","quarter",[0,1]],["pie_waffle","🧇","وافل","Waffle","pie","share",0],["pie_rings","⭕","ایکٹیویٹی رنگز","Activity Rings","pie","task",0],
+ ["scatter","✳️","اسکیٹر","Scatter","scat","xy",[0,1]],["bubble","🫧","ببل","Bubble","scat","bubble",[0,1,2]],["trend","📉","ٹرینڈ لائن","Scatter + Trend","scat","xy",[0,1]],
+ ["hist","📊","ہسٹوگرام","Histogram","stat","marks",0],["box","📦","باکس پلاٹ","Box Plot","stat","marks",[0,1,2]],["pareto","📊","پیریٹو","Pareto","stat","complaint",0],["heat","🟧","ہیٹ میپ","Heatmap","stat","heat",[0,1,2,3,4]],
+ ["radar","🕸️","ریڈار","Radar","stat","skills",[0,1]],["radar_fill","🛡️","فلڈ ریڈار","Filled Radar","stat","skills",[0,1]],
+ ["waterfall","🪜","واٹر فال","Waterfall","fin","water",0],["candle","🕯️","کینڈل اسٹک","Candlestick","fin","stock",[0,1,2,3]],["ohlc","📏","OHLC","OHLC","fin","stock",[0,1,2,3]],["combo","📊","کومبو (بار + لائن)","Combo (Bar + Line)","fin","sales",[0,2]],["dual","⚖️","ڈبل ایکسز","Dual Axis","fin","dual",[0,1]],
+ ["funnel","🔻","فنل","Funnel","info","funnel",0],["pyramid","🔺","پیرامڈ","Pyramid","info","pyr",0],["treemap","🟩","ٹری میپ","Treemap","info","country",0],["gantt","🗓️","گینٹ چارٹ","Gantt","info","gantt",[0,1]],
+ ["timeline","🕒","ٹائم لائن","Timeline","info","timeline",0],["picto","👥","پکٹو گراف","Pictograph","info","picto",0],["thermo","🌡️","تھرمامیٹر","Thermometer","info","goal",0],["gauge","🎯","گیج","Gauge","info","task",0],
+ ["speedo","🏎️","اسپیڈو میٹر","Speedometer","info","task",0],["kpi","🔢","KPI کارڈ","KPI Card","info","sales",0],["kpis","🗂️","KPI کارڈز","KPI Cards","info","year",[0,1,2]],["table","📋","ٹیبل","Table","info","sales",0]
+];
+const CTK={};CT.forEach(c=>CTK[c[0]]=c);
+const MULTI=new Set(CT.filter(c=>Array.isArray(c[6])).map(c=>c[0]));
+const ctName=k=>{const c=CTK[k];return c?(lang==="ur"?c[2]:c[3]):k};
+const DS={
+ sales:{ur:"ماہانہ سیلز",en:"Monthly Sales",sub:"2026",ic:"💰",h:["Month","Sales","Expense","Profit"],r:[["Jan",42000,30500,11500],["Feb",46500,32000,14500],["Mar",51200,35400,15800],["Apr",48900,34100,14800],["May",55400,36900,18500],["Jun",61800,39200,22600]]},
+ quarter:{ur:"سہ ماہی پروڈکٹ سیلز",en:"Quarterly Product Sales",sub:"Q1 – Q3",ic:"📦",h:["Product","Q1","Q2","Q3"],r:[["Laptop",120,150,170],["Mobile",210,190,240],["Tablet",80,95,110],["Printer",60,55,70],["Camera",45,60,52]]},
+ week:{ur:"ہفتہ وار وزیٹرز",en:"Weekly Visitors",sub:"This week",ic:"👥",h:["Day","Visitors"],r:[["Mon",320],["Tue",410],["Wed",380],["Thu",520],["Fri",610],["Sat",740],["Sun",560]]},
+ score:{ur:"طلبہ کے نمبر",en:"Student Scores",sub:"Final exam",ic:"🎓",h:["Student","Marks"],r:[["Ali",78],["Sara",92],["Usman",65],["Ayesha",88],["Hamza",71],["Fatima",95],["Bilal",59],["Zara",83]]},
+ profit:{ur:"ماہانہ نفع / نقصان",en:"Monthly Profit / Loss",sub:"2026",ic:"📉",h:["Month","Profit"],r:[["Jan",12000],["Feb",-4500],["Mar",8200],["Apr",15600],["May",-2300],["Jun",9800],["Jul",-6100],["Aug",13400]]},
+ country:{ur:"شہر وار سیلز",en:"Sales by City",sub:"Pakistan",ic:"🌍",h:["City","Sales"],r:[["Lahore",48200],["Karachi",61500],["Islamabad",29800],["Gujranwala",22400],["Faisalabad",26700],["Multan",18900],["Peshawar",16300],["Quetta",9800]]},
+ survey:{ur:"سروے نتائج",en:"Survey Results",sub:"Customer satisfaction",ic:"🗳️",h:["Question","Agree","Neutral","Disagree"],r:[["Service",62,25,13],["Price",41,34,25],["Quality",70,20,10],["Delivery",55,28,17],["Support",48,30,22]]},
+ pop:{ur:"عمر کے لحاظ سے آبادی",en:"Population by Age",sub:"Male vs Female",ic:"👨‍👩‍👧",h:["Age","Male","Female"],r:[["0-9",1200,1150],["10-19",1350,1300],["20-29",1500,1480],["30-39",1250,1270],["40-49",980,1010],["50-59",720,760],["60+",540,610]]},
+ target:{ur:"ہدف بمقابلہ اصل",en:"Target vs Actual",sub:"Sales team",ic:"🎯",h:["Rep","Actual","Target"],r:[["Ali",82,75],["Sara",95,90],["Usman",60,80],["Ayesha",77,70],["Hamza",54,65]]},
+ task:{ur:"کام کی پیش رفت",en:"Task Progress",sub:"Project",ic:"✅",h:["Task","Progress %"],r:[["Design",100],["Frontend",80],["Backend",65],["Testing",40],["Launch",15]]},
+ year:{ur:"سالانہ کارکردگی",en:"Yearly Performance",sub:"2021 – 2026",ic:"📈",h:["Year","Online","Shop","Wholesale"],r:[["2021",120,300,180],["2022",180,320,190],["2023",260,310,220],["2024",340,330,240],["2025",450,340,260],["2026",560,350,290]]},
+ price:{ur:"قیمت میں تبدیلی",en:"Price Changes",sub:"Petrol (Rs/L)",ic:"⛽",h:["Month","Price"],r:[["Jan",262],["Feb",262],["Mar",272],["Apr",272],["May",258],["Jun",258],["Jul",265],["Aug",281]]},
+ slope:{ur:"پچھلا سال بمقابلہ اس سال",en:"Last Year vs This Year",sub:"Brands",ic:"↗️",h:["Brand","2025","2026"],r:[["Alpha",42,58],["Beta",55,49],["Gamma",30,44],["Delta",61,66],["Omega",25,22]]},
+ visits:{ur:"ویب سائٹ ٹریفک",en:"Website Traffic",sub:"Last 10 days",ic:"🌐",h:["Day","Visits","Signups"],r:[["1",820,40],["2",940,52],["3",880,47],["4",1120,66],["5",1280,71],["6",1190,64],["7",1420,88],["8",1560,95],["9",1490,90],["10",1730,112]]},
+ share:{ur:"مارکیٹ شیئر",en:"Market Share",sub:"2026",ic:"🥧",h:["Brand","Share %"],r:[["Samsung",34],["Apple",26],["Xiaomi",18],["Oppo",12],["Others",10]]},
+ budget:{ur:"گھریلو بجٹ",en:"Home Budget",sub:"Monthly",ic:"🏠",h:["Item","Amount"],r:[["Rent",35000],["Food",28000],["Bills",12000],["Transport",9000],["School",15000],["Savings",11000]]},
+ month12:{ur:"ماہانہ بارش (mm)",en:"Monthly Rainfall (mm)",sub:"Lahore",ic:"🌧️",h:["Month","Rain"],r:[["Jan",23],["Feb",29],["Mar",41],["Apr",20],["May",22],["Jun",79],["Jul",187],["Aug",163],["Sep",61],["Oct",13],["Nov",4],["Dec",14]]},
+ xy:{ur:"قد اور وزن",en:"Height vs Weight",sub:"Students",ic:"✳️",h:["Student","Height (cm)","Weight (kg)"],r:[["A",150,45],["B",155,50],["C",160,54],["D",162,58],["E",165,57],["F",168,63],["G",170,66],["H",172,70],["I",175,72],["J",178,77],["K",180,79],["L",158,52]]},
+ bubble:{ur:"ملک: آمدنی، عمر، آبادی",en:"Countries: Income, Life, Population",sub:"Bubble = population (M)",ic:"🫧",h:["Country","Income ($K)","Life (yrs)","Population (M)"],r:[["Pakistan",1.6,67,240],["India",2.4,70,1430],["China",12.6,78,1410],["USA",76,77,335],["UK",46,81,68],["UAE",53,79,10],["Turkey",10.6,76,85],["Bangladesh",2.7,72,172]]},
+ marks:{ur:"کلاس کے نمبر",en:"Class Marks",sub:"Math · English · Science",ic:"📐",h:["Student","Math","English","Science"],r:[["S1",56,62,70],["S2",72,68,75],["S3",88,74,90],["S4",45,58,52],["S5",91,85,94],["S6",67,71,66],["S7",78,80,81],["S8",62,55,60],["S9",84,79,88],["S10",70,66,73],["S11",95,90,92],["S12",51,60,58],["S13",76,73,79],["S14",69,64,71],["S15",82,86,84],["S16",58,61,63]]},
+ complaint:{ur:"شکایات کی وجوہات",en:"Complaint Causes",sub:"Pareto 80/20",ic:"📐",h:["Cause","Count"],r:[["Late delivery",86],["Damaged item",54],["Wrong item",31],["Rude staff",18],["Billing error",12],["Other",7]]},
+ heat:{ur:"دن اور وقت کے لحاظ سے رش",en:"Busy Hours by Day",sub:"Customers",ic:"🟧",h:["Day","9am","12pm","3pm","6pm","9pm"],r:[["Mon",12,30,22,40,18],["Tue",10,28,25,38,20],["Wed",14,35,27,44,22],["Thu",11,31,29,47,25],["Fri",9,22,34,58,41],["Sat",20,45,52,66,48],["Sun",25,50,48,55,30]]},
+ skills:{ur:"اسکلز کا موازنہ",en:"Skills Comparison",sub:"Ali vs Sara",ic:"🕸️",h:["Skill","Ali","Sara"],r:[["MS Word",85,70],["Excel",70,90],["PowerPoint",80,75],["Photoshop",60,85],["Typing",90,65],["Internet",75,80]]},
+ water:{ur:"نفع کا خلاصہ (واٹر فال)",en:"Profit Bridge (Waterfall)",sub:"Rs",ic:"🪜",h:["Item","Amount"],r:[["Sales",150000],["Cost",-62000],["Salary",-35000],["Rent",-18000],["Other income",9000],["Tax",-11000]]},
+ stock:{ur:"اسٹاک قیمت",en:"Stock Price",sub:"OHLC",ic:"💹",h:["Day","Open","High","Low","Close"],r:[["Mon",100,108,97,106],["Tue",106,110,101,103],["Wed",103,105,96,98],["Thu",98,104,95,103],["Fri",103,112,102,110],["Mon2",110,115,107,108],["Tue2",108,111,100,102],["Wed2",102,109,101,107]]},
+ dual:{ur:"سیلز اور ٹارگٹ فیصد",en:"Sales and Growth %",sub:"Dual axis",ic:"⚖️",h:["Month","Sales","Growth %"],r:[["Jan",42000,4],["Feb",46500,10.7],["Mar",51200,10.1],["Apr",48900,-4.5],["May",55400,13.3],["Jun",61800,11.6]]},
+ funnel:{ur:"سیلز فنل",en:"Sales Funnel",sub:"Leads → Customers",ic:"🔻",h:["Stage","Count"],r:[["Visitors",12000],["Leads",4800],["Interested",2100],["Quotation",900],["Customers",420]]},
+ pyr:{ur:"تنظیمی پیرامڈ",en:"Organisation Pyramid",sub:"Staff levels",ic:"🔺",h:["Level","Staff"],r:[["Director",2],["Managers",8],["Team leads",20],["Staff",65],["Interns",30]]},
+ gantt:{ur:"پراجیکٹ شیڈول",en:"Project Schedule",sub:"Start day · Days",ic:"🗓️",h:["Task","Start","Days"],r:[["Planning",1,5],["Design",5,8],["Development",12,15],["Testing",25,7],["Training",30,4],["Launch",34,2]]},
+ timeline:{ur:"کمپنی کا سفر",en:"Company Journey",sub:"Milestones",ic:"🕒",h:["Year","Students"],r:[["2019",40],["2020",85],["2021",160],["2022",240],["2023",390],["2024",520],["2025",700]]},
+ picto:{ur:"کورس داخلے",en:"Course Admissions",sub:"Students",ic:"👤",h:["Course","Students"],r:[["MS Office",48],["Graphics",36],["Web Design",28],["Accounting",22],["Typing",15]]},
+ goal:{ur:"فنڈ ریزنگ ہدف",en:"Fundraising Goal",sub:"Rs (in thousands)",ic:"🌡️",h:["Week","Raised"],r:[["W1",120],["W2",180],["W3",150],["W4",210]]}
+};
+
+/* ===== ڈیش بورڈ اسٹوڈیو ===== */
+const $=id=>document.getElementById(id);
+let lang="ur";try{lang=localStorage.getItem("lang")||"ur"}catch(e){}
+const T={
+ ur:{home:"ہوم",title:"چارٹس",fams:"اقسام",designs:"ڈیزائن",elements:"عناصر",text:"ٹیکسٹ",uploads:"فوٹو",bg:"پس منظر",layers:"لیئرز",size:"سائز",edit:"ایڈٹ",mine:"میرے ڈیزائن",
+  table:"ٹیبل",download:"ڈاؤن لوڈ",save:"محفوظ کریں",saved:"محفوظ ہو گیا",undo:"واپس",redo:"دوبارہ",fit:"فٹ",search:"چارٹ تلاش کریں… (pie, bar, لائن)",all:"سب",
+  dtitle:"ٹائٹل",dsub:"ہیڈنگ / سب ٹائٹل",dnote:"ٹیکسٹ ایریا (نوٹ)",dphoto:"فوٹو / لوگو",dremove:"ہٹائیں",paste:"ڈیٹا پیسٹ کریں",import:"Excel / CSV کھولیں",
+  addRow:"+ قطار",addCol:"+ کالم",delRow:"− قطار",delCol:"− کالم",sortA:"ترتیب ↑",sortD:"ترتیب ↓",clear:"صاف",auto:"⚡ خودکار چارٹ",csv:"CSV محفوظ",
+  pasteTip:"Excel، Google Sheets، Word یا CSV سے ڈیٹا کاپی کر کے یہاں پیسٹ کریں۔ پہلی لائن ہیڈر ہو گی۔",apply:"لگائیں",cancel:"بند",
+  heading:"بڑی ہیڈنگ",subheading:"سب ہیڈنگ",body:"عام ٹیکسٹ",shapes:"شکلیں",charts:"چارٹ (ٹیبل سے جڑے)",icons:"آئیکن",upload:"فوٹو اپ لوڈ",
+  colors:"رنگ تھیم",bgcolor:"پس منظر کا رنگ",bgimg:"پس منظر فوٹو",nosel:"کسی چیز پر کلک کریں تاکہ اس کی سیٹنگ یہاں کھلے",
+  dup:"کاپی",del:"ڈیلیٹ",front:"آگے",back:"پیچھے",lock:"لاک",fill:"کارڈ رنگ",tcolor:"ٹیکسٹ رنگ",radius:"گولائی",opacity:"شفافیت",fsize:"فونٹ سائز",
+  ctype:"چارٹ کی قسم",cols:"ٹیبل کے کالم",agg:"حساب",sum:"جمع",avg:"اوسط",last:"آخری",max:"زیادہ",min:"کم",count:"گنتی",ctitle:"عنوان",vals:"ویلیو دکھائیں",content:"ٹیکسٹ",
+  pdf:"PDF / پرنٹ",png:"PNG فوٹو",jpg:"JPG فوٹو",json:"فائل محفوظ (.json)",open:"فائل کھولیں",newd:"نیا خالی",delete:"حذف",opened:"کھل گیا",
+  rows:"قطاریں",colsN:"کالم",bold:"بولڈ",align:"سیدھ",shadow:"سایہ",light:"سفید ٹیکسٹ",lockd:"لاک ہے",th0:"ڈارک گرین",th1:"سفید لائٹ",th2:"رائل بلیو",th3:"کریم گولڈ",
+  tableTip:"سیل پر کلک کر کے لکھیں، یا Excel سے کاپی کر کے کسی سیل میں Ctrl+V کریں — چارٹ خود بن جائے گا",auto2:"خودکار",layout:"لے آؤٹ",dset:"ڈیٹا سیٹ",
+  w:"چوڑائی",h:"اونچائی",x:"X",y:"Y",total:"کل",tdr:"کل بنام",tcr:"کل جمع",tbal:"کیش بیلنس",ledger:"📒 کھاتہ (بنام / جمع / کیش)",ledgerQ:"ٹیبل کو کھاتہ (بنام، جمع، کیش) میں بدلیں؟ موجودہ ڈیٹا بدل جائے گا۔"},
+ en:{home:"Home",title:"Charts",fams:"Types",designs:"Designs",elements:"Elements",text:"Text",uploads:"Photos",bg:"Background",layers:"Layers",size:"Size",edit:"Edit",mine:"My designs",
+  table:"Table",download:"Download",save:"Save",saved:"Saved",undo:"Undo",redo:"Redo",fit:"Fit",search:"Search charts… (pie, bar, line)",all:"All",
+  dtitle:"Title",dsub:"Heading / subtitle",dnote:"Text area (note)",dphoto:"Photo / logo",dremove:"Remove",paste:"Paste data",import:"Open Excel / CSV",
+  addRow:"+ Row",addCol:"+ Column",delRow:"− Row",delCol:"− Column",sortA:"Sort ↑",sortD:"Sort ↓",clear:"Clear",auto:"⚡ Auto chart",csv:"Save CSV",
+  pasteTip:"Copy data from Excel, Google Sheets, Word or CSV and paste here. First line becomes the header.",apply:"Apply",cancel:"Close",
+  heading:"Heading",subheading:"Subheading",body:"Body text",shapes:"Shapes",charts:"Charts (linked to table)",icons:"Icons",upload:"Upload photo",
+  colors:"Colour theme",bgcolor:"Background colour",bgimg:"Background photo",nosel:"Click any item to see its settings here",
+  dup:"Copy",del:"Delete",front:"Forward",back:"Backward",lock:"Lock",fill:"Card colour",tcolor:"Text colour",radius:"Radius",opacity:"Opacity",fsize:"Font size",
+  ctype:"Chart type",cols:"Table columns",agg:"Calculation",sum:"Sum",avg:"Average",last:"Last",max:"Max",min:"Min",count:"Count",ctitle:"Title",vals:"Show values",content:"Text",
+  pdf:"PDF / Print",png:"PNG image",jpg:"JPG image",json:"Save file (.json)",open:"Open file",newd:"New blank",delete:"Delete",opened:"Opened",
+  rows:"Rows",colsN:"Columns",bold:"Bold",align:"Align",shadow:"Shadow",light:"White text",lockd:"Locked",th0:"Dark Green",th1:"White Light",th2:"Royal Blue",th3:"Cream Gold",
+  tableTip:"Click a cell to type, or copy from Excel and Ctrl+V into any cell — the chart builds itself",auto2:"Auto",layout:"Layout",dset:"Data set",
+  w:"Width",h:"Height",x:"X",y:"Y",total:"Total",tdr:"Total Debit",tcr:"Total Credit",tbal:"Cash Balance",ledger:"📒 Ledger (Debit / Credit / Cash)",ledgerQ:"Turn the table into a ledger (Debit, Credit, Cash)? Current data will be replaced."}
+};
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+
+/* ===== ہوم والی تھیم ===== */
+const HPAL=[
+ {bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",stage:"#0b1118",input:"#182433",btn:"#1a2636",text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",line:"rgba(255,255,255,.15)",sw:"#111923",mode:"dark"},
+ {bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",stage:"#e2e8f0",input:"#f1f5f9",btn:"#e2e8f0",text:"#0f172a",heading:"#020617",muted:"#475569",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",line:"rgba(15,23,42,.18)",sw:"#ffffff",mode:"light"},
+ {bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",stage:"#091933",input:"#173564",btn:"#1b3d73",text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",line:"rgba(147,197,253,.22)",sw:"#1d4ed8",mode:"dark"},
+ {bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",stage:"#e6dec8",input:"#f3ece0",btn:"#e8dfd1",text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",line:"rgba(120,53,15,.22)",sw:"#f59e0b",mode:"light"}
+];
+let hpal=0;try{hpal=+localStorage.getItem("pal")||0}catch(e){}if(!(hpal>=0&&hpal<4))hpal=0;
+function applyHome(){
+ const p=HPAL[hpal],r=document.documentElement.style;
+ const m={"--bg1":p.bg1,"--bg2":p.bg2,"--card":p.card,"--card2":p.card2,"--topbar-bg":p.topbar,"--stage-bg":p.stage,"--input-bg":p.input,"--btn-bg":p.btn,"--text":p.text,"--heading":p.heading,"--muted":p.muted,"--lime":p.lime,"--gold":p.lime,"--accent-soft":p.accentSoft,"--accent-text":p.accentText,"--gold-btn-text":p.goldBtnText,"--line":p.line};
+ for(const k in m)r.setProperty(k,m[k]);
+ document.documentElement.classList.toggle("light",p.mode==="light");
+ $("thmenu").innerHTML=HPAL.map((q,i)=>`<button type="button" data-p="${i}" class="${i===hpal?"on":""}"><i style="background:${q.sw}"></i>${t("th"+i)}</button>`).join("");
+}
+function syncFromHome(){let l=lang,p=hpal;try{l=localStorage.getItem("lang")||"ur";p=+localStorage.getItem("pal")||0}catch(e){}if(l!==lang){lang=l;applyLang()}if(p!==hpal){hpal=p;applyHome()}}
+window.addEventListener("storage",syncFromHome);window.addEventListener("pageshow",syncFromHome);
+
+/* ===== مددگار ===== */
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>"o"+Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>{if(typeof v==="number")return v;const s=String(v==null?"":v).replace(/[,\s]|Rs\.?|PKR|\$|€|£|%/gi,"");if(s===""||isNaN(+s))return NaN;return +s};
+function fmt(v){if(!isFinite(v))return"–";const a=Math.abs(v);if(a>=1e9)return(v/1e9).toFixed(1).replace(/\.0$/,"")+"B";if(a>=1e6)return(v/1e6).toFixed(1).replace(/\.0$/,"")+"M";if(a>=1e4)return(v/1e3).toFixed(1).replace(/\.0$/,"")+"K";return(Math.round(v*100)/100).toLocaleString("en-US")}
+const FONT="'Noto Naskh Arabic','Poppins','Segoe UI',Arial,sans-serif";
+const mc=document.createElement("canvas").getContext("2d");
+function tw(s,size,wt){mc.font=`${wt||400} ${size}px ${FONT}`;return mc.measureText(String(s)).width}
+function wrap(s,w,size,wt,maxL){const out=[];String(s||"").split("\n").forEach(par=>{let line="";par.split(" ").forEach(word=>{const tr=line?line+" "+word:word;if(tw(tr,size,wt)>w&&line){out.push(line);line=word}else line=tr});out.push(line)});if(maxL&&out.length>maxL){const k=out.slice(0,maxL);k[maxL-1]=k[maxL-1].replace(/.{0,2}$/,"…");return k}return out}
+function clip(s,w,size,wt){s=String(s==null?"":s);if(tw(s,size,wt)<=w)return s;while(s.length>1&&tw(s+"…",size,wt)>w)s=s.slice(0,-1);return s+"…"}
+function isDark(hex){const h=(hex||"#fff").replace("#","");if(h.length<6)return false;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return(r*299+g*587+b*114)/1000<140}
+
+/* ===== ٹیبل (ڈیٹا شیٹ) کا تجزیہ ===== */
+function analyze(sh){
+ calcLedger(sh);const H=sh.h||[],R=(sh.r||[]).filter(r=>r.some(c=>String(c==null?"":c).trim()!==""));
+ const numCols=[],txtCols=[];
+ H.forEach((_,c)=>{let n=0,f=0;R.forEach(r=>{const v=r[c];if(String(v==null?"":v).trim()==="")return;f++;if(isFinite(num(v)))n++});(f&&n>=f*0.6)?numCols.push(c):txtCols.push(c)});
+ if(!txtCols.includes(0)&&H.length>1&&/^(year|yr|day|date|month|week|time|sr|no\b|#|سال|دن|تاریخ|مہینہ|ہفتہ|نمبر)/i.test(String(H[0]).trim())){numCols.splice(numCols.indexOf(0),1);txtCols.unshift(0)}
+ const lab=txtCols.length?txtCols[0]:-1;
+ return{H,R,numCols,lab,labels:R.map((r,i)=>lab>=0?String(r[lab]):String(i+1))};
+}
+const colOf=(A,n)=>A.numCols.length?A.numCols[Math.min(n||0,A.numCols.length-1)]:-1;
+const vals=(A,c)=>A.R.map(r=>{const v=num(r[c]);return isFinite(v)?v:0});
+function agg(vs,how){if(!vs.length)return 0;switch(how){case"avg":return vs.reduce((a,b)=>a+b,0)/vs.length;case"last":return vs[vs.length-1];case"max":return Math.max(...vs);case"min":return Math.min(...vs);case"count":return vs.length;default:return vs.reduce((a,b)=>a+b,0)}}
+const RX_DR=/بنام|debit|banam|\bdr\b|خرچ|نام\b/i,RX_CR=/جمع|credit|jama|\bcr\b|آمد|وصول/i,RX_BAL=/کیش|cash|balance|بیلنس|بقایا|baqaya/i;
+function ledgerCols(sh){const H=sh.h||[];const b=H.findIndex(h=>RX_BAL.test(h));const d=H.findIndex((h,i)=>i!==b&&RX_DR.test(h));const c=H.findIndex((h,i)=>i!==b&&i!==d&&RX_CR.test(h));return(b>=0&&d>=0&&c>=0)?{d,c,b}:null}
+function calcLedger(sh){const L=ledgerCols(sh);if(!L)return null;let run=0,td=0,tc=0;(sh.r||[]).forEach(r=>{const dv=num(r[L.d]),cv=num(r[L.c]);const has=isFinite(dv)||isFinite(cv)||String(r[0]==null?"":r[0]).trim()!=="";if(isFinite(dv))td+=dv;if(isFinite(cv))tc+=cv;run+=(isFinite(cv)?cv:0)-(isFinite(dv)?dv:0);r[L.b]=has?run:""});return Object.assign({td,tc,bal:run},L)}
+const autoAgg=h=>RX_BAL.test(h||"")?"last":/%|rate|avg|average|rating|price|اوسط|فیصد/i.test(h||"")?"avg":"sum";
+
+/* ===== دستاویز ===== */
+let doc=null,sel=null,hist=[],fut=[],zoom=1,fitMode=true,curTpl=-1;
+function newSheet(tp){return{title:tp?tp[lang]||tp.en:(lang==="ur"?"میرا چارٹ":"My Chart"),sub:tp?tp.sub:"",note:lang==="ur"?"یہ چارٹ ٹیبل کے ڈیٹا سے خود بنتا ہے۔ ٹیبل بدلیں، چارٹ فوراً بدل جائے گا۔":"This chart is built from the table data. Change the table and the chart updates instantly.",logo:"",icon:tp?tp.ic:"📊",h:tp?tp.h.slice():["Item","Value"],r:tp?clone(tp.r):[["A",10],["B",20]]}}
+
+const VARS=[{ur:"کلین",en:"Clean"},{ur:"ٹیبل کے ساتھ",en:"With table"},{ur:"پریزنٹیشن",en:"Presentation"}];
+const PV=[[0,2,3,5,7],[1,4,6],[3,0,7,2,5,4,1,6]];
+function mkO(P,k,x,y,w,h,o){return Object.assign({id:uid(),kind:k,x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h),fill:P.card,color:P.text,muted:P.muted,acc:P.acc.slice(),r:16,op:1,shadow:!isDark(P.bg),bind:true,vals:true},o||{})}
+function buildChart(k,v,pi,sheet,W,H){const P=PALS[pi],m=Math.round(Math.min(W,H)*0.045),g=Math.round(m*0.6),c=CTK[k]||CTK.bar,n=Array.isArray(c[6])?c[6].slice():c[6],objs=[],port=H>W*1.1;
+ const T=(x,y,w,h,o)=>objs.push(mkO(P,"title",x,y,w,h,Object.assign({fill:"none",shadow:false,size:Math.round(Math.max(18,Math.min(40,h*0.42)))},o||{})));
+ const th=Math.max(64,H*0.13);
+ if(v===0){T(m,m,W-2*m,th);objs.push(mkO(P,k,m,m+th+g,W-2*m,H-2*m-th-g,{n}))}
+ else if(v===1){T(m,m,W-2*m,th);const y=m+th+g,h=H-y-m;if(port){const h1=h*0.6;objs.push(mkO(P,k,m,y,W-2*m,h1,{n}));objs.push(mkO(P,"table",m,y+h1+g,W-2*m,h-h1-g,{}))}else{const w1=(W-2*m-g)*0.6;objs.push(mkO(P,k,m,y,w1,h,{n}));objs.push(mkO(P,k==="table"?"bar":"table",m+w1+g,y,W-2*m-g-w1,h,{n:[0]}))}}
+ else{const lt={color:"#ffffff",muted:"rgba(255,255,255,.88)",center:true};
+  if(port){const ph=H*0.24;objs.push(mkO(P,"panel",0,0,W,ph,{fill:P.acc[0],fill2:P.acc[4]||P.acc[1],r:0,shadow:false}));T(m,ph*0.18,W-2*m,ph*0.45,lt);objs.push(mkO(P,"note",m,ph*0.62,W-2*m,ph*0.34,Object.assign({fill:"none",shadow:false,size:15},lt)));objs.push(mkO(P,k,m,ph+m,W-2*m,H-ph-2*m,{n}))}
+  else{const pw=W*0.3;objs.push(mkO(P,"panel",0,0,pw,H,{fill:P.acc[0],fill2:P.acc[4]||P.acc[1],r:0,shadow:false}));objs.push(mkO(P,"logo",pw/2-36,H*0.12,72,72,{fill:"none",shadow:false,color:"#ffffff",round:true}));T(m*0.8,H*0.3,pw-1.6*m,H*0.24,lt);objs.push(mkO(P,"note",m*0.8,H*0.56,pw-1.6*m,H*0.32,Object.assign({fill:"none",shadow:false,size:16},lt)));objs.push(mkO(P,k,pw+m,m,W-pw-2*m,H-2*m,{n}))}}
+ return{w:W,h:H,bg:{c1:P.bg,c2:P.bg2,img:""},pal:pi,layout:null,ct:{k,v},sheet,objs}}
+function tplInfo(ti){const ci=Math.floor(ti/3)%CT.length,v=ti%3,c=CT[ci],L=PV[v];return{c,v,pi:L[ci%L.length]}}
+function newDoc(ti){const I=tplInfo(ti);return buildChart(I.c[0],I.v,I.pi,newSheet(DS[I.c[5]]),1280,720)}
+function templates(){return Array.from({length:CT.length*3},(_,i)=>i)}
+
+/* ===== رینڈر ===== */
+function cardBg(o){if(o.fill==="none")return"";const f=o.kind==="panel"?`url(#g_${o.id})`:o.fill;return`<rect width="${o.w}" height="${o.h}" rx="${o.r||0}" fill="${f}" ${o.shadow?'filter="url(#shd)"':""} ${o.stroke?`stroke="${o.stroke}" stroke-width="${o.sw||1}"`:""}/>`}
+function txt(x,y,s,size,color,wt,anchor,extra){return`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${wt||400}" text-anchor="${anchor||"start"}" font-family="${esc(FONT)}" ${extra||""}>${esc(s)}</text>`}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function chartHead(o,A,cols){const p=14;const ttl=o.ttl||(cols.map(c=>A.H[c]).join(" & ")||"");return{p,top:ttl?p+30:p,head:ttl?txt(p,p+17,clip(ttl,o.w-2*p,15,700),15,o.color,700):""}}
+function legend(o,A,cols,y){if(cols.length<2)return"";let x=14,s="";cols.forEach((c,k)=>{const l=clip(A.H[c],120,11);s+=`<rect x="${x}" y="${y-9}" width="10" height="10" rx="3" fill="${o.acc[k%5]}"/>`+txt(x+14,y,l,11,o.muted);x+=tw(l,11)+30});return s}
+function R_bars(o,A,horiz){
+ const cols=(Array.isArray(o.n)?o.n:[o.n]).map(n=>colOf(A,n)).filter((c,i,a)=>c>=0&&a.indexOf(c)===i);if(!cols.length)return"";
+ const{p,top,head}=chartHead(o,A,cols);let s=head;const lg=cols.length>1?18:0;
+ const rows=A.R.length,data=cols.map(c=>vals(A,c));const mx=niceMax(Math.max(1,...data.flat()));
+ if(horiz){const n=Math.min(rows,Math.max(1,Math.floor((o.h-top-p)/22)));const lw=Math.min(o.w*0.32,Math.max(...A.labels.slice(0,n).map(l=>tw(l,12)))+8);const bw=o.w-2*p-lw-46,bh=Math.min(18,(o.h-top-p)/n-6);
+  for(let i=0;i<n;i++){const y=top+i*((o.h-top-p)/n);const v=data[0][i];const L=Math.max(2,bw*v/mx);
+   s+=txt(p,y+bh*0.8,clip(A.labels[i],lw-6,12),12,o.muted)+`<rect x="${p+lw}" y="${y}" width="${bw}" height="${bh}" rx="${bh/2}" fill="${o.acc[0]}" opacity=".12"/><rect x="${p+lw}" y="${y}" width="${L}" height="${bh}" rx="${bh/2}" fill="${o.acc[i%5]}"/>`+(o.vals?txt(p+lw+L+6,y+bh*0.8,fmt(v),11,o.color,600):"")}
+  return s}
+ const x0=p+38,x1=o.w-p,y0=top+4,y1=o.h-p-18-lg;const ph=y1-y0;
+ for(let k=0;k<=4;k++){const y=y1-ph*k/4;s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${o.muted}" stroke-opacity=".2"/>`+txt(x0-6,y+4,fmt(mx*k/4),10,o.muted,400,"end")}
+ const gw=(x1-x0)/Math.max(1,rows),bw=Math.min(36,(gw*0.72)/cols.length);
+ for(let i=0;i<rows;i++){const gx=x0+gw*i+(gw-bw*cols.length)/2;cols.forEach((c,k)=>{const v=data[k][i],h=Math.max(1,ph*v/mx);s+=`<rect x="${gx+k*bw}" y="${y1-h}" width="${bw-2}" height="${h}" rx="${Math.min(6,bw/3)}" fill="${o.acc[k%5]}"/>`;if(o.vals&&cols.length===1&&rows<=12)s+=txt(gx+k*bw+bw/2,y1-h-4,fmt(v),10,o.color,600,"middle")});
+  if(rows<=16)s+=txt(x0+gw*i+gw/2,y1+14,clip(A.labels[i],gw-2,11),11,o.muted,400,"middle")}
+ return s+legend(o,A,cols,o.h-p+2);
+}
+function R_line(o,A,area){
+ const cols=(Array.isArray(o.n)?o.n:[o.n]).map(n=>colOf(A,n)).filter((c,i,a)=>c>=0&&a.indexOf(c)===i);if(!cols.length)return"";
+ const{p,top,head}=chartHead(o,A,cols);let s=head;const lg=cols.length>1?18:0;
+ const rows=A.R.length,data=cols.map(c=>vals(A,c));const mx=niceMax(Math.max(1,...data.flat()));
+ const x0=p+38,x1=o.w-p-6,y0=top+6,y1=o.h-p-18-lg,ph=y1-y0;
+ for(let k=0;k<=4;k++){const y=y1-ph*k/4;s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${o.muted}" stroke-opacity=".2"/>`+txt(x0-6,y+4,fmt(mx*k/4),10,o.muted,400,"end")}
+ const X=i=>rows<2?(x0+x1)/2:x0+(x1-x0)*i/(rows-1);
+ data.forEach((d,k)=>{const pts=d.map((v,i)=>[X(i),y1-ph*v/mx]);const path=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  if(area)s+=`<path d="${path} L${X(rows-1)} ${y1} L${X(0)} ${y1}Z" fill="${o.acc[k%5]}" opacity="${cols.length>1?.16:.22}"/>`;
+  s+=`<path d="${path}" fill="none" stroke="${o.acc[k%5]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(rows<=16)pts.forEach(q=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${o.fill==="none"?"#fff":o.fill}" stroke="${o.acc[k%5]}" stroke-width="2"/>`)});
+ if(rows<=16)A.labels.forEach((l,i)=>s+=txt(X(i),y1+14,clip(l,(x1-x0)/Math.max(1,rows-1)+4,11),11,o.muted,400,"middle"));
+ return s+legend(o,A,cols,o.h-p+2);
+}
+function arc(cx,cy,r,a0,a1){const L=a1-a0>Math.PI?1:0;return`M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}`}
+function R_pie(o,A,donut){
+ const c=colOf(A,o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;
+ const d=vals(A,c).map(v=>Math.max(0,v)),tot=d.reduce((a,b)=>a+b,0)||1;const side=o.w>o.h*1.25;
+ const cw=side?o.w*0.55:o.w,ch=side?o.h-top-p:(o.h-top-p)*0.62;const R=Math.max(10,Math.min(cw-2*p,ch)/2-4),cx=side?p+cw/2-4:o.w/2,cy=top+ch/2;
+ let a=-Math.PI/2;const n=d.length;
+ d.forEach((v,i)=>{const a1=a+2*Math.PI*v/tot;const col=o.acc[i%5],op=i>=5?0.55:1;
+  if(v/tot>=0.999)s+=`<circle cx="${cx}" cy="${cy}" r="${donut?R*0.8:R}" fill="${donut?"none":col}" ${donut?`stroke="${col}" stroke-width="${R*0.4}"`:""}/>`;
+  else if(donut)s+=`<path d="${arc(cx,cy,R*0.8,a,a1)}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${R*0.38}"/>`;
+  else s+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)} ${arc(cx,cy,R,a,a1).replace(/^M[^A]+/,"")} Z" fill="${col}" fill-opacity="${op}" stroke="${o.fill==="none"?"#fff":o.fill}" stroke-width="2"/>`;a=a1});
+ if(donut)s+=txt(cx,cy+6,fmt(tot),Math.max(12,R*0.32),o.color,700,"middle");
+ const lx=side?p+cw+6:p,ly=side?top+8:top+ch+16,rowH=18,cols2=side?1:2,maxR=Math.floor((side?o.h-top-p:o.h-ly-p+10)/rowH)*cols2;
+ A.labels.slice(0,Math.max(1,maxR)).forEach((l,i)=>{const cx2=lx+(i%cols2)*((o.w-2*p)/cols2),cy2=ly+Math.floor(i/cols2)*rowH;const lw=(side?o.w-lx-p:(o.w-2*p)/cols2)-16;
+  s+=`<rect x="${cx2}" y="${cy2-9}" width="10" height="10" rx="3" fill="${o.acc[i%5]}" fill-opacity="${i>=5?.55:1}"/>`+txt(cx2+15,cy2,clip(l+(o.vals?"  "+Math.round(d[i]/tot*100)+"%":""),lw,11),11,o.muted)});
+ return s;
+}
+function R_progress(o,A){const c=colOf(A,o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c),mx=/%/.test(A.H[c])?100:Math.max(1,...d);
+ const n=Math.min(d.length,Math.max(1,Math.floor((o.h-top-p)/34)));const gap=(o.h-top-p)/n;
+ for(let i=0;i<n;i++){const y=top+i*gap,pc=Math.max(0,Math.min(1,d[i]/mx));s+=txt(p,y+12,clip(A.labels[i],o.w*0.6,12),12,o.color,600)+txt(o.w-p,y+12,(/%/.test(A.H[c])?Math.round(d[i])+"%":fmt(d[i])),12,o.muted,600,"end")+`<rect x="${p}" y="${y+18}" width="${o.w-2*p}" height="8" rx="4" fill="${o.acc[i%5]}" opacity=".15"/><rect x="${p}" y="${y+18}" width="${Math.max(4,(o.w-2*p)*pc)}" height="8" rx="4" fill="${o.acc[i%5]}"/>`}
+ return s}
+function R_gauge(o,A){const c=colOf(A,o.n);if(c<0)return"";const{p,top,head}=chartHead(o,A,[c]);let s=head;const d=vals(A,c);const v=agg(d,o.agg||"avg"),mx=/%/.test(A.H[c])?100:Math.max(1,...d);const pc=Math.max(0,Math.min(1,v/mx));
+ const R=Math.max(10,Math.min((o.w-2*p)/2*0.86,(o.h-top-p-30)*0.88)),cx=o.w/2,cy=top+R*1.12+4;
+ s+=`<path d="${arc(cx,cy,R,Math.PI,2*Math.PI-0.0001)}" fill="none" stroke="${o.acc[0]}" stroke-opacity=".15" stroke-width="${R*0.22}" stroke-linecap="round"/>`;
+ if(pc>0)s+=`<path d="${arc(cx,cy,R,Math.PI,Math.PI+Math.PI*pc-0.0001)}" fill="none" stroke="${o.acc[0]}" stroke-width="${R*0.22}" stroke-linecap="round"/>`;
+ return s+txt(cx,cy-4,fmt(v),Math.max(12,R*0.34),o.color,700,"middle")+txt(cx,cy+14,Math.round(pc*100)+"%",11,o.muted,400,"middle")}
+function R_kpi(o,A){const c=colOf(A,o.n);if(c<0)return"";const p=16,d=vals(A,c),how=o.agg||autoAgg(A.H[c]),v=agg(d,how);let s="";
+ const lab=o.ttl||A.H[c];s+=`<rect x="${p}" y="${p}" width="5" height="${Math.min(40,o.h-2*p)}" rx="2.5" fill="${o.acc[o.n%5]||o.acc[0]}"/>`;
+ s+=txt(p+14,p+14,clip(lab+(how!=="sum"&&!RX_BAL.test(lab)?" ("+t(how)+")":""),o.w-p*2-14,12),12,o.muted,600);
+ const vs=Math.max(14,Math.min(34,o.h*0.3,(o.w-2*p)/Math.max(3,fmt(v).length)*1.6));s+=txt(p+14,p+18+vs,fmt(v),vs,o.color,700);
+ if(d.length>1){const a=d[d.length-2],b=d[d.length-1],ch=a?((b-a)/Math.abs(a))*100:0,up=ch>=0;s+=txt(o.w-p,p+14,(up?"▲ ":"▼ ")+Math.abs(ch).toFixed(1)+"%",11,up?"#16a34a":"#dc2626",700,"end");
+  const sy0=p+26+vs,sh=o.h-sy0-p;if(sh>12){const mx=Math.max(...d),mn=Math.min(...d),rg=mx-mn||1;const pts=d.map((q,i)=>[p+14+(o.w-2*p-14)*i/(d.length-1),sy0+sh-(q-mn)/rg*sh]);const path=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+   s+=`<path d="${path} L${pts[pts.length-1][0]} ${sy0+sh} L${pts[0][0]} ${sy0+sh}Z" fill="${o.acc[o.n%5]||o.acc[0]}" opacity=".15"/><path d="${path}" fill="none" stroke="${o.acc[o.n%5]||o.acc[0]}" stroke-width="2.2"/>`}}
+ return s}
+function R_table(o,A){const p=12;let s="";const H=A.H,R=A.R;if(!H.length)return"";const ttl=o.ttl||"";let top=p;if(ttl){s+=txt(p,p+16,clip(ttl,o.w-2*p,15,700),15,o.color,700);top=p+28}
+ const rh=Math.max(20,Math.min(30,o.fs?o.fs*2:26)),n=Math.max(0,Math.min(R.length,Math.floor((o.h-top-p)/rh)-1)),cw=(o.w-2*p)/H.length,fs=Math.min(13,Math.max(9,rh*0.44));
+ s+=`<rect x="${p}" y="${top}" width="${o.w-2*p}" height="${rh}" rx="8" fill="${o.acc[0]}"/>`;
+ H.forEach((h,c)=>s+=txt(p+c*cw+(A.numCols.includes(c)?cw-8:8),top+rh*0.66,clip(h,cw-12,fs,700),fs,isDark(o.acc[0])?"#fff":"#111",700,A.numCols.includes(c)?"end":"start"));
+ for(let i=0;i<n;i++){const y=top+rh*(i+1);if(i%2)s+=`<rect x="${p}" y="${y}" width="${o.w-2*p}" height="${rh}" fill="${o.acc[0]}" opacity=".07"/>`;
+  H.forEach((_,c)=>{const nc=A.numCols.includes(c),v=R[i][c];s+=txt(p+c*cw+(nc?cw-8:8),y+rh*0.66,clip(nc&&isFinite(num(v))?(typeof v==="number"?fmt(v):v):v,cw-12,fs),fs,o.color,c===A.lab?600:400,nc?"end":"start")})}
+ if(R.length>n&&n>0)s+=txt(o.w-p,o.h-4,"+"+(R.length-n),10,o.muted,400,"end");return s}
+function R_title(o){const sh=RS,ttl=o.bind?sh.title:o.text,sub=o.bind?sh.sub:o.sub,size=o.size||30,anchor=o.center?"middle":"start",x=o.center?o.w/2:4;
+ const L=wrap(ttl,o.w-8,size,700,2);let s="",y=size;L.forEach((l,i)=>{s+=txt(x,y+i*size*1.15,l,size,o.color,700,anchor)});y+=(L.length-1)*size*1.15;
+ if(sub)wrap(sub,o.w-8,Math.max(11,size*0.45),400,2).forEach((l,i)=>s+=txt(x,y+size*0.65+i*size*0.55,l,Math.max(11,size*0.45),o.muted,400,anchor));return s}
+function R_note(o){const sh=RS,s0=o.bind?sh.note:o.text,size=o.size||15,p=o.fill==="none"?4:14;const lines=wrap(s0,o.w-2*p,size,400,Math.max(1,Math.floor((o.h-2*p)/(size*1.45))));const anchor=o.center?"middle":"start",x=o.center?o.w/2:p;
+ return lines.map((l,i)=>txt(x,p+size+i*size*1.45,l,size,o.muted,400,anchor)).join("")}
+function R_logo(o){const sh=RS,src=o.bind?sh.logo:o.src,s=Math.min(o.w,o.h),x=(o.w-s)/2,y=(o.h-s)/2,r=o.round?s/2:Math.min(16,s/4);
+ if(src)return`<clipPath id="c_${o.id}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}"/></clipPath><image href="${src}" x="${x}" y="${y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c_${o.id})"/>`;
+ return`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}" fill="${o.color==="#ffffff"?"rgba(255,255,255,.2)":o.acc[0]}"/>`+txt(o.w/2,y+s*0.66,sh.icon||"📊",s*0.45,"#fff",400,"middle")}
+function R_text(o){const size=o.size||24,lines=wrap(o.text,o.w,size,o.bold?700:400);const anchor=o.align==="center"?"middle":o.align==="right"?"end":"start",x=o.align==="center"?o.w/2:o.align==="right"?o.w:0;
+ return lines.map((l,i)=>txt(x,size+i*size*1.25,l,size,o.color,o.bold?700:400,anchor)).join("")}
+function render(o,A){if(!RS)RS=doc.sheet;let inner="";switch(o.kind){
+ case"bar":inner=R_bars(o,A,false);break;case"hbar":inner=R_bars(o,A,true);break;case"line":inner=R_line(o,A,false);break;case"area":inner=R_line(o,A,true);break;
+ case"pie":inner=R_pie(o,A,false);break;case"donut":inner=R_pie(o,A,true);break;case"progress":inner=R_progress(o,A);break;case"gauge":inner=R_gauge(o,A);break;
+ case"kpi":inner=R_kpi(o,A);break;case"table":inner=R_table(o,A);break;case"title":inner=R_title(o);break;case"note":inner=R_note(o);break;case"logo":inner=R_logo(o);break;
+ case"text":inner=R_text(o);break;default:if(XR[o.kind])inner=XR[o.kind](o,A);break;case"ellipse":return`<g data-id="${o.id}" transform="translate(${o.x} ${o.y})" opacity="${o.op}"><ellipse cx="${o.w/2}" cy="${o.h/2}" rx="${o.w/2}" ry="${o.h/2}" fill="${o.fill}" ${o.shadow?'filter="url(#shd)"':""}/></g>`;
+ case"image":inner=`<clipPath id="c_${o.id}"><rect width="${o.w}" height="${o.h}" rx="${o.r||0}"/></clipPath><image href="${o.src}" width="${o.w}" height="${o.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c_${o.id})"/>`;return`<g data-id="${o.id}" transform="translate(${o.x} ${o.y})" opacity="${o.op}">${inner}</g>`;
+ case"emoji":return`<g data-id="${o.id}" transform="translate(${o.x} ${o.y})" opacity="${o.op}"><rect width="${o.w}" height="${o.h}" fill="transparent"/>${txt(o.w/2,o.h*0.8,o.text,Math.min(o.w,o.h)*0.85,"#000",400,"middle")}</g>`;
+ }
+ const grad=o.kind==="panel"?`<linearGradient id="g_${o.id}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${o.fill}"/><stop offset="1" stop-color="${o.fill2||o.fill}"/></linearGradient>`:"";
+ return`<g data-id="${o.id}" transform="translate(${o.x} ${o.y})" opacity="${o.op}">${grad}${cardBg(o)}${o.fill==="none"?`<rect width="${o.w}" height="${o.h}" fill="transparent"/>`:""}${inner}</g>`}
+let RS=null;function svgString(d,forExport){RS=d.sheet;const A=analyze(d.sheet);const bg=d.bg.img?`<image href="${d.bg.img}" width="${d.w}" height="${d.h}" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="${d.w}" height="${d.h}" fill="url(#bgG)"/>`;
+ return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${d.w} ${d.h}" width="${d.w}" height="${d.h}"><defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${d.bg.c1}"/><stop offset="1" stop-color="${d.bg.c2||d.bg.c1}"/></linearGradient><filter id="shd" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity=".09"/></filter></defs>${bg}${d.objs.map(o=>render(o,A)).join("")}${forExport?"":'<g id="selG"></g>'}</svg>`}
+
+/* ===== کینوس ===== */
+const stage=()=>$("stage");
+function draw(){stage().innerHTML=svgString(doc,false);drawSel();setZoom();renderLayers();}
+function drawSel(){const g=document.getElementById("selG");if(!g)return;const o=doc.objs.find(q=>q.id===sel);if(!o){g.innerHTML="";return}
+ const k=1/zoom,hs=10*k;let s=`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="#8b5cf6" stroke-width="${2*k}" pointer-events="none"/>`;
+ if(!o.lock)[[0,0,"nw"],[1,0,"ne"],[0,1,"sw"],[1,1,"se"],[.5,0,"n"],[.5,1,"s"],[0,.5,"w"],[1,.5,"e"]].forEach(([a,b,h])=>s+=`<rect data-h="${h}" x="${o.x+o.w*a-hs/2}" y="${o.y+o.h*b-hs/2}" width="${hs}" height="${hs}" rx="${2*k}" fill="#fff" stroke="#8b5cf6" stroke-width="${1.5*k}" style="cursor:${h}-resize"/>`);
+ g.innerHTML=s;}
+function setZoom(){const sv=stage().querySelector("svg");if(!sv)return;const wrapEl=$("canvasWrap");
+ if(fitMode){const aw=wrapEl.clientWidth-32,ah=wrapEl.clientHeight-32;zoom=Math.max(0.1,Math.min(aw/doc.w,ah/doc.h))}
+ sv.style.width=doc.w*zoom+"px";sv.style.height=doc.h*zoom+"px";$("zoomTxt").textContent=Math.round(zoom*100)+"%"}
+window.addEventListener("resize",()=>setZoom());
+function pushHist(){hist.push(JSON.stringify(doc));if(hist.length>80)hist.shift();fut=[];autosave()}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(doc));doc=JSON.parse(hist.pop());afterLoad()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(doc));doc=JSON.parse(fut.pop());afterLoad()}
+function afterLoad(){if(!doc.objs.find(o=>o.id===sel))sel=null;draw();renderTable();if(curPanel==="edit")renderEdit();autosave()}
+let saveT=0;function autosave(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("cc_chart_current",JSON.stringify(doc))}catch(e){}},400)}
+function svgPt(e){const sv=stage().querySelector("svg"),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())}
+let drag=null;
+$("stage").addEventListener("pointerdown",e=>{const h=e.target.closest("[data-h]"),g=e.target.closest("[data-id]");const P=svgPt(e);
+ if(h){const o=doc.objs.find(q=>q.id===sel);drag={mode:h.dataset.h,o,sx:P.x,sy:P.y,b:{x:o.x,y:o.y,w:o.w,h:o.h},moved:false};}
+ else if(g){sel=g.dataset.id;const o=doc.objs.find(q=>q.id===sel);drawSel();if(curPanel==="edit"||!isMobile())openPanel("edit");else renderEdit();renderLayers();if(o.lock)return;drag={mode:"move",o,sx:P.x,sy:P.y,b:{x:o.x,y:o.y,w:o.w,h:o.h},moved:false}}
+ else{sel=null;drawSel();renderLayers();if(curPanel==="edit")renderEdit();return}
+ e.preventDefault();$("stage").setPointerCapture(e.pointerId)});
+$("stage").addEventListener("pointermove",e=>{if(!drag)return;const P=svgPt(e),dx=P.x-drag.sx,dy=P.y-drag.sy;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<2)return;if(!drag.moved){pushHist();drag.moved=true}
+ const o=drag.o,b=drag.b,m=drag.mode,sn=v=>Math.round(v/4)*4;
+ if(m==="move"){o.x=sn(b.x+dx);o.y=sn(b.y+dy)}else{if(m.includes("e"))o.w=Math.max(20,sn(b.w+dx));if(m.includes("s"))o.h=Math.max(20,sn(b.h+dy));if(m.includes("w")){o.w=Math.max(20,sn(b.w-dx));o.x=b.x+b.w-o.w}if(m.includes("n")){o.h=Math.max(20,sn(b.h-dy));o.y=b.y+b.h-o.h}}
+ const gEl=stage().querySelector(`[data-id="${o.id}"]`);if(m==="move"&&gEl){gEl.setAttribute("transform",`translate(${o.x} ${o.y})`);drawSel()}else{RS=doc.sheet;const A=analyze(doc.sheet);gEl.outerHTML=render(o,A);drawSel()}});
+$("stage").addEventListener("pointerup",()=>{if(drag&&drag.moved){autosave();if(curPanel==="edit")renderEdit()}drag=null});
+$("stage").addEventListener("dblclick",e=>{const g=e.target.closest("[data-id]");if(g){sel=g.dataset.id;openPanel("edit");const f=$("panelBody").querySelector("textarea");if(f)f.focus()}});
+document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||e.target.isContentEditable)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return}
+ const o=doc.objs.find(q=>q.id===sel);if(!o)return;
+ if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();act("del")}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="d"){e.preventDefault();act("dup")}
+ else if(e.key.startsWith("Arrow")&&!o.lock){e.preventDefault();pushHist();const st=e.shiftKey?10:1;if(e.key==="ArrowLeft")o.x-=st;if(e.key==="ArrowRight")o.x+=st;if(e.key==="ArrowUp")o.y-=st;if(e.key==="ArrowDown")o.y+=st;draw()}});
+function act(a){const i=doc.objs.findIndex(q=>q.id===sel);if(i<0)return;pushHist();const o=doc.objs[i];
+ if(a==="del"){doc.objs.splice(i,1);sel=null}
+ if(a==="dup"){const c=clone(o);c.id=uid();c.x+=20;c.y+=20;doc.objs.splice(i+1,0,c);sel=c.id}
+ if(a==="front"&&i<doc.objs.length-1){doc.objs.splice(i,1);doc.objs.splice(i+1,0,o)}
+ if(a==="back"&&i>0){doc.objs.splice(i,1);doc.objs.splice(i-1,0,o)}
+ if(a==="lock")o.lock=!o.lock;
+ draw();renderEdit()}
+
+/* ===== پینل ===== */
+let curPanel="designs";const isMobile=()=>window.innerWidth<820;
+const RAIL=[["designs","🎨"],["elements","🧩"],["text","🔤"],["uploads","🖼️"],["bg","🌈"],["size","📐"],["layers","🗂️"],["edit","✏️"]];
+function renderRail(){$("rail").innerHTML=RAIL.map(([k,ic])=>`<button type="button" class="rb ${k===curPanel&&!$("app").classList.contains("pclosed")?"on":""}" data-k="${k}"><span>${ic}</span><small>${t(k)}</small></button>`).join("")}
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;if(b.dataset.k===curPanel&&!$("app").classList.contains("pclosed")){$("app").classList.add("pclosed");renderRail();setTimeout(setZoom,220);return}openPanel(b.dataset.k)});
+function openPanel(k){curPanel=k;$("app").classList.remove("pclosed");renderRail();$("panelTitle").textContent=t(k);
+ ({designs:renderDesigns,elements:renderElements,text:renderText,uploads:renderUploads,bg:renderBg,size:renderSize,layers:renderLayers,edit:renderEdit})[k]();setTimeout(setZoom,220)}
+$("panelClose").onclick=()=>{$("app").classList.add("pclosed");renderRail();setTimeout(setZoom,220)};
+let tplQ="",tplL=-1;
+function thumb(d){return svgString(d,true).replace(/width="\d+" height="\d+"><defs>/,'width="100%" height="100%" preserveAspectRatio="xMidYMid meet"><defs>')}
+let thObs=null;
+function renderDesigns(){if(curPanel!=="designs")return;const pb=$("panelBody");
+ let mine=[];try{mine=JSON.parse(localStorage.getItem("cc_chart_docs")||"[]")}catch(e){}
+ const list=templates().filter(i=>{const c=CT[Math.floor(i/3)];if(tplL>=0&&c[4]!==FAMS[tplL][0])return false;if(!tplQ)return true;return(c[0]+" "+c[2]+" "+c[3]+" "+FAMS.find(f=>f[0]===c[4]).slice(2).join(" ")).toLowerCase().includes(tplQ)});
+ const cnt=f=>CT.filter(c=>c[4]===f).length*3;
+ pb.innerHTML=`<input class="inp" id="tplSearch" placeholder="${t("search")}" value="${esc(tplQ)}"><div class="chips"><button type="button" class="chip ${tplL<0?"on":""}" data-l="-1">${t("all")} (${templates().length})</button>${FAMS.map((f,i)=>`<button type="button" class="chip ${tplL===i?"on":""}" data-l="${i}">${f[1]} ${lang==="ur"?f[2]:f[3]} (${cnt(f[0])})</button>`).join("")}</div>
+ ${mine.length?`<h4>${t("mine")}</h4><div class="tgrid">${mine.map((m,i)=>`<div class="tcard" data-m="${i}"><div class="tth">${thumb(m.doc)}</div><span>${esc(m.name)}</span><button type="button" class="tdel" data-md="${i}" title="${t("delete")}">✕</button></div>`).join("")}</div>`:""}
+ <h4>${t("designs")} <span>${list.length}</span></h4><div class="tgrid">${list.map(i=>{const I=tplInfo(i);return`<div class="tcard ${i===curTpl?"on":""}" data-t="${i}"><div class="tth" data-lz="${i}"></div><span>${I.c[1]} ${esc(lang==="ur"?I.c[2]:I.c[3])} · ${VARS[I.v][lang]}</span></div>`}).join("")}</div>`;
+ const si=$("tplSearch");si.oninput=()=>{tplQ=si.value.trim().toLowerCase();renderDesigns();const n=$("tplSearch");n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ if(thObs)thObs.disconnect();const fill=el=>{if(el.dataset.lz==null)return;const i=+el.dataset.lz;delete el.dataset.lz;try{el.innerHTML=thumb(newDoc(i))}catch(er){el.textContent="⚠"}};
+ if("IntersectionObserver"in window){thObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){fill(en.target);thObs.unobserve(en.target)}}),{root:pb,rootMargin:"300px"});pb.querySelectorAll("[data-lz]").forEach(el=>thObs.observe(el))}else pb.querySelectorAll("[data-lz]").forEach(fill)}
+$("panelBody").addEventListener("click",e=>{const tc=e.target.closest(".tcard"),ch=e.target.closest(".chip[data-l]"),md=e.target.closest(".tdel");
+ if(md){e.stopPropagation();let mine=JSON.parse(localStorage.getItem("cc_chart_docs")||"[]");mine.splice(+md.dataset.md,1);localStorage.setItem("cc_chart_docs",JSON.stringify(mine));renderDesigns();return}
+ if(ch){tplL=+ch.dataset.l;renderDesigns();return}
+ if(tc&&tc.dataset.t!=null){pushHist();const i=+tc.dataset.t;curTpl=i;const keep=doc.sheet&&doc.userData;const I=tplInfo(i);if(keep){doc=buildChart(I.c[0],I.v,I.pi,doc.sheet,doc.w,doc.h);doc.userData=true}else{const d=newDoc(i);if(doc.w!==1280||doc.h!==720)doc=buildChart(I.c[0],I.v,I.pi,d.sheet,doc.w,doc.h);else doc=d}sel=null;draw();renderTable();renderDesigns();openTable(true);if(isMobile())$("app").classList.add("pclosed");renderRail();return}
+ if(tc&&tc.dataset.m!=null){pushHist();const mine=JSON.parse(localStorage.getItem("cc_chart_docs")||"[]");doc=clone(mine[+tc.dataset.m].doc);$("fileName").value=mine[+tc.dataset.m].name;sel=null;draw();renderTable();openTable(true);return}});
+
+/* عناصر */
+const CHARTS=[["bar","📊","Bar"],["line","📈","Line"],["area","🏔️","Area"],["hbar","📶","H-Bar"],["pie","🥧","Pie"],["donut","🍩","Donut"],["progress","⏳","Progress"],["gauge","🎯","Gauge"],["kpi","🔢","KPI"],["table","📋","Table"],["title","🏷️","Title"],["note","📝","Note"],["logo","🖼️","Logo"]];
+const EMO=["📊","📈","📉","💰","💵","🏦","🛒","👥","🎓","💻","📱","🌐","🏥","🍽️","⭐","✅","⚠️","🔥","🚀","🎯","📅","⏰","📦","🏆","❤️","👍","📍","✉️","☎️","🔔"];
+function curP(){return PALS[doc.pal||0]}
+function addObj(o){pushHist();const P=curP();o=Object.assign({id:uid(),x:Math.round(doc.w/2-(o.w||300)/2),y:Math.round(doc.h/2-(o.h||200)/2),w:300,h:200,fill:P.card,color:P.text,muted:P.muted,acc:P.acc.slice(),r:14,op:1,shadow:!isDark(P.bg),bind:true,vals:true},o);doc.objs.push(o);sel=o.id;draw();if(isMobile())$("app").classList.add("pclosed");else openPanel("edit");renderRail()}
+function renderElements(){$("panelBody").innerHTML=`<p class="muted">${t("charts")} — ${CT.length}</p>${FAMS.map(f=>`<h4>${f[1]} ${lang==="ur"?f[2]:f[3]}</h4><div class="egrid">${CT.filter(c=>c[4]===f[0]).map(c=>`<button type="button" class="eb" data-c="${c[0]}"><span>${c[1]}</span><small>${lang==="ur"?c[2]:c[3]}</small></button>`).join("")}</div>`).join("")}<h4>🏷️ ${t("dtitle")}</h4><div class="egrid"><button type="button" class="eb" data-c="title"><span>🏷️</span><small>${t("dtitle")}</small></button><button type="button" class="eb" data-c="note"><span>📝</span><small>${t("dnote")}</small></button><button type="button" class="eb" data-c="logo"><span>🖼️</span><small>${t("dphoto")}</small></button></div>
+ <h4>${t("shapes")}</h4><div class="egrid"><button type="button" class="eb" data-s="rect"><span>⬛</span><small>Box</small></button><button type="button" class="eb" data-s="round"><span>▢</span><small>Card</small></button><button type="button" class="eb" data-s="ellipse"><span>⚪</span><small>Circle</small></button><button type="button" class="eb" data-s="line"><span>➖</span><small>Line</small></button></div>
+ <h4>${t("icons")}</h4><div class="egrid em">${EMO.map(x=>`<button type="button" class="eb" data-e="${x}"><span>${x}</span></button>`).join("")}</div>`}
+$("panelBody").addEventListener("click",e=>{const b=e.target.closest(".eb");if(!b)return;const P=curP();
+ if(b.dataset.c){const k=b.dataset.c,o={kind:k,w:k==="kpi"?280:k==="logo"?110:k==="title"?560:420,h:k==="kpi"?150:k==="logo"?110:k==="title"?90:260};o.n=MULTI.has(k)?(CTK[k]?CTK[k][6].slice():[0,1]):0;if(k==="title"||k==="logo"){o.fill="none";o.shadow=false;o.size=32}if(k==="note")o.size=15;addObj(o)}
+ if(b.dataset.s){const s=b.dataset.s;addObj(s==="ellipse"?{kind:"ellipse",w:160,h:160,fill:P.acc[0]}:s==="line"?{kind:"rect",w:400,h:4,r:2,fill:P.acc[0],shadow:false}:{kind:"rect",w:300,h:200,r:s==="round"?18:0,fill:s==="rect"?P.acc[0]:P.card})}
+ if(b.dataset.e)addObj({kind:"emoji",text:b.dataset.e,w:90,h:90,fill:"none",shadow:false})
+ if(b.dataset.tx){const k=b.dataset.tx;addObj({kind:"text",text:k==="h"?(lang==="ur"?"بڑی ہیڈنگ":"Big heading"):k==="s"?(lang==="ur"?"سب ہیڈنگ":"Subheading"):(lang==="ur"?"یہاں اپنا ٹیکسٹ لکھیں":"Write your text here"),size:k==="h"?48:k==="s"?28:18,bold:k!=="b",w:k==="b"?420:600,h:k==="h"?70:k==="s"?46:60,fill:"none",shadow:false,color:P.text})}});
+function renderText(){$("panelBody").innerHTML=`<button type="button" class="eb wide" data-tx="h"><b style="font-size:24px">${t("heading")}</b></button><button type="button" class="eb wide" data-tx="s"><b style="font-size:17px">${t("subheading")}</b></button><button type="button" class="eb wide" data-tx="b"><span style="font-size:13px">${t("body")}</span></button>
+ <h4>${t("dtitle")} / ${t("dnote")}</h4><div class="egrid"><button type="button" class="eb" data-c="title"><span>🏷️</span><small>${t("dtitle")}</small></button><button type="button" class="eb" data-c="note"><span>📝</span><small>${t("dnote")}</small></button></div>`}
+function readImg(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(f.type==="image/png"?"image/png":"image/jpeg",0.88),im.width/im.height)};im.src=r.result};r.readAsDataURL(f)}
+let uploads=[];
+function renderUploads(){$("panelBody").innerHTML=`<label class="btn primary wide">⬆ ${t("upload")}<input type="file" accept="image/*" multiple hidden id="upIn"></label><div class="ugrid">${uploads.map((u,i)=>`<img src="${u}" data-u="${i}">`).join("")}</div>`;
+ $("upIn").onchange=e=>{[...e.target.files].forEach(f=>readImg(f,d=>{uploads.push(d);renderUploads()}))}}
+$("panelBody").addEventListener("click",e=>{const im=e.target.closest("img[data-u]");if(!im)return;const n=new Image();n.onload=()=>{const r=n.width/n.height,w=r>1?360:360*r,h=r>1?360/r:360;addObj({kind:"image",src:im.src,w:Math.round(w),h:Math.round(h),r:12,fill:"none",shadow:false})};n.src=im.src});
+function recolor(pi){pushHist();const P=PALS[pi];doc.pal=pi;doc.bg.c1=P.bg;doc.bg.c2=P.bg2;doc.objs.forEach(o=>{o.acc=P.acc.slice();if(o.kind==="panel"){o.fill=P.acc[0];o.fill2=P.acc[4]}else if(o.fill!=="none"&&!["rect","ellipse"].includes(o.kind))o.fill=P.card;else if(["rect","ellipse"].includes(o.kind)&&o.fill!==P.card)o.fill=P.acc[0];if(o.color!=="#ffffff")o.color=P.text;if(!/rgba\(255/.test(o.muted))o.muted=P.muted;o.shadow=o.fill!=="none"&&!isDark(P.bg)&&o.kind!=="panel"});draw()}
+function renderBg(){const BGS=["#ffffff","#f4f7fb","#f0fdf4","#faf5ff","#fdf6ec","#fff1f2","#0b1220","#070b10","#042f2e","#111827","#1e1b4b","#3f0d1a"];
+ $("panelBody").innerHTML=`<h4>${t("colors")}</h4><div class="pgrid">${PALS.map((p,i)=>`<button type="button" class="pal ${doc.pal===i?"on":""}" data-p="${i}" style="background:${p.bg}">${p.acc.map(c=>`<i style="background:${c}"></i>`).join("")}<small style="color:${p.text}">${p.n}</small></button>`).join("")}</div>
+ <h4>${t("bgcolor")}</h4><div class="sw">${BGS.map(c=>`<button type="button" data-bg="${c}" style="background:${c}"></button>`).join("")}<label class="cpick">🎨<input type="color" id="bgC1" value="${doc.bg.c1}"></label><label class="cpick">↘<input type="color" id="bgC2" value="${doc.bg.c2||doc.bg.c1}"></label></div>
+ <h4>${t("bgimg")}</h4><label class="btn wide">⬆ ${t("upload")}<input type="file" accept="image/*" hidden id="bgIn"></label>${doc.bg.img?`<button type="button" class="btn wide" id="bgRm">✕ ${t("dremove")}</button>`:""}`;
+ $("bgC1").oninput=e=>{doc.bg.c1=e.target.value;draw()};$("bgC2").oninput=e=>{doc.bg.c2=e.target.value;draw()};$("bgC1").onchange=$("bgC2").onchange=()=>pushHist();
+ $("bgIn").onchange=e=>readImg(e.target.files[0],d=>{pushHist();doc.bg.img=d;draw();renderBg()});if($("bgRm"))$("bgRm").onclick=()=>{pushHist();doc.bg.img="";draw();renderBg()}}
+$("panelBody").addEventListener("click",e=>{const p=e.target.closest(".pal");if(p){recolor(+p.dataset.p);renderBg();return}const b=e.target.closest("[data-bg]");if(b){pushHist();doc.bg.c1=doc.bg.c2=b.dataset.bg;doc.bg.img="";draw();renderBg()}});
+const SIZES=[["16:9 Presentation",1280,720],["Full HD",1920,1080],["A4 Landscape",1123,794],["A4 Portrait",794,1123],["Square",1080,1080],["Mobile Story",1080,1920],["Facebook Post",1200,630],["Letter",816,1056]];
+function renderSize(){$("panelBody").innerHTML=SIZES.map(([n,w,h])=>`<button type="button" class="eb wide sz ${doc.w===w&&doc.h===h?"on":""}" data-sz="${w}x${h}"><b>${n}</b><small>${w} × ${h}</small></button>`).join("")+`<div class="row2"><input class="inp" type="number" id="szW" value="${doc.w}"><span>×</span><input class="inp" type="number" id="szH" value="${doc.h}"><button type="button" class="btn primary" id="szGo">${t("apply")}</button></div>`;
+ $("szGo").onclick=()=>resize(+$("szW").value,+$("szH").value)}
+function resize(W,H){if(!(W>=200&&H>=200&&W<=5000&&H<=5000))return;pushHist();if(doc.ct&&!doc.custom){const d=buildChart(doc.ct.k,doc.ct.v,doc.pal||0,doc.sheet,W,H);d.bg=doc.bg;doc=d}else{const sx=W/doc.w,sy=H/doc.h;doc.objs.forEach(o=>{o.x=Math.round(o.x*sx);o.y=Math.round(o.y*sy);o.w=Math.round(o.w*sx);o.h=Math.round(o.h*sy)});doc.w=W;doc.h=H}fitMode=true;draw();renderSize()}
+$("panelBody").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(b){const[w,h]=b.dataset.sz.split("x").map(Number);resize(w,h)}});
+const KN0={bar:"📊",line:"📈",area:"🏔️",hbar:"📶",pie:"🥧",donut:"🍩",progress:"⏳",gauge:"🎯",kpi:"🔢",table:"📋",title:"🏷️",note:"📝",logo:"🖼️",text:"🔤",rect:"⬛",ellipse:"⚪",image:"🖼️",emoji:"😀",panel:"▮"};
+const KN=Object.assign({},KN0);CT.forEach(c=>{if(!KN[c[0]])KN[c[0]]=c[1]});
+function renderLayers(){if(curPanel!=="layers")return;const A=analyze(doc.sheet);$("panelBody").innerHTML=doc.objs.slice().reverse().map(o=>`<div class="lay ${o.id===sel?"on":""}" data-ly="${o.id}"><span>${KN[o.kind]||"•"}</span><b>${esc(o.kind==="text"?o.text.slice(0,24):o.kind==="kpi"?(A.H[colOf(A,o.n)]||"KPI"):o.ttl||ctName(o.kind))}</b>${o.lock?"🔒":""}<button type="button" data-la="front">▲</button><button type="button" data-la="back">▼</button></div>`).join("")}
+$("panelBody").addEventListener("click",e=>{const l=e.target.closest("[data-ly]");if(!l)return;sel=l.dataset.ly;const a=e.target.closest("[data-la]");if(a){act(a.dataset.la);renderLayers()}else{drawSel();renderLayers()}});
+
+/* ایڈٹ پینل */
+const CTYPES=CT.map(c=>c[0]);
+function renderEdit(){if(curPanel!=="edit")return;const pb=$("panelBody"),o=doc.objs.find(q=>q.id===sel);if(!o){pb.innerHTML=`<p class="muted">${t("nosel")}</p>`;return}
+ const A=analyze(doc.sheet),isC=CTYPES.includes(o.kind),multi=MULTI.has(o.kind),nc=A.numCols;
+ const colPick=multi?`<div class="cks">${nc.map((c,i)=>`<label><input type="checkbox" data-mc="${i}" ${(o.n||[]).includes(i)?"checked":""}> ${esc(A.H[c])}</label>`).join("")}</div>`:`<select class="inp" data-f="n">${nc.map((c,i)=>`<option value="${i}" ${o.n===i?"selected":""}>${esc(A.H[c])}</option>`).join("")}</select>`;
+ const C=(k,v)=>`<label class="cpick">${t(k)}<input type="color" data-f="${k==="fill"?"fill":k==="tcolor"?"color":k}" value="${/^#/.test(v)?v.slice(0,7):"#ffffff"}"></label>`;
+ pb.innerHTML=`<div class="tools"><button type="button" class="btn" data-a="dup">⧉ ${t("dup")}</button><button type="button" class="btn" data-a="front">▲ ${t("front")}</button><button type="button" class="btn" data-a="back">▼ ${t("back")}</button><button type="button" class="btn" data-a="lock">${o.lock?"🔓":"🔒"} ${t("lock")}</button><button type="button" class="btn danger" data-a="del">🗑 ${t("del")}</button></div>
+ ${isC?`<h4>${t("ctype")}</h4><select class="inp" id="ctSel">${FAMS.map(f=>`<optgroup label="${f[1]} ${lang==="ur"?f[2]:f[3]}">${CT.filter(c=>c[4]===f[0]).map(c=>`<option value="${c[0]}" ${o.kind===c[0]?"selected":""}>${c[1]} ${lang==="ur"?c[2]:c[3]}</option>`).join("")}</optgroup>`).join("")}</select><h4>${t("cols")}</h4>${colPick}
+  ${["kpi","gauge","speedo","thermo"].includes(o.kind)?`<h4>${t("agg")}</h4><select class="inp" data-f="agg"><option value="">${t("auto2")}</option>${["sum","avg","last","max","min","count"].map(a=>`<option value="${a}" ${o.agg===a?"selected":""}>${t(a)}</option>`).join("")}</select>`:""}
+  <h4>${t("ctitle")}</h4><input class="inp" data-f="ttl" value="${esc(o.ttl||"")}" placeholder="${t("auto2")}"><label class="ck"><input type="checkbox" data-b="vals" ${o.vals?"checked":""}> ${t("vals")}</label>`:""}
+ ${o.kind==="text"?`<h4>${t("content")}</h4><textarea class="inp" data-f="text" rows="3">${esc(o.text)}</textarea><div class="chips"><button type="button" class="chip ${o.bold?"on":""}" data-tg="bold"><b>B</b> ${t("bold")}</button>${["left","center","right"].map(a=>`<button type="button" class="chip ${(o.align||"left")===a?"on":""}" data-al="${a}">${a==="left"?"⇤":a==="center"?"↔":"⇥"}</button>`).join("")}</div>`:""}
+ ${["title","note","logo"].includes(o.kind)?`<p class="muted">📋 ${t("table")} → ${t(o.kind==="title"?"dtitle":o.kind==="note"?"dnote":"dphoto")}</p><button type="button" class="btn wide" id="goTable">📋 ${t("table")}</button>`:""}
+ ${o.kind==="emoji"?`<h4>${t("icons")}</h4><input class="inp" data-f="text" value="${esc(o.text)}">`:""}
+ <h4>${t("colors")}</h4><div class="sw">${C("fill",o.fill==="none"?"#ffffff":o.fill)}${o.fill!=="none"?`<button type="button" class="btn sm" data-nofill="1">∅</button>`:`<button type="button" class="btn sm" data-yesfill="1">▣</button>`}${C("tcolor",o.color)}</div>
+ ${isC||o.kind==="panel"?`<div class="sw">${(o.acc||[]).map((c,i)=>`<label class="cpick"><input type="color" data-acc="${i}" value="${c}"></label>`).join("")}</div>`:""}
+ ${["text","title","note"].includes(o.kind)?`<h4>${t("fsize")} <span>${o.size||24}</span></h4><input type="range" min="8" max="120" data-n="size" value="${o.size||24}">`:""}
+ <h4>${t("radius")} <span>${o.r||0}</span></h4><input type="range" min="0" max="80" data-n="r" value="${o.r||0}">
+ <h4>${t("opacity")} <span>${Math.round(o.op*100)}%</span></h4><input type="range" min="10" max="100" data-n="op" value="${Math.round(o.op*100)}">
+ <label class="ck"><input type="checkbox" data-b="shadow" ${o.shadow?"checked":""}> ${t("shadow")}</label>
+ <div class="g4">${["x","y","w","h"].map(k=>`<label>${t(k)}<input class="inp" type="number" data-xy="${k}" value="${Math.round(o[k])}"></label>`).join("")}</div>`;
+ if($("goTable"))$("goTable").onclick=()=>openTable(true)}
+function upd(fn,hist){const o=doc.objs.find(q=>q.id===sel);if(!o)return;if(hist)pushHist();fn(o);RS=doc.sheet;const A=analyze(doc.sheet);const g=stage().querySelector(`[data-id="${o.id}"]`);if(g)g.outerHTML=render(o,A);drawSel();autosave()}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="edit")return;const b=e.target.closest("[data-a],[data-ct],[data-tg],[data-al],[data-nofill],[data-yesfill]");if(!b)return;
+ if(b.dataset.a){act(b.dataset.a);return}
+ if(b.dataset.ct){upd(o=>{const k=b.dataset.ct,m=["bar","line","area"].includes(k);if(m&&!Array.isArray(o.n))o.n=[o.n||0];if(!m&&Array.isArray(o.n))o.n=o.n[0]||0;o.kind=k},true);renderEdit()}
+ if(b.dataset.tg){upd(o=>o.bold=!o.bold,true);renderEdit()}
+ if(b.dataset.al){upd(o=>o.align=b.dataset.al,true);renderEdit()}
+ if(b.dataset.nofill){upd(o=>{o.fill="none";o.shadow=false},true);renderEdit()}
+ if(b.dataset.yesfill){upd(o=>o.fill=curP().card,true);renderEdit()}});
+$("panelBody").addEventListener("input",e=>{if(curPanel!=="edit")return;const el=e.target,d=el.dataset;
+ if(d.f){upd(o=>{let v=el.value;if(d.f==="n")v=+v;if(d.f==="agg"&&!v)v=null;o[d.f]=v},false)}
+ else if(d.acc!=null)upd(o=>o.acc[+d.acc]=el.value);
+ else if(d.n){upd(o=>o[d.n]=d.n==="op"?el.value/100:+el.value);const s=el.previousElementSibling&&el.previousElementSibling.querySelector("span");if(s)s.textContent=d.n==="op"?el.value+"%":el.value}
+ else if(d.xy){const v=+el.value;if(isFinite(v))upd(o=>o[d.xy]=Math.max(d.xy==="w"||d.xy==="h"?10:-5000,v))}});
+$("panelBody").addEventListener("change",e=>{if(curPanel!=="edit")return;const el=e.target,d=el.dataset;
+ if(el.id==="ctSel"){const nc=analyze(doc.sheet).numCols.length;upd(o=>{const k=el.value,c=CTK[k];if(MULTI.has(k)){const need=c?c[6].length:2;const a=Array.isArray(o.n)?o.n.slice():[o.n||0];for(let i=0;a.length<need&&i<nc;i++)if(!a.includes(i))a.push(i);o.n=a}else if(Array.isArray(o.n))o.n=o.n[0]||0;o.kind=k},true);renderEdit();return}
+ if(d.b){upd(o=>o[d.b]=el.checked,true)}
+ else if(d.mc!=null){upd(o=>{const s=[...$("panelBody").querySelectorAll("[data-mc]")].filter(c=>c.checked).map(c=>+c.dataset.mc);o.n=s.length?s:[0]},true)}
+ else if(d.f||d.acc!=null||d.n||d.xy){hist.push(JSON.stringify(doc));fut=[]}});
+
+/* ===== ڈیٹا ٹیبل ===== */
+function openTable(on){$("app").classList.toggle("tbl",on);$("tblBtn").classList.toggle("on",on);setTimeout(setZoom,230)}
+$("tblBtn").onclick=()=>openTable(!$("app").classList.contains("tbl"));
+$("tblClose").onclick=()=>openTable(false);
+let selCell=[0,0],tblT=0;
+function refreshCalc(){const sh=doc.sheet,A=analyze(sh),LG=calcLedger(sh);const f=document.activeElement;
+ if(LG)sh.r.forEach((r,i)=>{const d=$("grid").querySelector(`[data-r="${i}"][data-c="${LG.b}"]`);if(d)d.textContent=r[LG.b]===""?"":fmt0(r[LG.b])});
+ const ft=$("grid").querySelector("tfoot tr");if(ft){const cells=ft.querySelectorAll("td");A.H.forEach((_,c)=>{const td=cells[c+1];if(!td||c===A.lab)return;if(!A.numCols.includes(c)){td.innerHTML="";return}const v=vals(A,c);td.className="nc";td.innerHTML=`<div><b>${fmt0(LG&&c===LG.b?(v.length?v[v.length-1]:0):agg(v,"sum"))}</b></div>`})}
+ $("tblRes").innerHTML=LG?`<span>📕 ${t("tdr")}: <b>${fmt0(LG.td)}</b></span><span>📗 ${t("tcr")}: <b>${fmt0(LG.tc)}</b></span><span class="${LG.bal<0?"neg":"pos"}">💵 ${t("tbal")}: <b>${fmt0(LG.bal)}</b></span>`:A.numCols.slice(0,4).map(c=>`<span>${esc(A.H[c])}: <b>${fmt0(agg(vals(A,c),autoAgg(A.H[c])))}</b></span>`).join("")}
+function renderTable(){const sh=doc.sheet;$("dTitle").value=sh.title||"";$("dSub").value=sh.sub||"";$("dNote").value=sh.note||"";$("dIcon").value=sh.icon||"";
+ $("dLogo").innerHTML=sh.logo?`<img src="${sh.logo}">`:`<span>${esc(sh.icon||"📷")}</span>`;$("dLogoRm").classList.toggle("hide",!sh.logo);
+ const A=analyze(sh);const LG=calcLedger(sh);const H=sh.h,R=sh.r;
+ $("grid").innerHTML=`<thead><tr><th class="rn">#</th>${H.map((h,c)=>`<th class="${A.numCols.includes(c)?"nc":""}"><div contenteditable="true" data-r="-1" data-c="${c}">${esc(h)}</div><small>${A.numCols.includes(c)?"123":"Aa"}</small></th>`).join("")}</tr></thead><tbody>${R.map((r,i)=>`<tr><td class="rn">${i+1}</td>${H.map((_,c)=>LG&&c===LG.b?`<td class="nc calc"><div data-r="${i}" data-c="${c}">${r[c]===""?"":fmt0(r[c])}</div></td>`:`<td class="${A.numCols.includes(c)?"nc":""}"><div contenteditable="true" data-r="${i}" data-c="${c}">${esc(r[c]==null?"":r[c])}</div></td>`).join("")}</tr>`).join("")}</tbody>
+ <tfoot><tr><td class="rn">Σ</td>${H.map((_,c)=>{if(c===A.lab)return`<td><div><b>${t("total")}</b></div></td>`;if(!A.numCols.includes(c))return"<td></td>";const v=vals(A,c);const x=LG&&c===LG.b?(v.length?v[v.length-1]:0):agg(v,"sum");return`<td class="nc"><div><b>${fmt0(x)}</b></div></td>`}).join("")}</tr></tfoot>`;
+ $("tblRes").innerHTML=LG?`<span>📕 ${t("tdr")}: <b>${fmt0(LG.td)}</b></span><span>📗 ${t("tcr")}: <b>${fmt0(LG.tc)}</b></span><span class="${LG.bal<0?"neg":"pos"}">💵 ${t("tbal")}: <b>${fmt0(LG.bal)}</b></span>`:A.numCols.slice(0,4).map(c=>`<span>${esc(A.H[c])}: <b>${fmt0(agg(vals(A,c),autoAgg(A.H[c])))}</b></span>`).join("");
+ $("tblInfo").textContent=`${R.length} ${t("rows")} · ${H.length} ${t("colsN")}`}
+function sheetChanged(full){doc.userData=true;clearTimeout(tblT);tblT=setTimeout(()=>{draw();if(full)renderTable();else refreshCalc();if(curPanel==="edit")renderEdit();if(curPanel==="layers")renderLayers()},full?0:250)}
+["dTitle","dSub","dNote","dIcon"].forEach(id=>{$(id).addEventListener("focus",()=>pushHist());$(id).addEventListener("input",e=>{doc.sheet[{dTitle:"title",dSub:"sub",dNote:"note",dIcon:"icon"}[id]]=e.target.value;sheetChanged(false)})});
+$("dLogoIn").onchange=e=>readImg(e.target.files[0],d=>{pushHist();doc.sheet.logo=d;if(!doc.objs.some(o=>o.kind==="logo")){const o={kind:"logo",w:90,h:90,x:doc.w-114,y:24,fill:"none",shadow:false};const P=curP();doc.objs.push(Object.assign({id:uid(),color:P.text,muted:P.muted,acc:P.acc.slice(),r:14,op:1,bind:true},o))}sheetChanged(true)});
+$("dLogoRm").onclick=()=>{pushHist();doc.sheet.logo="";sheetChanged(true)};
+$("grid").addEventListener("focusin",e=>{const d=e.target.closest("[data-r]");if(!d)return;selCell=[+d.dataset.r,+d.dataset.c];pushHist();document.querySelectorAll("#grid .cur").forEach(x=>x.classList.remove("cur"));d.parentElement.classList.add("cur")});
+$("grid").addEventListener("input",e=>{const d=e.target.closest("[data-r]");if(!d)return;const r=+d.dataset.r,c=+d.dataset.c,v=d.innerText.replace(/\n/g," ");if(r<0)doc.sheet.h[c]=v;else{const n=num(v);doc.sheet.r[r][c]=(v.trim()!==""&&isFinite(n)&&!/^0\d/.test(v.trim()))?n:v}sheetChanged(false)});
+$("grid").addEventListener("keydown",e=>{const d=e.target.closest("[data-r]");if(!d)return;const r=+d.dataset.r,c=+d.dataset.c;let nr=r,nc=c;
+ if(e.key==="Enter"){e.preventDefault();nr=r+1;if(nr>=doc.sheet.r.length){doc.sheet.r.push(doc.sheet.h.map(()=>""));renderTable();sheetChanged(false)}}else if(e.key==="Tab"){e.preventDefault();nc=e.shiftKey?c-1:c+1}else if(e.key==="ArrowDown")nr=r+1;else if(e.key==="ArrowUp")nr=r-1;else return;
+ const n=$("grid").querySelector(`[data-r="${nr}"][data-c="${nc}"]`);if(n){n.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(n);s.removeAllRanges();s.addRange(rg)}});
+function parseText(txt){txt=txt.replace(/\r/g,"").replace(/\n+$/,"");if(!txt.trim())return[];const lines=txt.split("\n");let sep="\t";if(!txt.includes("\t")){const l0=lines[0];sep=(l0.split(";").length>l0.split(",").length)?";":l0.includes(",")?",":l0.includes("|")?"|":/ {2,}/.test(l0)?/ {2,}/:"\t"}
+ return lines.map(l=>{if(sep===","){const out=[];let cur="",q=false;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===","&&!q){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out.map(s=>s.trim())}return l.split(sep).map(s=>s.trim().replace(/^"|"$/g,""))}).filter(r=>!(sep==="|"&&r.every(c=>/^[-: ]*$/.test(c))))
+ .map(r=>sep==="|"?r.filter((c,i,a)=>!((i===0||i===a.length-1)&&c==="")):r)}
+const toCell=v=>{const n=num(v);return(String(v).trim()!==""&&isFinite(n)&&!/^0\d/.test(String(v).trim())&&!/[a-z]{2}/i.test(String(v).replace(/rs|pkr/gi,"")))?n:v};
+function setData(rows){if(!rows.length)return;pushHist();const w=Math.max(...rows.map(r=>r.length));const head=rows[0].map((h,i)=>h||("Col "+(i+1)));while(head.length<w)head.push("Col "+(head.length+1));
+ doc.sheet.h=head;doc.sheet.r=rows.slice(1).map(r=>{const a=head.map((_,i)=>toCell(r[i]==null?"":r[i]));return a});if(!doc.sheet.r.length)doc.sheet.r=[head.map(()=>"")];doc.userData=true;fixBinds();sheetChanged(true)}
+function fixBinds(){const A=analyze(doc.sheet),n=A.numCols.length;doc.objs.forEach(o=>{if(Array.isArray(o.n))o.n=o.n.filter(i=>i<n).length?o.n.filter(i=>i<n):[0];else if(typeof o.n==="number"&&o.n>=n)o.n=o.kind==="kpi"?o.n%Math.max(1,n):0})}
+$("grid").addEventListener("paste",e=>{const d=e.target.closest("[data-r]");if(!d)return;const txt=(e.clipboardData||window.clipboardData).getData("text");if(!/[\t\n]/.test(txt.trim()))return;e.preventDefault();const rows=parseText(txt);
+ const r0=+d.dataset.r,c0=+d.dataset.c;if(r0<=0&&c0===0&&rows.length>1&&(r0===-1||confirm(lang==="ur"?"کیا پیسٹ کی گئی پہلی لائن کو ہیڈر بنائیں؟ (پورا ٹیبل بدل جائے گا)":"Use the first pasted line as header? (replaces the whole table)"))){setData(rows);return}
+ pushHist();const sh=doc.sheet;rows.forEach((row,i)=>{const r=r0+i;row.forEach((v,j)=>{const c=c0+j;while(sh.h.length<=c){sh.h.push("Col "+(sh.h.length+1));sh.r.forEach(x=>x.push(""))}if(r<0)sh.h[c]=v;else{while(sh.r.length<=r)sh.r.push(sh.h.map(()=>""));sh.r[r][c]=toCell(v)}})});fixBinds();sheetChanged(true)});
+$("pasteBtn").onclick=()=>{$("pasteBox").value="";$("pasteDlg").classList.remove("hide");$("pasteBox").focus()};
+$("pasteCancel").onclick=()=>$("pasteDlg").classList.add("hide");
+$("pasteOk").onclick=()=>{const rows=parseText($("pasteBox").value);$("pasteDlg").classList.add("hide");setData(rows)};
+$("addRow").onclick=()=>{pushHist();const i=Math.max(0,selCell[0]+1);doc.sheet.r.splice(Math.min(i,doc.sheet.r.length),0,doc.sheet.h.map(()=>""));sheetChanged(true)};
+$("delRow").onclick=()=>{if(doc.sheet.r.length<=1)return;pushHist();doc.sheet.r.splice(Math.max(0,Math.min(selCell[0],doc.sheet.r.length-1)),1);sheetChanged(true)};
+$("addCol").onclick=()=>{pushHist();const c=selCell[1]+1;doc.sheet.h.splice(c,0,"Col "+(doc.sheet.h.length+1));doc.sheet.r.forEach(r=>r.splice(c,0,""));sheetChanged(true)};
+$("delCol").onclick=()=>{if(doc.sheet.h.length<=1)return;pushHist();const c=Math.min(selCell[1],doc.sheet.h.length-1);doc.sheet.h.splice(c,1);doc.sheet.r.forEach(r=>r.splice(c,1));fixBinds();sheetChanged(true)};
+function sortBy(dir){pushHist();const c=Math.max(0,selCell[1]);doc.sheet.r.sort((a,b)=>{const x=num(a[c]),y=num(b[c]);const r=(isFinite(x)&&isFinite(y))?x-y:String(a[c]).localeCompare(String(b[c]));return dir*r});sheetChanged(true)}
+$("sortA").onclick=()=>sortBy(1);$("sortD").onclick=()=>sortBy(-1);
+$("clearBtn").onclick=()=>{pushHist();doc.sheet.h=["Item","Value"];doc.sheet.r=[["",""],["",""],["",""]];fixBinds();sheetChanged(true)};
+$("csvBtn").onclick=()=>{const q=v=>{v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const s=[doc.sheet.h,...doc.sheet.r].map(r=>r.map(q).join(",")).join("\n");dl(new Blob(["\ufeff"+s],{type:"text/csv"}),fname()+".csv")};
+function suggest(sh){const A=analyze(sh),n=A.numCols.length,r=A.R.length,H=A.H.join(" ").toLowerCase();
+ if(n>=4&&/open/.test(H)&&/close/.test(H))return"candle";if(!n)return"table";
+ if(/start/.test(H)&&/(days|duration|مدت)/.test(H))return"gantt";
+ if(A.lab<0&&n>=2)return n>=3?"bubble":"trend";
+ if(n===1){const c=A.numCols[0];if(A.R.some(x=>num(x[c])<0))return"col_neg";if(/%/.test(A.H[c]))return r<=6?"pie_rings":"progress";if(r<=6)return"donut";if(r<=12)return"hbar";return"area_smooth"}
+ if(r>12)return"line_smooth";if(n>=3&&r>=5)return"radar_fill";return"bar"}
+$("autoBtn").onclick=()=>{pushHist();const k=suggest(doc.sheet),c=CTK[k];const d=buildChart(k,doc.ct?doc.ct.v:0,doc.pal||0,doc.sheet,doc.w,doc.h);d.bg=doc.bg;d.userData=true;doc=d;sel=null;draw();renderTable();toast("⚡ "+ctName(k))};
+$("xlsBtn").onclick=()=>$("xlsIn").click();
+$("xlsIn").onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value="";
+ if(/\.(csv|txt|tsv)$/i.test(f.name)){const r=new FileReader();r.onload=()=>setData(parseText(r.result));r.readAsText(f);return}
+ const go=()=>{const r=new FileReader();r.onload=()=>{try{const wb=XLSX.read(new Uint8Array(r.result),{type:"array"});const ws=wb.Sheets[wb.SheetNames[0]];setData(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}).filter(r=>r.some(c=>c!=="")))}catch(err){alert("Excel: "+err.message)}};r.readAsArrayBuffer(f)};
+ if(window.XLSX)go();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=go;s.onerror=()=>alert(lang==="ur"?"Excel کھولنے کے لیے انٹرنیٹ چاہیے۔ فائل کو CSV میں محفوظ کر کے کھولیں یا ڈیٹا کاپی پیسٹ کریں۔":"Internet is needed to open Excel. Save as CSV or copy-paste the data.");document.head.appendChild(s)}};
+
+const fmt0=v=>{const n=num(v);return isFinite(n)?(Math.round(n*100)/100).toLocaleString("en-US"):esc(v)};
+if($("ledgerBtn"))$("ledgerBtn").onclick=()=>{const hasData=doc.userData&&doc.sheet.r.some(r=>r.some(c=>String(c).trim()!==""));if(hasData&&!confirm(t("ledgerQ")))return;pushHist();const L=TOPICS[TOPICS.length-1];const keepT=doc.sheet.title;doc.sheet.h=L.h.slice();doc.sheet.r=clone(L.r);doc.sheet.icon=L.ic;if(!doc.userData){doc.sheet.title=L[lang]||L.en;doc.sheet.sub=L.sub}else doc.sheet.title=keepT;doc.userData=true;
+ const d=buildLayout(3,doc.pal||0,doc.sheet,doc.w,doc.h);d.bg=doc.bg;d.userData=true;doc=d;sel=null;draw();renderTable();openTable(true)};
+/* ===== ڈاؤن لوڈ / محفوظ ===== */
+const fname=()=>($("fileName").value||"chart").replace(/[\\/:*?"<>|]+/g,"_");
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function toCanvas(scale,cb){const s=svgString(doc,true),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=doc.w*scale;c.height=doc.h*scale;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);cb(c)};img.onerror=()=>alert("Export error");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
+$("dlBtn").onclick=e=>{e.stopPropagation();$("dlMenu").classList.toggle("hide");$("thmenu").classList.add("hide")};
+$("dlMenu").addEventListener("click",e=>{const b=e.target.closest("[data-dl]");if(!b)return;$("dlMenu").classList.add("hide");const k=b.dataset.dl;
+ if(k==="png")toCanvas(2,c=>c.toBlob(bl=>dl(bl,fname()+".png"),"image/png"));
+ if(k==="jpg")toCanvas(2,c=>c.toBlob(bl=>dl(bl,fname()+".jpg"),"image/jpeg",0.93));
+ if(k==="pdf")toCanvas(2,c=>{const w=window.open("","_blank");if(!w){alert("Popup blocked");return}const land=doc.w>=doc.h;w.document.write(`<html><head><title>${esc(fname())}</title><style>@page{size:A4 ${land?"landscape":"portrait"};margin:8mm}html,body{margin:0}img{width:100%;height:auto;display:block}</style><style id="m-fix">
+/* موبائل لے آؤٹ (صرف چھوٹی سکرین؛ کمپیوٹر پر کوئی فرق نہیں) */
+@media (max-width:640px){
+  #app{grid-template-columns:minmax(0,1fr)!important}
+  .topbar{flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:6px 8px!important;min-width:0;max-width:100%}
+  .topbar .tl,.topbar .tr{display:flex!important;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+  .topbar .tl,.topbar .tr{width:100%;max-width:100%;box-sizing:border-box;align-self:stretch}
+  .topbar .tl{flex-wrap:nowrap}
+  .topbar .tl .fname{flex:1;min-width:0;width:auto!important}
+  .topbar .tr{justify-content:space-between}
+  .topbar .tr .btn:not(.primary) span{display:none}
+  .topbar .tr .btn{padding:4px 8px!important;font-size:12px!important;min-height:32px!important}
+  .topbar .seg button{padding:4px 9px;min-width:30px}
+}
+</style>
+</head><body><img src="${c.toDataURL("image/png")}" onload="setTimeout(()=>print(),300)"></body></html>`);w.document.close()});
+ if(k==="json")dl(new Blob([JSON.stringify({app:"cc-charts",name:fname(),doc})],{type:"application/json"}),fname()+".json");
+ if(k==="open")$("openIn").click();
+ if(k==="new"){pushHist();const P=curP();doc={w:doc.w,h:doc.h,bg:{c1:P.bg,c2:P.bg2,img:""},pal:doc.pal||0,layout:null,custom:true,sheet:newSheet(null),objs:[]};sel=null;draw();renderTable()}});
+$("openIn").onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value="";const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);pushHist();doc=j.doc||j;if(j.name)$("fileName").value=j.name;sel=null;draw();renderTable();openTable(true)}catch(err){alert("JSON error")}};r.readAsText(f)};
+$("saveBtn").onclick=()=>{let mine=[];try{mine=JSON.parse(localStorage.getItem("cc_chart_docs")||"[]")}catch(e){}const name=$("fileName").value||t("title");const i=mine.findIndex(m=>m.name===name);const it={name,doc:clone(doc),at:Date.now()};if(i>=0)mine[i]=it;else mine.unshift(it);
+ try{localStorage.setItem("cc_chart_docs",JSON.stringify(mine.slice(0,30)));toast("✓ "+t("saved"))}catch(e){alert(lang==="ur"?"براؤزر میں جگہ کم ہے۔ فائل (.json) کے طور پر محفوظ کریں۔":"Browser storage is full. Use Save file (.json).")}if(curPanel==="designs")renderDesigns()};
+function toast(s){const d=$("toast");d.textContent=s;d.classList.add("on");setTimeout(()=>d.classList.remove("on"),1600)}
+$("undoBtn").onclick=undo;$("redoBtn").onclick=redo;
+$("zIn").onclick=()=>{fitMode=false;zoom=Math.min(4,zoom*1.15);setZoom();drawSel()};$("zOut").onclick=()=>{fitMode=false;zoom=Math.max(0.1,zoom/1.15);setZoom();drawSel()};$("zFit").onclick=()=>{fitMode=true;setZoom();drawSel()};
+$("themeBtn").onclick=e=>{e.stopPropagation();$("thmenu").classList.toggle("hide");$("dlMenu").classList.add("hide")};
+$("thmenu").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(b){hpal=+b.dataset.p;try{localStorage.setItem("pal",hpal)}catch(er){}applyHome();$("thmenu").classList.add("hide")}});
+document.addEventListener("click",()=>{$("thmenu").classList.add("hide");$("dlMenu").classList.add("hide")});
+$("langBtn").onclick=()=>{lang=lang==="ur"?"en":"ur";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+const goHome=()=>{location.href="../home.html"};$("backHomeBtn").onclick=goHome;$("brandHome").onclick=goHome;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dataset.dir=lang==="ur"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll("[data-i18p]").forEach(el=>el.placeholder=t(el.dataset.i18p));$("langBtn").textContent=lang==="ur"?"English":"اردو";applyHome();renderRail();openPanel(curPanel);renderTable()}
+
+/* ===== شروع ===== */
+(function init(){let d=null;try{d=JSON.parse(localStorage.getItem("cc_chart_current")||"null")}catch(e){}doc=d&&d.objs?d:newDoc(0);if(!d)curTpl=0;
+ applyLang();if(isMobile())$("app").classList.add("pclosed");renderRail();draw();openTable(!isMobile());setTimeout(()=>{fitMode=true;setZoom();drawSel()},60)})();
+
+</script>
+</body>
+</html>

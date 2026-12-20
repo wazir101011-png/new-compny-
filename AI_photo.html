@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Center — AI Photo</title>
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== اس فیچر کا اپنا CSS (home.html والی تھیم کے ویری ایبلز) ===== */
+:root{--bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;--topbar-bg:rgba(11,16,24,.95);--input-bg:#182433;--btn-bg:#1a2636;
+--lime:#a3e635;--gold:#a3e635;--accent-soft:rgba(163,230,53,.18);--accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15);
+--text:#f1f5f9;--heading:#fff;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);min-height:100dvh;padding:10px 14px;line-height:1.6;
+background:radial-gradient(ellipse 75% 80% at 50% 50%,var(--bg2) 0%,var(--bg1) 75%) fixed;background-color:var(--bg1)}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;border-radius:16px;background:var(--topbar-bg);border:1px solid var(--line)}
+.tl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--lime);overflow:hidden}
+.logo img{width:80%;height:80%;object-fit:contain}
+.brand b{display:block;font-size:15px;color:var(--heading)}
+.brand small{font-size:11px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--btn-bg);font-size:13px;font-weight:600}
+.btn:hover{border-color:var(--lime)}
+.btn.gold{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:22px}
+html[data-dir=rtl] .card{direction:rtl;text-align:right}
+html[data-dir=ltr] .card{direction:ltr;text-align:left}
+.card h1{font-size:22px;color:var(--heading);margin-bottom:6px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:600;margin-bottom:12px}
+.card p{color:var(--muted);margin-bottom:14px}
+textarea{width:100%;min-height:260px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);padding:12px;font-size:15px;resize:vertical}
+html[data-dir=rtl] textarea{direction:rtl}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:12px;color:var(--accent-text);min-height:18px;margin-top:6px}
+@media(max-width:640px){.card{padding:14px}.card h1{font-size:18px}}
+@media print{.topbar,.actions,.msg,.badge,.card p{display:none!important}body{background:#fff;color:#000}.card{border:0}textarea{border:0;background:#fff;color:#000}}
+</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+<style id="aiphoto-css">
+/* ===== فوٹو اسٹوڈیو (آپشن 5) ===== */
+.wrap{max-width:1280px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+.card{padding:16px}
+.drop{border:2px dashed var(--line);border-radius:16px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;transition:.2s;cursor:pointer}
+.drop.over,.drop:hover{border-color:var(--lime);background:var(--accent-soft)}
+.drop svg{width:54px;height:54px;color:var(--lime);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop h2{color:var(--heading);font-size:20px}
+.drop small{color:var(--muted)}
+.hide{display:none!important}
+.files{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.fchip{flex:none;width:62px;height:62px;border-radius:10px;border:2px solid var(--line);overflow:hidden;position:relative;background:var(--input-bg);padding:0}
+.fchip.on{border-color:var(--lime);box-shadow:0 0 0 3px var(--accent-soft)}
+.fchip img{width:100%;height:100%;object-fit:cover;display:block}
+.fchip.add{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--lime)}
+.cvwrap{position:relative;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:300px;max-height:62vh;
+  background-color:var(--input-bg);background-image:linear-gradient(45deg,rgba(128,128,128,.18) 25%,transparent 25%,transparent 75%,rgba(128,128,128,.18) 75%),linear-gradient(45deg,rgba(128,128,128,.18) 25%,transparent 25%,transparent 75%,rgba(128,128,128,.18) 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+#pv{max-width:100%;max-height:62vh;display:block;object-fit:contain}
+.busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-weight:700;backdrop-filter:blur(2px)}
+.cmpbtn{position:absolute;bottom:10px;inset-inline-start:10px;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:700;user-select:none;touch-action:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.st{border:1px solid var(--line);background:var(--input-bg);border-radius:12px;padding:8px 10px;text-align:center}
+.st small{display:block;color:var(--muted);font-size:11px}
+.st b{direction:ltr;unicode-bidi:isolate;display:block;font-size:15px;color:var(--heading)}
+.st.good b{color:var(--lime)}
+.note{font-size:12px;color:var(--accent-text);min-height:18px;margin-top:6px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:3px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);margin-bottom:12px}
+.tabs button{flex:1 0 auto;padding:7px 10px;border-radius:9px;border:0;background:none;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:var(--lime);color:var(--gold-btn-text)}
+.pane{display:none;flex-direction:column;gap:12px}.pane.on{display:flex}
+.fld label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.fld label b{color:var(--heading)}
+.fld input[type=range]{width:100%;accent-color:var(--lime)}
+.fld input[type=number],.fld input[type=text],.fld select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:14px;outline:none}
+.fld input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--btn-bg);font-size:12.5px;font-weight:600}
+.chip.on,.chip:hover{border-color:var(--lime);background:var(--accent-soft);color:var(--accent-text)}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px}
+.chk input{accent-color:var(--lime);width:16px;height:16px}
+.ai-b{background:linear-gradient(135deg,var(--lime),var(--accent-text))!important;color:var(--gold-btn-text)!important;border-color:transparent!important;font-weight:700}
+.panel .sub{font-size:13px;font-weight:700;color:var(--heading);margin-top:2px}
+.bar{height:6px;border-radius:99px;background:var(--input-bg);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+/* ===== AI فوٹو ===== */
+.cvwrap{position:relative}
+#ov{position:absolute;inset:0;margin:auto;touch-action:none;cursor:crosshair}
+.badge-on{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--input-bg)}
+.badge-on i{width:8px;height:8px;border-radius:50%;background:#ef4444}
+.badge-on.on i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.tool{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--btn-bg);text-align:start;font-weight:700;font-size:14px}
+html[data-dir=rtl] .tool{direction:rtl}
+.tool:hover{border-color:var(--lime);background:var(--accent-soft)}
+.tool small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.tool .ic{font-size:22px;flex:none}
+.tool .tx{flex:1}
+.tool .ok{color:var(--lime);font-size:12px;font-weight:700}
+.model-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input-bg);font-size:13px}
+.model-row b{color:var(--heading)}
+.model-row em{font-style:normal;font-size:12px;color:var(--muted)}
+.model-row em.ok{color:var(--lime);font-weight:700}
+textarea#ocrOut{width:100%;min-height:160px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);padding:10px;font-size:15px;resize:vertical;user-select:text}
+.statusline{font-size:12px;color:var(--muted);min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="tl">
+      <div class="logo"><img id="logoImg" src="../logo.webp" alt="Logo" onerror="this.style.display='none'"></div>
+      <div class="brand"><b data-t="title"></b><small id="crumb"></small></div>
+    </div>
+    <div class="tl">
+      <span class="badge-on" id="netB"><i></i><span id="netT"></span></span>
+      <button class="btn" id="langBtn" type="button"></button>
+      <button class="btn gold" id="backBtn" type="button"></button>
+    </div>
+  </div>
+
+  <div class="studio">
+    <section class="card" id="stage">
+      <input type="file" id="fi" accept="image/*" hidden>
+      <div class="drop" id="drop">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/><path d="M5 15l.6 1.6L7 17l-1.4.4L5 19l-.6-1.6L3 17l1.4-.4z"/></svg>
+        <h2 data-t="dropT"></h2>
+        <small data-t="dropH"></small>
+        <button class="btn gold" id="pickBtn" type="button" data-t="pick"></button>
+      </div>
+      <div id="work" class="hide">
+        <div class="cvwrap"><canvas id="pv"></canvas><canvas id="ov" class="hide"></canvas><div class="busy hide" id="busy"><span id="busyT"></span></div><button class="cmpbtn" id="cmpBtn" type="button" data-t="hold"></button></div>
+        <div class="bar" style="margin-top:8px"><i id="prog"></i></div>
+        <div class="statusline" id="statusL"></div>
+        <div class="stats">
+          <div class="st"><small data-t="sDim"></small><b id="sDim">—</b></div>
+          <div class="st"><small data-t="sSteps"></small><b id="sSteps">0</b></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="undoBtn" type="button">↶ <span data-t="undo"></span></button>
+          <button class="btn" id="resetBtn" type="button">↺ <span data-t="reset"></span></button>
+          <select id="outFmt" class="btn"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select>
+          <button class="btn gold" id="dlBtn" type="button">⬇ <span data-t="dl"></span></button>
+          <button class="btn" id="newBtn" type="button">＋ <span data-t="newPhoto"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card panel" id="panel">
+      <div class="tabs" id="tabs">
+        <button class="on" data-tab="ai" data-t="tAi"></button>
+        <button data-tab="erase" data-t="tErase"></button>
+        <button data-tab="ocr" data-t="tOcr"></button>
+        <button data-tab="off" data-t="tOff"></button>
+      </div>
+
+      <div class="pane on" data-pane="ai">
+        <button class="tool" id="bgBtn" type="button"><span class="ic">✂️</span><span class="tx"><span data-t="bgT"></span><small data-t="bgS"></small></span><span class="ok" id="okBg"></span></button>
+        <button class="tool" id="upBtn" type="button"><span class="ic">🔍</span><span class="tx"><span data-t="upT"></span><small data-t="upS"></small></span><span class="ok" id="okUp"></span></button>
+        <button class="tool" id="enhBtn" type="button"><span class="ic">✨</span><span class="tx"><span data-t="enhT"></span><small data-t="enhS"></small></span></button>
+        <button class="tool" id="quickBtn" type="button"><span class="ic">🧹</span><span class="tx"><span data-t="quickT"></span><small data-t="quickS"></small></span></button>
+        <div class="fld"><label><span data-t="tol"></span><b id="vtol">40</b></label><input type="range" id="tol" min="5" max="140" value="40"></div>
+        <div class="sub" data-t="newBg"></div>
+        <div class="chips" id="bgChips"></div>
+        <div class="fld"><label data-t="bgCol"></label><input type="color" id="bgCol" value="#ffffff"></div>
+      </div>
+
+      <div class="pane" data-pane="erase">
+        <div class="hint" data-t="eraseHint"></div>
+        <label class="chk"><input type="checkbox" id="eraseOn"><span data-t="eraseOn"></span></label>
+        <div class="fld"><label><span data-t="brush"></span><b id="vbrush">30</b></label><input type="range" id="brush" min="5" max="120" value="30"></div>
+        <button class="btn gold" id="eraseGo" type="button">🪄 <span data-t="eraseGo"></span></button>
+        <button class="btn" id="maskClr" type="button">✕ <span data-t="maskClr"></span></button>
+      </div>
+
+      <div class="pane" data-pane="ocr">
+        <div class="fld"><label data-t="ocrLang"></label><select id="ocrLang"><option value="urd+eng" data-t="lUrEn"></option><option value="eng" data-t="lEn"></option><option value="urd" data-t="lUr"></option></select></div>
+        <button class="btn gold" id="ocrGo" type="button">📝 <span data-t="ocrGo"></span></button>
+        <textarea id="ocrOut" dir="auto" placeholder="…"></textarea>
+        <div class="actions" style="margin-top:0">
+          <button class="btn" id="ocrCopy" type="button" data-t="copy"></button>
+          <button class="btn" id="ocrDl" type="button" data-t="dlTxt"></button>
+        </div>
+        <div class="hint" data-t="ocrHint"></div>
+      </div>
+
+      <div class="pane" data-pane="off">
+        <div class="hint" data-t="offHint"></div>
+        <div class="model-row"><span><b data-t="mBg"></b><br><em data-t="mBgS"></em></span><em id="stBg"></em></div>
+        <div class="model-row"><span><b data-t="mUp"></b><br><em data-t="mUpS"></em></span><em id="stUp"></em></div>
+        <div class="model-row"><span><b data-t="mOcr"></b><br><em data-t="mOcrS"></em></span><em id="stOcr"></em></div>
+        <button class="btn gold" id="offGo" type="button">⬇ <span data-t="offGo"></span></button>
+        <button class="btn" id="offClr" type="button">🗑 <span data-t="offClr"></span></button>
+        <div class="hint" data-t="offNote"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+/* ===== AI فوٹو: AI سے بیک گراؤنڈ، اپسکیل، ایریزر، OCR — آن لائن اور آف لائن ===== */
+const PAGE={"n": 0, "i": 4, "ur": "AI فوٹو", "en": "AI Photo", "gur": "فوٹو سیٹنگ", "gen": "Photo Settings", "key": "cc_ai_photo"};
+const PAL=[
+  {bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",input:"#182433",btn:"#1a2636",text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",gold:"#a3e635",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",line:"rgba(255,255,255,.15)"},
+  {bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",input:"#f1f5f9",btn:"#e2e8f0",text:"#0f172a",heading:"#020617",muted:"#475569",gold:"#15803d",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",line:"rgba(15,23,42,.18)"},
+  {bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",input:"#173564",btn:"#1b3d73",text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",gold:"#38bdf8",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",line:"rgba(147,197,253,.22)"},
+  {bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",input:"#f3ece0",btn:"#e8dfd1",text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",gold:"#b45309",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",line:"rgba(120,53,15,.22)"}
+];
+const $=id=>document.getElementById(id);
+const TXT={
+  ur:{title:"کمپیوٹر سینٹر",back:"→ واپس",lang:"English",online:"آن لائن",offline:"آف لائن",
+    dropT:"AI سے ایڈٹ کرنے کے لیے تصویر چنیں",dropH:"سب کچھ آپ کے براؤزر میں چلتا ہے — تصویر کہیں اپلوڈ نہیں ہوتی",pick:"تصویر چنیں",hold:"اصل دیکھیں (دبائے رکھیں)",
+    sDim:"پکسل",sSteps:"اقدامات",undo:"واپس",reset:"ری سیٹ",dl:"ڈاؤن لوڈ",newPhoto:"نئی تصویر",
+    tAi:"AI ٹولز",tErase:"میجک ایریزر",tOcr:"فوٹو سے ٹیکسٹ",tOff:"آف لائن AI",
+    bgT:"AI بیک گراؤنڈ ہٹائیں",bgS:"انسان/چیز خود الگ ہو جاتی ہے (AI ماڈل)",upT:"AI سے تصویر بڑی اور صاف (×2)",upS:"چھوٹی/دھندلی تصویر کو شارپ بڑا کرتا ہے",enhT:"آٹو انہانس",enhS:"روشنی، کنٹراسٹ اور رنگ خود درست (آف لائن)",quickT:"سادہ بیک گراؤنڈ فوری ہٹائیں",quickS:"ایک رنگ کا بیک گراؤنڈ — بغیر انٹرنیٹ",tol:"حساسیت",newBg:"نیا بیک گراؤنڈ (ہٹانے کے بعد)",bgCol:"اپنا رنگ",
+    bgTrans:"شفاف",bgWhite:"سفید",bgBlue:"نیلا",bgRed:"سرخ",bgGray:"سرمئی",bgBlur:"بلر (پورٹریٹ)",
+    eraseHint:"تصویر پر انگلی/ماؤس سے ناپسندیدہ چیز (داغ، شے، شخص) پر رنگ کریں، پھر 'مٹائیں' دبائیں۔ آس پاس کے رنگوں سے جگہ بھر دی جاتی ہے۔ چھوٹی چیزوں پر بہترین نتیجہ۔",eraseOn:"برش آن کریں",brush:"برش کا سائز",eraseGo:"مٹائیں",maskClr:"نشان صاف کریں",
+    ocrLang:"زبان",lUrEn:"اردو + انگریزی",lEn:"انگریزی",lUr:"اردو",ocrGo:"تصویر سے ٹیکسٹ نکالیں",copy:"کاپی",dlTxt:"TXT ڈاؤن لوڈ",ocrHint:"شناختی کارڈ، فارم، رسید یا کتاب کی تصویر سے لکھائی نکالتا ہے۔ صاف اور سیدھی تصویر پر بہتر چلتا ہے۔",
+    offHint:"AI ماڈل پہلی بار انٹرنیٹ سے ڈاؤن لوڈ ہوتے ہیں اور براؤزر میں محفوظ ہو جاتے ہیں۔ اس کے بعد انٹرنیٹ بند ہو تب بھی چلتے ہیں۔",mBg:"بیک گراؤنڈ AI",mBgS:"RMBG-1.4 (~45 MB)",mUp:"اپسکیل AI",mUpS:"Swin2SR ×2 (~5 MB)",mOcr:"ٹیکسٹ (OCR)",mOcrS:"Tesseract اردو+انگریزی (~25 MB)",offGo:"سب AI آف لائن کے لیے ڈاؤن لوڈ کریں",offClr:"ڈاؤن لوڈ کیا ہوا ڈیٹا ہٹائیں",offNote:"آف لائن میں بھی ہر وقت چلنے والے ٹولز: آٹو انہانس، سادہ بیک گراؤنڈ، میجک ایریزر۔",
+    stReady:"✓ تیار",stNot:"ڈاؤن لوڈ نہیں",busy:"پروسیسنگ…",noImg:"پہلے تصویر چنیں",loadingLib:"AI لائبریری لوڈ ہو رہی ہے…",loadingModel:"AI ماڈل لوڈ ہو رہا ہے…",runAi:"AI کام کر رہا ہے…",done:"ہو گیا",
+    aiFail:"AI لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں (پہلی بار ضروری ہے)۔ فی الحال سادہ/آف لائن آپشن استعمال کریں۔",bigUp:"تصویر پہلے ہی بڑی ہے (1400px سے زیادہ) — اپسکیل کی ضرورت نہیں",ocrRun:"ٹیکسٹ پڑھا جا رہا ہے…",ocrNone:"کوئی ٹیکسٹ نہیں ملا",copied:"کاپی ہو گیا",offDone:"آف لائن AI تیار ہے",cleared:"ڈیٹا ہٹا دیا گیا",needMask:"پہلے برش سے نشان لگائیں",solidOk:"بیک گراؤنڈ ہٹا دیا گیا",noCut:"پہلے بیک گراؤنڈ ہٹائیں"},
+  en:{title:"Computer Center",back:"← Back",lang:"اردو",online:"Online",offline:"Offline",
+    dropT:"Choose a photo to edit with AI",dropH:"Everything runs in your browser — your photo is never uploaded",pick:"Choose photo",hold:"Hold to see original",
+    sDim:"Pixels",sSteps:"Steps",undo:"Undo",reset:"Reset",dl:"Download",newPhoto:"New photo",
+    tAi:"AI Tools",tErase:"Magic Eraser",tOcr:"Photo to Text",tOff:"Offline AI",
+    bgT:"AI remove background",bgS:"Person/object cut out automatically (AI model)",upT:"AI enlarge & sharpen (×2)",upS:"Makes small/blurry photos bigger and cleaner",enhT:"Auto enhance",enhS:"Fixes light, contrast and colour (works offline)",quickT:"Quick plain-background remove",quickS:"Solid-colour backgrounds — no internet needed",tol:"Sensitivity",newBg:"New background (after removing)",bgCol:"Custom colour",
+    bgTrans:"Transparent",bgWhite:"White",bgBlue:"Blue",bgRed:"Red",bgGray:"Grey",bgBlur:"Blur (portrait)",
+    eraseHint:"Paint over anything unwanted (spot, object, person), then press Erase. The area is filled from the surrounding colours. Best on small things.",eraseOn:"Brush on",brush:"Brush size",eraseGo:"Erase",maskClr:"Clear marks",
+    ocrLang:"Language",lUrEn:"Urdu + English",lEn:"English",lUr:"Urdu",ocrGo:"Extract text from photo",copy:"Copy",dlTxt:"Download TXT",ocrHint:"Reads text from ID cards, forms, receipts or book pages. Works best on clear, straight photos.",
+    offHint:"AI models download from the internet the first time and are saved in your browser. After that they keep working with the internet off.",mBg:"Background AI",mBgS:"RMBG-1.4 (~45 MB)",mUp:"Upscale AI",mUpS:"Swin2SR ×2 (~5 MB)",mOcr:"Text (OCR)",mOcrS:"Tesseract Urdu+English (~25 MB)",offGo:"Download all AI for offline use",offClr:"Clear downloaded data",offNote:"Tools that always work offline: auto enhance, quick plain-background remove, magic eraser.",
+    stReady:"✓ Ready",stNot:"Not downloaded",busy:"Processing…",noImg:"Choose a photo first",loadingLib:"Loading AI library…",loadingModel:"Loading AI model…",runAi:"AI is working…",done:"Done",
+    aiFail:"AI couldn't load. Check your internet (needed the first time). Use the quick/offline option meanwhile.",bigUp:"Photo is already large (over 1400px) — no upscaling needed",ocrRun:"Reading text…",ocrNone:"No text found",copied:"Copied",offDone:"Offline AI is ready",cleared:"Data cleared",needMask:"Paint over the area first",solidOk:"Background removed",noCut:"Remove the background first"}
+};
+let lang="ur",pal=0;
+try{lang=localStorage.getItem("lang")||"ur";pal=+localStorage.getItem("pal")||0}catch(e){}
+const t=k=>(TXT[lang]&&TXT[lang][k])||k;
+function applyPal(){
+  const p=PAL[pal]||PAL[0],r=document.documentElement.style;
+  const m={"--bg1":p.bg1,"--bg2":p.bg2,"--card":p.card,"--card2":p.card2,"--topbar-bg":p.topbar,"--input-bg":p.input,"--btn-bg":p.btn,"--lime":p.lime,"--gold":p.gold,"--accent-soft":p.accentSoft,"--accent-text":p.accentText,"--gold-btn-text":p.goldBtnText,"--line":p.line,"--text":p.text,"--heading":p.heading,"--muted":p.muted};
+  for(const k in m)r.setProperty(k,m[k]);
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.setAttribute("data-dir",lang==="ur"?"rtl":"ltr");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("crumb").textContent=(lang==="ur"?PAGE.gur:PAGE.gen)+" › "+(lang==="ur"?PAGE.ur:PAGE.en);
+  document.title="Computer Center — "+(lang==="ur"?PAGE.ur:PAGE.en);
+  $("backBtn").textContent=t("back");$("langBtn").textContent=t("lang");
+  buildBgChips();net();refreshStatus();
+}
+const goBack=()=>{try{localStorage.setItem("cc_selN",PAGE.n);localStorage.setItem("cc_selI",PAGE.i)}catch(e){}location.href=`../home.html?n=${PAGE.n}&i=${PAGE.i}`};
+$("backBtn").onclick=goBack;
+$("langBtn").onclick=()=>{lang=lang==="ur"?"en":"ur";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+window.addEventListener("storage",()=>{try{lang=localStorage.getItem("lang")||"ur";pal=+localStorage.getItem("pal")||0}catch(e){}applyPal();applyLang()});
+function net(){const on=navigator.onLine;$("netB").classList.toggle("on",on);$("netT").textContent=t(on?"online":"offline")}
+window.addEventListener("online",net);window.addEventListener("offline",net);
+
+/* ---------- حالت ---------- */
+const st={base:null,cur:null,cut:null,hist:[],mask:null,bg:"transparent",bgColor:"#ffffff"};
+let showOrig=false,busyN=0;
+const statusL=m=>{$("statusL").textContent=m||""};
+function busy(on,msg){busyN+=on?1:-1;if(busyN<0)busyN=0;$("busy").classList.toggle("hide",!busyN);if(msg)$("busyT").textContent=msg;else if(on)$("busyT").textContent=t("busy")}
+const prog=p=>{$("prog").style.width=Math.max(0,Math.min(100,p))+"%"};
+const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const clone=c=>{const n=mk(c.width,c.height);n.getContext("2d").drawImage(c,0,0);return n};
+function show(){
+  if(!st.cur)return;
+  const src=showOrig?st.base:st.cur,pv=$("pv"),k=Math.min(1,1400/Math.max(src.width,src.height));
+  pv.width=Math.round(src.width*k);pv.height=Math.round(src.height*k);
+  const x=pv.getContext("2d");x.clearRect(0,0,pv.width,pv.height);x.drawImage(src,0,0,pv.width,pv.height);
+  $("sDim").textContent=st.cur.width+"×"+st.cur.height;$("sSteps").textContent=st.hist.length;
+  syncOv();
+}
+function commit(c,keepCut){st.hist.push(st.cur);if(st.hist.length>15)st.hist.shift();st.cur=c;if(!keepCut)st.cut=null;st.mask=null;show()}
+$("undoBtn").onclick=()=>{if(st.hist.length){st.cur=st.hist.pop();st.cut=null;st.mask=null;show()}};
+$("resetBtn").onclick=()=>{if(st.base){st.cur=clone(st.base);st.hist=[];st.cut=null;st.mask=null;prog(0);statusL("");show()}};
+$("newBtn").onclick=()=>$("fi").click();
+["pointerdown"].forEach(e=>$("cmpBtn").addEventListener(e,ev=>{ev.preventDefault();showOrig=true;show()}));
+["pointerup","pointerleave","pointercancel"].forEach(e=>$("cmpBtn").addEventListener(e,()=>{if(showOrig){showOrig=false;show()}}));
+
+/* ---------- تصویر لوڈ ---------- */
+function loadFile(f){
+  if(!f||!/^image\//.test(f.type))return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    const k=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k));
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    st.base=c;st.cur=clone(c);st.hist=[];st.cut=null;st.mask=null;st.name=f.name.replace(/\.[^.]+$/,"");
+    $("drop").classList.add("hide");$("work").classList.remove("hide");show();
+  };
+  im.src=url;
+}
+$("pickBtn").onclick=e=>{e.stopPropagation();$("fi").click()};
+$("drop").onclick=()=>$("fi").click();
+$("fi").onchange=e=>{loadFile(e.target.files[0]);e.target.value=""};
+["dragover","dragenter"].forEach(ev=>$("stage").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("over")}));
+["dragleave","drop"].forEach(ev=>$("stage").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("over")}));
+$("stage").addEventListener("drop",e=>{if(e.dataTransfer&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
+
+/* ---------- ڈاؤن لوڈ ---------- */
+$("dlBtn").onclick=()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  const f=$("outFmt").value;let c=st.cur;
+  if(f==="jpeg"){c=mk(st.cur.width,st.cur.height);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(st.cur,0,0)}
+  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(st.name||"photo")+"-ai."+(f==="jpeg"?"jpg":f);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/"+f,.92);
+};
+
+/* ---------- آف لائن اسٹیٹس ---------- */
+const READY_KEY="cc_ai_ready";
+const getReady=()=>{try{return JSON.parse(localStorage.getItem(READY_KEY)||"{}")}catch(e){return{}}};
+const setReady=(k,v)=>{const r=getReady();r[k]=v;try{localStorage.setItem(READY_KEY,JSON.stringify(r))}catch(e){}refreshStatus()};
+function refreshStatus(){
+  const r=getReady();
+  [["bg","stBg","okBg"],["up","stUp","okUp"],["ocr","stOcr",null]].forEach(([k,id,ok])=>{
+    const e=$(id);e.textContent=r[k]?t("stReady"):t("stNot");e.className=r[k]?"ok":"";
+    if(ok)$(ok).textContent=r[k]?"✓":"";
+  });
+}
+
+/* ---------- AI لائبریری (Transformers.js) ---------- */
+const TF_URL="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+let tfP=null,bgModel=null,bgProc=null,upPipe=null;
+function loadTF(){
+  if(!tfP){statusL(t("loadingLib"));tfP=import(TF_URL).then(T=>{T.env.allowLocalModels=false;T.env.useBrowserCache=true;return T}).catch(e=>{tfP=null;throw e})}
+  return tfP;
+}
+const progCb=p=>{if(p&&p.status==="progress"&&p.progress!=null){prog(p.progress);statusL(t("loadingModel")+" "+Math.round(p.progress)+"%")}};
+async function getBgModel(){
+  const T=await loadTF();
+  if(!bgModel){
+    bgModel=await T.AutoModel.from_pretrained("briaai/RMBG-1.4",{config:{model_type:"custom"},progress_callback:progCb});
+    bgProc=await T.AutoProcessor.from_pretrained("briaai/RMBG-1.4",{config:{do_normalize:true,do_pad:false,do_rescale:true,do_resize:true,image_mean:[.5,.5,.5],feature_extractor_type:"ImageFeatureExtractor",image_std:[1,1,1],resample:2,rescale_factor:.00392156862745098,size:{width:1024,height:1024}}});
+    setReady("bg",1);
+  }
+  return{T,model:bgModel,proc:bgProc};
+}
+async function getUpPipe(){
+  const T=await loadTF();
+  if(!upPipe){upPipe=await T.pipeline("image-to-image","Xenova/swin2SR-lightweight-x2-704",{progress_callback:progCb});setReady("up",1)}
+  return{T,pipe:upPipe};
+}
+const toURL=c=>new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),"image/png"));
+
+/* ---------- AI: بیک گراؤنڈ ہٹانا ---------- */
+function setCut(c){st.cut=c;applyBg()}
+function applyBg(){
+  if(!st.cut)return;
+  const w=st.cut.width,h=st.cut.height,c=mk(w,h),x=c.getContext("2d");
+  if(st.bg==="blur"){
+    let b=mk(Math.max(8,w>>4),Math.max(8,h>>4));b.getContext("2d").drawImage(st.base,0,0,b.width,b.height);
+    x.imageSmoothingQuality="high";x.drawImage(b,0,0,w,h);
+  }else if(st.bg!=="transparent"){x.fillStyle=st.bg==="custom"?st.bgColor:st.bg;x.fillRect(0,0,w,h)}
+  x.drawImage(st.cut,0,0);
+  st.cur=c;show();
+}
+$("bgBtn").onclick=async()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  busy(true,t("runAi"));
+  try{
+    const{T,model,proc}=await getBgModel();
+    statusL(t("runAi"));
+    const src=clone(st.cur),url=await toURL(src),img=await T.RawImage.fromURL(url);
+    const{pixel_values}=await proc(img);const{output}=await model({input:pixel_values});
+    const mask=await T.RawImage.fromTensor(output[0].mul(255).to("uint8")).resize(img.width,img.height);
+    const c=mk(src.width,src.height),x=c.getContext("2d");x.drawImage(src,0,0);
+    const id=x.getImageData(0,0,c.width,c.height),d=id.data;
+    for(let i=0;i<mask.data.length;i++)d[i*4+3]=mask.data[i];
+    x.putImageData(id,0,0);URL.revokeObjectURL(url);
+    st.hist.push(st.cur);st.mask=null;setCut(c);prog(100);statusL(t("done"));
+  }catch(e){console.error(e);statusL(t("aiFail"))}
+  busy(false);
+};
+/* آف لائن: ایک رنگ والا بیک گراؤنڈ */
+$("tol").oninput=e=>$("vtol").textContent=e.target.value;
+$("quickBtn").onclick=async()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  busy(true);await new Promise(z=>setTimeout(z,30));
+  const src=clone(st.cur),W=src.width,H=src.height,x=src.getContext("2d",{willReadFrequently:true}),im=x.getImageData(0,0,W,H),d=im.data,tol=+$("tol").value;
+  let rs=0,gs=0,bs=0,n=0;
+  [[0,0],[W-6,0],[0,H-6],[W-6,H-6]].forEach(([ax,ay])=>{for(let yy=0;yy<6;yy++)for(let xx=0;xx<6;xx++){const p=((ay+yy)*W+ax+xx)*4;rs+=d[p];gs+=d[p+1];bs+=d[p+2];n++}});
+  const R=rs/n,G=gs/n,B=bs/n,lim=tol*tol*1.2,seen=new Uint8Array(W*H),stack=new Int32Array(W*H);let sp=0;
+  const dist=p=>{const a=d[p]-R,b=d[p+1]-G,c=d[p+2]-B;return a*a+b*b+c*c};
+  const push=(X,Y)=>{const i=Y*W+X;if(seen[i])return;if(dist(i*4)<=lim){seen[i]=1;stack[sp++]=i}};
+  for(let X=0;X<W;X++){push(X,0);push(X,H-1)}for(let Y=0;Y<H;Y++){push(0,Y);push(W-1,Y)}
+  while(sp){const i=stack[--sp],X=i%W,Y=(i/W)|0;if(X>0)push(X-1,Y);if(X<W-1)push(X+1,Y);if(Y>0)push(X,Y-1);if(Y<H-1)push(X,Y+1)}
+  for(let i=0;i<W*H;i++)if(seen[i])d[i*4+3]=0;
+  for(let Y=1;Y<H-1;Y++)for(let X=1;X<W-1;X++){const i=Y*W+X;if(!seen[i]&&(seen[i-1]||seen[i+1]||seen[i-W]||seen[i+W]))d[i*4+3]=150}
+  x.putImageData(im,0,0);st.hist.push(st.cur);st.mask=null;setCut(src);statusL(t("solidOk"));busy(false);
+};
+function buildBgChips(){
+  const B=[["transparent","bgTrans"],["#ffffff","bgWhite"],["#2563eb","bgBlue"],["#dc2626","bgRed"],["#9ca3af","bgGray"],["blur","bgBlur"]];
+  $("bgChips").innerHTML=B.map(([v,k])=>`<button type="button" class="chip ${st.bg===v?"on":""}" data-bg="${v}">${t(k)}</button>`).join("");
+}
+$("bgChips").addEventListener("click",e=>{const b=e.target.closest("[data-bg]");if(!b)return;if(!st.cut)return statusL(t("noCut"));st.bg=b.dataset.bg;buildBgChips();applyBg()});
+$("bgCol").oninput=e=>{if(!st.cut)return statusL(t("noCut"));st.bg="custom";st.bgColor=e.target.value;buildBgChips();applyBg()};
+
+/* ---------- AI: اپسکیل ---------- */
+$("upBtn").onclick=async()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  if(Math.max(st.cur.width,st.cur.height)>1400)return statusL(t("bigUp"));
+  busy(true,t("runAi"));
+  try{
+    const{pipe}=await getUpPipe();statusL(t("runAi"));
+    const url=await toURL(st.cur),out=await pipe(url);URL.revokeObjectURL(url);
+    const w=out.width,h=out.height,ch=out.channels||3,c=mk(w,h),x=c.getContext("2d"),id=x.createImageData(w,h);
+    for(let i=0,p=0;i<w*h;i++,p+=ch){id.data[i*4]=out.data[p];id.data[i*4+1]=out.data[p+1];id.data[i*4+2]=out.data[p+2];id.data[i*4+3]=ch===4?out.data[p+3]:255}
+    x.putImageData(id,0,0);commit(c);prog(100);statusL(t("done"));
+  }catch(e){console.error(e);statusL(t("aiFail"))}
+  busy(false);
+};
+
+/* ---------- آٹو انہانس (آف لائن) ---------- */
+$("enhBtn").onclick=()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  const c=clone(st.cur),x=c.getContext("2d",{willReadFrequently:true}),im=x.getImageData(0,0,c.width,c.height),d=im.data;
+  const hist=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];let n=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;hist[0][d[i]]++;hist[1][d[i+1]]++;hist[2][d[i+2]]++;n++}
+  const lo=[0,0,0],hi=[255,255,255];
+  for(let k=0;k<3;k++){let a=0;for(let i=0;i<256;i++){a+=hist[k][i];if(a>=n*.005){lo[k]=i;break}}a=0;for(let i=255;i>=0;i--){a+=hist[k][i];if(a>=n*.005){hi[k]=i;break}}if(hi[k]-lo[k]<30){lo[k]=0;hi[k]=255}}
+  const sat=1.12;
+  for(let i=0;i<d.length;i+=4){
+    let r=(d[i]-lo[0])*255/(hi[0]-lo[0]),g=(d[i+1]-lo[1])*255/(hi[1]-lo[1]),b=(d[i+2]-lo[2])*255/(hi[2]-lo[2]);
+    const l=r*.299+g*.587+b*.114;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
+    d[i]=r<0?0:r>255?255:r;d[i+1]=g<0?0:g>255?255:g;d[i+2]=b<0?0:b>255?255:b;
+  }
+  x.putImageData(im,0,0);commit(c);statusL(t("done"));
+};
+
+/* ---------- میجک ایریزر ---------- */
+const ov=$("ov");let painting=false;
+function syncOv(){
+  const on=$("eraseOn").checked&&st.cur;ov.classList.toggle("hide",!on);if(!on)return;
+  const pv=$("pv");ov.width=pv.width;ov.height=pv.height;ov.style.width=pv.clientWidth+"px";ov.style.height=pv.clientHeight+"px";
+  const x=ov.getContext("2d");x.clearRect(0,0,ov.width,ov.height);
+  if(st.mask)x.drawImage(st.mask,0,0,ov.width,ov.height);
+}
+$("eraseOn").onchange=syncOv;
+$("brush").oninput=e=>$("vbrush").textContent=e.target.value;
+function paintAt(e){
+  if(!st.cur)return;if(!st.mask)st.mask=mk(st.cur.width,st.cur.height);
+  const r=ov.getBoundingClientRect(),k=st.cur.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,rad=+$("brush").value*k/2*(r.width/ov.width>0?1:1);
+  const m=st.mask.getContext("2d");m.fillStyle="rgba(255,60,60,.65)";m.beginPath();m.arc(x,y,Math.max(3,+$("brush").value*k/2),0,7);m.fill();
+  const o=ov.getContext("2d");o.clearRect(0,0,ov.width,ov.height);o.drawImage(st.mask,0,0,ov.width,ov.height);
+}
+ov.addEventListener("pointerdown",e=>{painting=true;ov.setPointerCapture(e.pointerId);paintAt(e)});
+ov.addEventListener("pointermove",e=>{if(painting)paintAt(e)});
+["pointerup","pointercancel"].forEach(ev=>ov.addEventListener(ev,()=>painting=false));
+$("maskClr").onclick=()=>{st.mask=null;syncOv()};
+function inpaint(c,mask){
+  const W=c.width,H=c.height,x=c.getContext("2d",{willReadFrequently:true}),im=x.getImageData(0,0,W,H),d=im.data;
+  const md=mask.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data;
+  const unk=new Uint8Array(W*H);let cnt=0;
+  for(let i=0;i<W*H;i++)if(md[i*4+3]>20){unk[i]=1;cnt++}
+  /* ماسک تھوڑا پھیلائیں */
+  const grow=new Uint8Array(unk);for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;if(unk[i-1]||unk[i+1]||unk[i-W]||unk[i+W]){grow[i]=1}}
+  for(let i=0;i<W*H;i++)if(grow[i]&&!unk[i]){unk[i]=1;cnt++}
+  if(!cnt)return false;
+  let front=[];
+  const nb=[-1,1,-W,W,-W-1,-W+1,W-1,W+1];
+  const isEdge=i=>{const X=i%W,Y=(i/W)|0;for(let k=0;k<8;k++){const j=i+nb[k];if(j<0||j>=W*H)continue;const jx=j%W;if(Math.abs(jx-X)>1)continue;if(!unk[j])return true}return false};
+  for(let i=0;i<W*H;i++)if(unk[i]&&isEdge(i))front.push(i);
+  while(front.length){
+    const next=[],fill=[];
+    for(const i of front){
+      const X=i%W;let r=0,g=0,b=0,n=0;
+      for(let k=0;k<8;k++){const j=i+nb[k];if(j<0||j>=W*H)continue;if(Math.abs((j%W)-X)>1)continue;if(!unk[j]){r+=d[j*4];g+=d[j*4+1];b+=d[j*4+2];n++}}
+      if(n)fill.push([i,r/n,g/n,b/n]);else next.push(i);
+    }
+    if(!fill.length)break;
+    for(const[i,r,g,b]of fill){d[i*4]=r;d[i*4+1]=g;d[i*4+2]=b;d[i*4+3]=255;unk[i]=0}
+    const seen=new Set(next);
+    for(const[i]of fill){const X=i%W;for(let k=0;k<8;k++){const j=i+nb[k];if(j<0||j>=W*H)continue;if(Math.abs((j%W)-X)>1)continue;if(unk[j]&&!seen.has(j)){seen.add(j);next.push(j)}}}
+    front=next;
+  }
+  x.putImageData(im,0,0);
+  /* بھری ہوئی جگہ پر ہلکا سا ملاپ */
+  return true;
+}
+$("eraseGo").onclick=async()=>{
+  if(!st.cur)return statusL(t("noImg"));if(!st.mask)return statusL(t("needMask"));
+  busy(true);await new Promise(z=>setTimeout(z,30));
+  const c=clone(st.cur);if(inpaint(c,st.mask)){commit(c);statusL(t("done"))}
+  busy(false);
+};
+
+/* ---------- OCR (Tesseract.js) ---------- */
+let tessP=null;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(!tessP)tessP=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=()=>res(window.Tesseract);s.onerror=()=>{tessP=null;rej(new Error("tess"))};document.head.appendChild(s)});
+  return tessP;
+}
+async function runOcr(canvas,langs){
+  const Tess=await loadTess();
+  const w=await Tess.createWorker(langs,1,{logger:m=>{if(m.status&&m.progress!=null){prog(m.progress*100);statusL(t("ocrRun")+" "+Math.round(m.progress*100)+"%")}}});
+  try{const r=await w.recognize(canvas);setReady("ocr",1);return r.data.text}finally{await w.terminate()}
+}
+$("ocrGo").onclick=async()=>{
+  if(!st.cur)return statusL(t("noImg"));
+  busy(true,t("ocrRun"));
+  try{const txt=await runOcr(st.cur,$("ocrLang").value);$("ocrOut").value=txt.trim()||t("ocrNone");statusL(t("done"))}
+  catch(e){console.error(e);statusL(t("aiFail"))}
+  busy(false);
+};
+$("ocrCopy").onclick=()=>{const v=$("ocrOut").value;if(!v)return;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{$("ocrOut").select();document.execCommand("copy")}).finally(()=>statusL(t("copied")))};
+$("ocrDl").onclick=()=>{const v=$("ocrOut").value;if(!v)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/plain;charset=utf-8"}));a.download=(st.name||"photo")+"-text.txt";a.click()};
+
+/* ---------- آف لائن ڈاؤن لوڈ ---------- */
+$("offGo").onclick=async()=>{
+  busy(true,t("loadingModel"));
+  try{
+    await getBgModel();await getUpPipe();
+    const c=mk(64,32);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,64,32);x.fillStyle="#000";x.font="20px sans-serif";x.fillText("Hi",8,24);
+    await runOcr(c,"urd+eng");
+    prog(100);statusL(t("offDone"));
+  }catch(e){console.error(e);statusL(t("aiFail"))}
+  busy(false);
+};
+$("offClr").onclick=async()=>{
+  try{const ks=await caches.keys();for(const k of ks)if(/transformers/i.test(k))await caches.delete(k)}catch(e){}
+  try{localStorage.removeItem(READY_KEY)}catch(e){}
+  bgModel=bgProc=upPipe=null;refreshStatus();statusL(t("cleared"));
+};
+
+/* ---------- ٹیبز ---------- */
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tab]");if(!b)return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("#panel .pane").forEach(p=>p.classList.toggle("on",p.dataset.pane===b.dataset.tab));
+  if(b.dataset.tab!=="erase")$("eraseOn").checked=false;else $("eraseOn").checked=true;
+  syncOv();
+});
+window.addEventListener("resize",syncOv);
+applyPal();applyLang();
+</script>
+</body>
+</html>

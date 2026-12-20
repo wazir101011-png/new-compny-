@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Center — Photo Option 6</title>
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== اس فیچر کا اپنا CSS (home.html والی تھیم کے ویری ایبلز) ===== */
+:root{--bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;--topbar-bg:rgba(11,16,24,.95);--input-bg:#182433;--btn-bg:#1a2636;
+--lime:#a3e635;--gold:#a3e635;--accent-soft:rgba(163,230,53,.18);--accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15);
+--text:#f1f5f9;--heading:#fff;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);min-height:100dvh;padding:10px 14px;line-height:1.6;
+background:radial-gradient(ellipse 75% 80% at 50% 50%,var(--bg2) 0%,var(--bg1) 75%) fixed;background-color:var(--bg1)}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;border-radius:16px;background:var(--topbar-bg);border:1px solid var(--line)}
+.tl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--lime);overflow:hidden}
+.logo img{width:80%;height:80%;object-fit:contain}
+.brand b{display:block;font-size:15px;color:var(--heading)}
+.brand small{font-size:11px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--btn-bg);font-size:13px;font-weight:600}
+.btn:hover{border-color:var(--lime)}
+.btn.gold{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:22px}
+html[data-dir=rtl] .card{direction:rtl;text-align:right}
+html[data-dir=ltr] .card{direction:ltr;text-align:left}
+.card h1{font-size:22px;color:var(--heading);margin-bottom:6px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:600;margin-bottom:12px}
+.card p{color:var(--muted);margin-bottom:14px}
+textarea{width:100%;min-height:260px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);padding:12px;font-size:15px;resize:vertical}
+html[data-dir=rtl] textarea{direction:rtl}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:12px;color:var(--accent-text);min-height:18px;margin-top:6px}
+@media(max-width:640px){.card{padding:14px}.card h1{font-size:18px}}
+@media print{.topbar,.actions,.msg,.badge,.card p{display:none!important}body{background:#fff;color:#000}.card{border:0}textarea{border:0;background:#fff;color:#000}}
+</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="tl">
+      <div class="logo"><img id="logoImg" src="../logo.webp" alt="Logo" onerror="this.style.display='none'"></div>
+      <div class="brand"><b data-t="title"></b><small id="crumb"></small></div>
+    </div>
+    <div class="tl">
+      <button class="btn" id="langBtn" type="button"></button>
+      <button class="btn gold" id="backBtn" type="button"></button>
+    </div>
+  </div>
+  <div class="card">
+    <h1 id="pgTitle"></h1>
+    <span class="badge" data-t="soon"></span>
+    <p data-t="desc"></p>
+    <textarea id="note"></textarea>
+    <div class="actions">
+      <button class="btn gold" id="saveBtn" type="button"></button>
+      <button class="btn" id="printBtn" type="button"></button>
+      <button class="btn" id="dlBtn" type="button"></button>
+      <button class="btn" id="cancelBtn" type="button"></button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<script>
+/* ===== اس فیچر کا اپنا JavaScript ===== */
+const PAGE={"n": 0, "i": 5, "ur": "فوٹو آپشن 6", "en": "Photo Option 6", "gur": "فوٹو سیٹنگ", "gen": "Photo Settings", "key": "cc_note_photo-option-6"};
+const PAL=[
+  {
+    bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",
+    stage:"#0b1118",input:"#182433",btn:"#1a2636",
+    node1:"#18293b",node2:"#111e2c",nodeOn1:"#1e3a24",nodeOn2:"#142818",
+    text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",
+    gold:"#a3e635",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",
+    line:"rgba(255,255,255,.15)",sbTrack:"#0b1118",sbThumb:"#65a30d",sw:"#111923",mode:"dark"
+  },
+  {
+    bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",
+    stage:"#e2e8f0",input:"#f1f5f9",btn:"#e2e8f0",
+    node1:"#ffffff",node2:"#e2e8f0",nodeOn1:"#dcfce7",nodeOn2:"#bbf7d0",
+    text:"#0f172a",heading:"#020617",muted:"#475569",
+    gold:"#15803d",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",
+    line:"rgba(15,23,42,.18)",sbTrack:"#cbd5e1",sbThumb:"#334155",sw:"#ffffff",mode:"light"
+  },
+  {
+    bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",
+    stage:"#091933",input:"#173564",btn:"#1b3d73",
+    node1:"#15315c",node2:"#0e2445",nodeOn1:"#0c4a6e",nodeOn2:"#083344",
+    text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",
+    gold:"#38bdf8",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",
+    line:"rgba(147,197,253,.22)",sbTrack:"#071326",sbThumb:"#38bdf8",sw:"#1d4ed8",mode:"dark"
+  },
+  {
+    bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",
+    stage:"#e6dec8",input:"#f3ece0",btn:"#e8dfd1",
+    node1:"#fffdf9",node2:"#efe5d4",nodeOn1:"#fef3c7",nodeOn2:"#fde68a",
+    text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",
+    gold:"#b45309",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",
+    line:"rgba(120,53,15,.22)",sbTrack:"#dcd0be",sbThumb:"#78350f",sw:"#f59e0b",mode:"light"
+  }
+];
+const $=id=>document.getElementById(id);
+const TXT={
+  ur:{title:"کمپیوٹر سینٹر",soon:"جلد آ رہا ہے",desc:"یہ آپشن ابھی تیار ہو رہا ہے۔ اس کا کوڈ صرف اسی فائل میں لکھیں۔ تب تک یہاں نوٹس لکھ کر محفوظ کر سکتے ہیں۔",
+      back:"→ واپس",save:"محفوظ کریں",print:"پرنٹ",dl:"ڈاؤن لوڈ",cancel:"منسوخ",saved:"محفوظ ہو گیا",cleared:"تبدیلیاں منسوخ",lang:"English"},
+  en:{title:"Computer Center",soon:"Coming soon",desc:"This option is under development. Write its code only in this file. Meanwhile you can save notes here.",
+      back:"← Back",save:"Save",print:"Print",dl:"Download",cancel:"Cancel",saved:"Saved",cleared:"Changes cancelled",lang:"اردو"}
+};
+let lang="ur",pal=0;
+try{lang=localStorage.getItem("lang")||"ur";pal=+localStorage.getItem("pal")||0}catch(e){}
+const t=k=>TXT[lang][k];
+function applyPal(){
+  const p=PAL[pal]||PAL[0],r=document.documentElement.style;
+  const m={"--bg1":p.bg1,"--bg2":p.bg2,"--card":p.card,"--card2":p.card2,"--topbar-bg":p.topbar,"--input-bg":p.input,"--btn-bg":p.btn,
+    "--lime":p.lime,"--gold":p.gold,"--accent-soft":p.accentSoft,"--accent-text":p.accentText,"--gold-btn-text":p.goldBtnText,
+    "--line":p.line,"--text":p.text,"--heading":p.heading,"--muted":p.muted};
+  for(const k in m)r.setProperty(k,m[k]);
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.setAttribute("data-dir",lang==="ur"?"rtl":"ltr");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("pgTitle").textContent=lang==="ur"?PAGE.ur:PAGE.en;
+  $("crumb").textContent=(lang==="ur"?PAGE.gur:PAGE.gen)+" › "+(lang==="ur"?PAGE.ur:PAGE.en);
+  document.title="Computer Center — "+(lang==="ur"?PAGE.ur:PAGE.en);
+  $("backBtn").textContent=t("back");$("saveBtn").textContent=t("save");$("printBtn").textContent=t("print");
+  $("dlBtn").textContent=t("dl");$("cancelBtn").textContent=t("cancel");$("langBtn").textContent=t("lang");
+}
+const flash=m=>{$("msg").textContent=m;setTimeout(()=>$("msg").textContent="",1800)};
+function load(){try{$("note").value=localStorage.getItem(PAGE.key)||""}catch(e){}}
+$("saveBtn").onclick=()=>{try{localStorage.setItem(PAGE.key,$("note").value)}catch(e){}flash(t("saved"))};
+$("cancelBtn").onclick=()=>{load();flash(t("cleared"))};
+$("printBtn").onclick=()=>window.print();
+$("dlBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("note").value],{type:"text/plain"}));a.download=PAGE.en.replace(/\W+/g,"-")+".txt";a.click()};
+$("langBtn").onclick=()=>{lang=lang==="ur"?"en":"ur";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+$("backBtn").onclick=()=>{try{localStorage.setItem("cc_selN",PAGE.n);localStorage.setItem("cc_selI",PAGE.i)}catch(e){}location.href=`../home.html?n=${PAGE.n}&i=${PAGE.i}`};
+window.addEventListener("storage",()=>{try{lang=localStorage.getItem("lang")||"ur";pal=+localStorage.getItem("pal")||0}catch(e){}applyPal();applyLang()});
+applyPal();applyLang();load();
+</script>
+</body>
+</html>

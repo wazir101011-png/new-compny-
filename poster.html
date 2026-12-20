@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ur" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poster — Computer Center</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet">
+<style>
+:root{--bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;--topbar-bg:rgba(11,16,24,.95);--stage-bg:#0b1118;--input-bg:#182433;--btn-bg:#1a2636;--text:#f1f5f9;--heading:#fff;--muted:#94a3b8;--lime:#a3e635;--gold:#a3e635;--accent-soft:rgba(163,230,53,.18);--accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);background:radial-gradient(ellipse 75% 80% at 50% 50%,var(--bg2) 0%,var(--bg1) 75%) fixed;background-color:var(--bg1);overflow:hidden;padding:10px 14px}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,select,textarea{font-family:inherit;color:inherit;font-size:13px}
+button{cursor:pointer;background:none;border:0}
+.hide{display:none!important}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:calc(100dvh - 20px)}
+/* ٹاپ بار — ہوم جیسی */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:16px;background:var(--topbar-bg);border:1px solid var(--line);backdrop-filter:blur(16px);position:relative;z-index:40;flex-wrap:wrap}
+.tl,.tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--lime);font-size:18px}
+.brand b{display:block;font-size:15px;color:var(--heading);line-height:1.2}.brand small{display:block;font-size:11px;color:var(--muted)}
+.fname{background:var(--input-bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;width:min(220px,40vw);outline:none}
+.fname:focus{border-color:var(--lime);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 13px;border-radius:10px;background:var(--btn-bg);border:1px solid var(--line);color:var(--text);font-weight:600;white-space:nowrap;transition:.2s}
+.btn:hover{border-color:var(--lime)}.btn.on,.btn.primary{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.btn.danger{color:#f87171}.btn.sm{padding:4px 9px}.btn.wide{width:100%;margin:4px 0}
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);align-items:center}
+.seg button{min-width:30px;height:30px;border-radius:8px;padding:0 6px}.seg button:hover{background:var(--btn-bg)}
+#zoomTxt{font-size:11px;color:var(--muted);min-width:38px;text-align:center}
+.rel{position:relative}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:60}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;text-align:start}.menu button:hover,.menu button.on{background:var(--accent-soft);color:var(--accent-text)}
+#thmenu i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+/* مین ایریا */
+.main{display:grid;grid-template-columns:76px 300px minmax(0,1fr);gap:8px;min-height:0;transition:grid-template-columns .2s}
+#app.pclosed .main{grid-template-columns:76px 0 minmax(0,1fr)}
+#rail{display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
+.rb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;color:var(--muted)}
+.rb span{font-size:20px}.rb small{font-size:10.5px;font-weight:600}.rb:hover{background:var(--btn-bg);color:var(--text)}.rb.on{background:var(--accent-soft);color:var(--accent-text)}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#app.pclosed #panel{border:0;padding:0}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ph b{color:var(--heading);font-size:15px}
+#panelBody{padding:10px 12px;overflow:auto;flex:1}
+#panelBody h4{font-size:12px;color:var(--muted);margin:12px 0 6px;display:flex;justify-content:space-between}
+.inp{width:100%;background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;outline:none;color:var(--text)}
+.inp:focus{border-color:var(--lime)}
+textarea.inp{resize:vertical;min-height:60px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.chip{padding:5px 10px;border-radius:999px;background:var(--btn-bg);border:1px solid var(--line);font-size:12px}.chip.on{background:var(--lime);color:var(--gold-btn-text);border-color:var(--lime)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcard{position:relative;border-radius:10px;border:1.5px solid var(--line);overflow:hidden;cursor:pointer;background:var(--card2);transition:.15s}
+.tcard:hover,.tcard.on{border-color:var(--lime);transform:translateY(-1px)}
+.tth{aspect-ratio:16/9;display:block;background:#fff}.tth svg{display:block;width:100%;height:100%}
+.tcard span{display:block;font-size:10.5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdel{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.egrid.em{grid-template-columns:repeat(6,1fr)}
+.eb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:10px;background:var(--btn-bg);border:1px solid var(--line)}
+.eb:hover,.eb.on{border-color:var(--lime)}.eb span{font-size:20px}.eb small{font-size:10.5px;color:var(--muted)}
+.eb.wide{width:100%;margin-bottom:6px;align-items:flex-start;padding:12px}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.ugrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:8px;border-radius:10px;border:1.5px solid var(--line)}.pal.on{border-color:var(--lime)}
+.pal i{width:14px;height:14px;border-radius:50%}.pal small{width:100%;text-align:start;font-size:10.5px;font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.sw>button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line)}
+.cpick{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 6px;border-radius:8px;background:var(--btn-bg);border:1px solid var(--line);cursor:pointer}
+.cpick input{width:26px;height:22px;border:0;background:none;padding:0;cursor:pointer}
+.row2{display:flex;gap:6px;align-items:center;margin-top:8px}.row2 .inp{width:80px}
+.sz{flex-direction:row!important;justify-content:space-between;align-items:center!important}
+.tools{display:flex;flex-wrap:wrap;gap:5px}
+.cks{display:flex;flex-direction:column;gap:4px}.cks label,.ck{display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.g4 label{font-size:11px;color:var(--muted)}
+.lay{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:12.5px}
+.lay b{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lay:hover{background:var(--btn-bg)}.lay.on{border-color:var(--lime);background:var(--accent-soft)}
+.lay button{width:24px;height:24px;border-radius:6px;background:var(--btn-bg)}
+/* کینوس + ٹیبل */
+.work{display:grid;grid-template-rows:minmax(0,1fr) 0;gap:8px;min-height:0;min-width:0;transition:grid-template-rows .2s}
+#app.tbl .work{grid-template-rows:minmax(0,1fr) minmax(0,42%)}
+#canvasWrap{background:var(--stage-bg);border:1px solid var(--line);border-radius:16px;overflow:auto;display:grid;place-items:center;padding:16px;min-height:0}
+#stage{line-height:0}#stage svg{display:block;box-shadow:0 8px 30px rgba(0,0,0,.25);border-radius:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage [data-id]{cursor:move}
+#tablePane{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#app:not(.tbl) #tablePane{border:0}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbar .btn{padding:5px 10px;font-size:12px}
+.tbar b{color:var(--heading);font-size:14px;margin-inline-end:4px}
+#tblInfo{font-size:11px;color:var(--muted);margin-inline-start:auto}
+.tbody{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;min-height:0;flex:1}
+.meta{padding:10px;border-inline-end:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:6px}
+.meta label{font-size:11px;color:var(--muted)}
+.lrow{display:flex;gap:8px;align-items:center}
+#dLogo{width:54px;height:54px;border-radius:12px;background:var(--input-bg);border:1.5px dashed var(--line);display:grid;place-items:center;overflow:hidden;font-size:22px;flex:none}#dLogo img{width:100%;height:100%;object-fit:cover}
+#dIcon{width:56px;text-align:center}
+.gridWrap{overflow:auto;min-height:0}
+#grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+#grid th,#grid td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:0;min-width:110px;text-align:start}
+#grid th{position:sticky;top:0;background:var(--card2);z-index:2;font-weight:700;color:var(--heading)}
+#grid th small{display:block;font-size:9px;color:var(--muted);padding:0 8px 3px;font-weight:400}
+#grid .rn{min-width:38px;width:38px;text-align:center;color:var(--muted);font-size:11px;background:var(--card2)}
+#grid div[contenteditable]{padding:6px 8px;outline:none;min-height:30px;white-space:nowrap}
+#grid td.nc div,#grid th.nc div{text-align:end;font-variant-numeric:tabular-nums}
+#grid .cur{background:var(--accent-soft)}#grid div[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--lime);background:var(--input-bg)}
+#tblRes{display:flex;flex-wrap:wrap;gap:8px;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px}#tblRes span{padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}#tblRes .neg{background:rgba(248,113,113,.18);color:#f87171}
+#grid tfoot td{position:sticky;bottom:0;background:var(--card2);font-weight:700;border-top:2px solid var(--lime)}#grid td.calc div{color:var(--accent-text);font-weight:600;background:var(--accent-soft);cursor:not-allowed}
+.tip{font-size:11px;color:var(--muted);padding:6px 10px;border-top:1px solid var(--line)}
+/* پیسٹ ڈائیلاگ */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:100;padding:14px}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(680px,100%);display:flex;flex-direction:column;gap:10px}
+.dlg textarea{min-height:240px;font-family:Consolas,monospace;direction:ltr;white-space:pre}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--lime);color:var(--gold-btn-text);padding:9px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:120;pointer-events:none}#toast.on{opacity:1;transform:translateX(-50%)}
+/* موبائل */
+@media (max-width:820px){
+ body{padding:6px}
+ #app{height:calc(100dvh - 12px);gap:6px}
+ .topbar{padding:6px 8px;gap:6px}.brand .bt{display:none}.fname{width:120px}
+ .hide-m{display:none!important}
+ .main,#app.pclosed .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ #rail{grid-row:2;flex-direction:row;overflow-x:auto;padding:4px;border-radius:14px}
+ .rb{min-width:58px;padding:5px 2px}.rb span{font-size:18px}
+ #panel{position:fixed;left:6px;right:6px;bottom:78px;max-height:58dvh;z-index:50;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+ #app.pclosed #panel{display:none}
+ .work{grid-row:1}
+ #app.tbl .work{grid-template-rows:minmax(0,45%) minmax(0,1fr)}
+ .tbody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .meta{border-inline-end:0;border-bottom:1px solid var(--line);max-height:150px}
+ #canvasWrap{padding:8px}
+ .tbar{flex-wrap:nowrap;overflow-x:auto}.tbar>*{flex:none}#tblInfo{display:none}
+ .tip{display:none}
+ .meta{max-height:110px}
+}
+
+.main{grid-template-columns:76px 320px minmax(0,1fr)}
+.work{grid-template-rows:minmax(0,1fr)!important}
+#canvasWrap{position:relative}
+#stage svg{background:#fff}
+.chips.sm .chip{font-size:11px;padding:4px 8px}
+.tgrid{align-items:start}.tth{aspect-ratio:auto}.tth svg{display:block}
+.egrid.g5{grid-template-columns:repeat(5,1fr)}.egrid.g6{grid-template-columns:repeat(6,1fr)}
+.egrid .eb{padding:7px 2px;color:var(--text)}.egrid.em .eb{font-size:22px;padding:5px 0}
+.tsg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eb.ts{background:#fff;color:#111;padding:6px 4px}.eb.ts small{color:#555}
+html:not(.light) .eb.ts{background:#f8fafc}
+.ggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ggrid button{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:16px;color:#64748b}.ggrid button.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--accent-soft)}
+.cc{margin:6px 0}.cc>label{font-size:11.5px;color:var(--muted)}.cc .sw>button{width:26px;height:26px;border-radius:50%}.cc .sw>button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--lime)}
+.cc input[type=color]{width:30px;height:28px;border:0;background:none;padding:0;cursor:pointer}.swn{background:var(--btn-bg)!important;color:var(--muted);font-size:14px}
+.lbl{display:block;font-size:11.5px;color:var(--muted);margin:8px 0 2px}.lbl b{float:inline-end;color:var(--text);font-weight:600}
+.lbl2{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 4px}
+.row2 .grow{flex:1;width:auto!important}.row2 .num{width:64px}
+.seg3{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.pgrid{grid-template-columns:1fr 1fr 1fr}
+.cpg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.szb{width:26px;max-height:30px;border:2px solid var(--lime);border-radius:4px;flex:none}.eb.sz{gap:10px;justify-content:flex-start!important}.eb.sz b{flex:1;text-align:start;font-weight:600;font-size:12.5px}
+.blogo{width:56px;height:56px;border-radius:12px;background:var(--input-bg);border:1.5px dashed var(--line);display:grid;place-items:center;overflow:hidden;font-size:22px}.blogo img{width:100%;height:100%;object-fit:contain}
+.ugrid .ui{position:relative}
+#inlineEd{position:absolute;z-index:30;background:rgba(255,255,255,.92);color:#111;border:2px solid #7c3aed;border-radius:6px;padding:0;resize:none;outline:none;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.qrow{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12px;color:var(--muted)}.qrow select{background:var(--input-bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+@media (max-width:820px){.main,#app.pclosed .main{grid-template-columns:1fr}#panel{bottom:84px}}
+</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+</head>
+<body>
+<div id="app">
+ <div class="topbar">
+  <div class="tl">
+   <button type="button" class="back-btn btn" id="backHomeBtn">← <span data-i18n="home"></span></button>
+   <div class="brand" id="brandHome"><div class="logo">🖼️</div><div class="bt"><b data-i18n="title"></b><small>Computer Center</small></div></div>
+   <input class="fname" id="fileName" value="Poster" aria-label="name">
+  </div>
+  <div class="tr">
+   <div class="seg"><button type="button" id="undoBtn" title="Undo (Ctrl+Z)">↶</button><button type="button" id="redoBtn" title="Redo (Ctrl+Y)">↷</button></div>
+   <div class="seg hide-m"><button type="button" id="zOut">−</button><span id="zoomTxt">100%</span><button type="button" id="zIn">+</button><button type="button" id="zFit" data-i18n="fit"></button></div>
+   <div class="rel"><button type="button" class="btn" id="themeBtn" title="Theme">🌙</button><div id="thmenu" class="menu hide"></div></div>
+   <button type="button" class="btn" id="langBtn"></button>
+   <button type="button" class="btn" id="saveBtn">💾 <span data-i18n="save" class="hide-m"></span></button>
+   <div class="rel"><button type="button" class="btn primary pb" id="dlBtn">⬇ <span data-i18n="download"></span></button>
+    <div id="dlMenu" class="menu hide">
+     <div class="qrow"><span data-i18n="quality"></span><select id="qSel"><option value="1">1×</option><option value="2" selected>2× HD</option><option value="3">3× Ultra</option></select></div>
+     <button type="button" data-dl="png">🖼️ <span data-i18n="png"></span></button>
+     <button type="button" data-dl="jpg">🖼️ <span data-i18n="jpg"></span></button>
+     <button type="button" data-dl="pdf">📄 <span data-i18n="pdf"></span></button>
+     <button type="button" data-dl="share">📲 <span data-i18n="share"></span></button>
+     <button type="button" data-dl="json">💾 <span data-i18n="json"></span></button>
+     <button type="button" data-dl="open">📂 <span data-i18n="open"></span></button>
+     <button type="button" data-dl="new">➕ <span data-i18n="newd"></span></button>
+    </div></div>
+  </div>
+ </div>
+ <div class="main">
+  <nav id="rail"></nav>
+  <aside id="panel"><div class="ph"><b id="panelTitle"></b><button type="button" class="btn sm" id="panelClose">✕</button></div><div id="panelBody"></div></aside>
+  <section class="work"><div id="canvasWrap"><div id="stage"></div><textarea id="inlineEd" class="hide" spellcheck="false"></textarea></div></section>
+ </div>
+</div>
+<input type="file" id="upIn" accept="image/*" hidden>
+<input type="file" id="openIn" accept=".json" hidden>
+<div id="toast"></div>
+<script>
+/* ===== پوسٹر اسٹوڈیو: ڈیٹا (موضوعات، رنگ، فونٹ، آئیکن، ٹیکسٹ اسٹائل) ===== */
+const FONTS=[
+ ["Poppins","Poppins"],["Montserrat","Montserrat"],["Anton","Anton"],["Bebas Neue","Bebas Neue"],["Oswald","Oswald"],["Archivo Black","Archivo Black"],
+ ["Playfair Display","Playfair"],["Abril Fatface","Abril Fatface"],["Cinzel","Cinzel"],["Roboto Slab","Roboto Slab"],["Raleway","Raleway"],["Righteous","Righteous"],
+ ["Bungee","Bungee"],["Bangers","Bangers"],["Lobster","Lobster"],["Pacifico","Pacifico"],["Great Vibes","Great Vibes"],["Dancing Script","Dancing Script"],
+ ["Caveat","Caveat"],["Courier Prime","Courier Prime"],["Noto Nastaliq Urdu","نستعلیق اردو"],["Noto Naskh Arabic","نسخ اردو"],["Lalezar","لالہ زار (بولڈ)"],
+ ["Reem Kufi","ریم کوفی"],["Amiri","امیری"],["Lateef","لطیف"],["Gulzar","گلزار"],["Mirza","مرزا"],["Rakkas","رقاص"],["Markazi Text","مرکزی"]
+];
+const FONT_URL="https://fonts.googleapis.com/css2?"+FONTS.map(f=>"family="+f[0].replace(/ /g,"+")+(/(Poppins|Montserrat|Raleway|Playfair Display|Oswald|Roboto Slab|Noto Naskh Arabic|Noto Nastaliq Urdu|Cinzel|Reem Kufi|Amiri|Markazi Text)/.test(f[0])?":wght@400;700":"")).join("&")+"&display=swap";
+try{document.getElementById("gf").href=FONT_URL}catch(e){}
+
+/* رنگ تھیم: a=مین رنگ، b=دوسرا رنگ، d=گہرا، l=ہلکا */
+const PALS=[
+ {n:"Royal Blue",a:"#1d4ed8",b:"#f59e0b",d:"#0b1f4d",l:"#eef4ff"},
+ {n:"Tech Neon",a:"#06b6d4",b:"#a855f7",d:"#070b1a",l:"#e6fbff"},
+ {n:"Emerald",a:"#059669",b:"#facc15",d:"#06281e",l:"#ecfdf5"},
+ {n:"Sunset",a:"#f97316",b:"#db2777",d:"#2a0f0a",l:"#fff4ea"},
+ {n:"Crimson",a:"#dc2626",b:"#fbbf24",d:"#1f0707",l:"#fff1f1"},
+ {n:"Purple",a:"#7c3aed",b:"#f472b6",d:"#1b0d3a",l:"#f5f0ff"},
+ {n:"Gold Lux",a:"#b8892b",b:"#f5d27a",d:"#141008",l:"#fbf6ea"},
+ {n:"Teal Coral",a:"#0f766e",b:"#fb7185",d:"#062824",l:"#effaf8"},
+ {n:"Navy Red",a:"#1e3a8a",b:"#ef4444",d:"#0a1430",l:"#f1f5ff"},
+ {n:"Lime Dark",a:"#65a30d",b:"#a3e635",d:"#0b1205",l:"#f4fbe8"},
+ {n:"Pink Pop",a:"#ec4899",b:"#8b5cf6",d:"#2b0a1d",l:"#fff0f7"},
+ {n:"Ocean",a:"#0369a1",b:"#22d3ee",d:"#03182a",l:"#ecf8ff"},
+ {n:"Green Pak",a:"#01411c",b:"#16a34a",d:"#00210e",l:"#f0fdf4"},
+ {n:"Chocolate",a:"#7c4a2d",b:"#e9a23b",d:"#2a170c",l:"#fdf5ec"},
+ {n:"Mono",a:"#111827",b:"#9ca3af",d:"#030712",l:"#f3f4f6"},
+ {n:"Mint Navy",a:"#10b981",b:"#1e293b",d:"#0f172a",l:"#ecfdf5"},
+ {n:"Orange Blue",a:"#ea580c",b:"#2563eb",d:"#111827",l:"#fff7ed"},
+ {n:"Rose Gold",a:"#be6a75",b:"#e8c39e",d:"#2b1518",l:"#fdf2f3"}
+];
+
+/* آئیکن (24×24 لائن آئیکن) */
+const ICONS={
+ phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
+ mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",
+ pin:"M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+ globe:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z",
+ clock:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
+ cal:"M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18",
+ check:"M20 6L9 17l-5-5",
+ checkc:"M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3",
+ star:"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z",
+ heart:"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z",
+ user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+ users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+ laptop:"M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1zM1 19h22",
+ cpu:"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3",
+ ai:"M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-1 5.8V18a4 4 0 0 1-6 3.5A4 4 0 0 1 6 18v-1.2A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4zM12 2v20M8 10h2M14 14h2",
+ code:"M16 18l6-6-6-6M8 6l-6 6 6 6",
+ grad:"M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",
+ book:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM20 17v5H6.5A2.5 2.5 0 0 1 4 19.5",
+ bank:"M3 21h18M3 10h18M5 6l7-4 7 4M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3",
+ factory:"M2 20h20V8l-6 4V8l-6 4V4H4v16M8 16h2M14 16h2",
+ cart:"M9 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM20 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6",
+ tag:"M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01",
+ gift:"M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z",
+ truck:"M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+ home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",
+ building:"M4 2h16v20H4zM9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01",
+ brief:"M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
+ percent:"M19 5L5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+ mega:"M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",
+ play:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM10 8l6 4-6 4z",
+ camera:"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+ wifi:"M5 12.6a11 11 0 0 1 14 0M1.4 9a16 16 0 0 1 21.2 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01",
+ bolt:"M13 2L3 14h9l-1 8 10-12h-9z",
+ shield:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4",
+ award:"M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1",
+ trophy:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3",
+ whatsapp:"M3 21l1.6-5A9 9 0 1 1 8 19.4zM9 8.5c0 3.5 3 6.5 6.5 6.5l1.5-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z",
+ fb:"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
+ insta:"M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01",
+ yt:"M22.5 6.4a2.8 2.8 0 0 0-2-2C18.9 4 12 4 12 4s-6.9 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2C5.1 20 12 20 12 20s6.9 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6zM10 15.5l5.5-3.5L10 8.5z",
+ arrow:"M5 12h14M12 5l7 7-7 7",
+ plus:"M12 5v14M5 12h14",
+ medical:"M9 2h6v7h7v6h-7v7H9v-7H2V9h7z",
+ steth:"M5 2v6a5 5 0 0 0 10 0V2M10 13v3a5 5 0 0 0 10 0v-2M20 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+ pill:"M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7",
+ food:"M3 2v7a3 3 0 0 0 3 3v10M9 2v7a3 3 0 0 1-3 3M6 2v5M18 22V2a5 5 0 0 0-3 5v6h3",
+ coffee:"M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3",
+ car:"M5 17H3v-5l2-5h14l2 5v5h-2M7 17a2 2 0 1 0 0 .01M17 17a2 2 0 1 0 0 .01M9 17h6M3 12h18",
+ plane:"M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
+ moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
+ flag:"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7",
+ music:"M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+ chart:"M18 20V10M12 20V4M6 20v-6",
+ bulb:"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z",
+ target:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+ rocket:"M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5",
+ dumbbell:"M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11",
+ scissors:"M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12",
+ mobile:"M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01",
+ printer:"M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z",
+ key:"M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4",
+ hand:"M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0",
+ quote:"M3 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2H4c-1.3 0-2 .7-2 2v6c0 1.3.7 2 2 2h1c0 4-2 6-2 6zM15 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2h-4c-1.3 0-2 .7-2 2v6c0 1.3.7 2 2 2h1c0 4-2 6-2 6z",
+ sparkle:"M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zM19 3v4M21 5h-4",
+ sun:"M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
+ tools:"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z",
+ money:"M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01",
+ cake:"M20 21V12a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9M4 16s1.5-1 4-1 4 2 6 2 3-1 4-1 2 1 2 1M2 21h20M7 7v3M12 7v3M17 7v3M7 4h.01M12 4h.01M17 4h.01",
+ kaaba:"M3 7l9-4 9 4v11l-9 4-9-4zM3 7l9 4 9-4M12 11v11M3 11l9 4 9-4"
+};
+const ICON_KEYS=Object.keys(ICONS);
+const EMOJI=["🎓","💻","🤖","📚","🏫","🏦","🏭","🛒","🏷️","🎁","🚚","🏠","🏢","💼","📢","📱","🖨️","🚗","✈️","🕋","🌙","⭐","✨","🎉","🎊","🏆","🥇","❤️","🔥","💯","✅","📞","📍","🌐","⏰","📅","🍔","🍕","☕","🎂","🏥","💊","💪","💇","💍","🇵🇰","⚽","🏏","🎤","📸","💡","🚀","💰","💵","🎯","👍","🙏","🤝","🌸","🌿"];
+
+/* شکلیں */
+const SHAPES=[["rect","▭"],["round","▢"],["circle","●"],["ellipse","⬭"],["tri","▲"],["diamond","◆"],["pent","⬟"],["hex","⬢"],["star","★"],["star4","✦"],
+ ["burst","✺"],["heart","♥"],["arrowR","➜"],["chev","❯"],["ribbon","🎗"],["banner","▬"],["bubble","💬"],["wave","〰"],["blob1","◍"],["blob2","◌"],
+ ["arch","⌓"],["ring","◯"],["cross","✚"],["para","▱"],["halfc","◗"],["line","―"],["dash","┅"],["corner","⌟"],["frame","⬚"],["dots","⁘"]];
+const MASKS=[["rect","▭"],["round","▢"],["circle","●"],["hex","⬢"],["arch","⌓"],["blob1","◍"],["star","★"],["diamond","◆"],["heart","♥"]];
+
+/* ٹیکسٹ اسٹائل (Canva کی طرح تیار) */
+const TSTY=[
+ {n:"Bold Impact",f:"Anton",wt:400,size:96,up:1,col:"a"},
+ {n:"Bebas Tall",f:"Bebas Neue",wt:400,size:110,ls:4,col:"d"},
+ {n:"Elegant",f:"Playfair Display",wt:700,it:1,size:72,col:"d"},
+ {n:"Luxury Gold",f:"Cinzel",wt:700,size:70,ls:6,grad:["#f5d27a","#b8892b"]},
+ {n:"Outline",f:"Archivo Black",wt:400,size:90,col:"none",stroke:"a",sw:3},
+ {n:"Neon Glow",f:"Righteous",wt:400,size:80,col:"#ffffff",glow:"a"},
+ {n:"Gradient",f:"Montserrat",wt:700,size:84,grad:["a","b"]},
+ {n:"Retro Shadow",f:"Bungee",wt:400,size:80,col:"b",hs:"d"},
+ {n:"Highlight",f:"Poppins",wt:700,size:56,col:"#ffffff",bg:"a"},
+ {n:"Script",f:"Great Vibes",wt:400,size:96,col:"a"},
+ {n:"Handwritten",f:"Caveat",wt:400,size:80,col:"d"},
+ {n:"Comic",f:"Bangers",wt:400,size:90,ls:2,col:"b",stroke:"d",sw:3},
+ {n:"Typewriter",f:"Courier Prime",wt:400,size:48,col:"d"},
+ {n:"Minimal Wide",f:"Montserrat",wt:400,size:40,ls:12,up:1,col:"d"},
+ {n:"Lobster",f:"Lobster",wt:400,size:84,col:"a",sh:1},
+ {n:"Pacifico",f:"Pacifico",wt:400,size:72,col:"b"},
+ {n:"Sale Tag",f:"Anton",wt:400,size:80,col:"#ffffff",bg:"#dc2626",up:1},
+ {n:"Stamp",f:"Archivo Black",wt:400,size:54,col:"a",stroke:"a",sw:1,ls:6,up:1},
+ {n:"اردو نستعلیق",f:"Noto Nastaliq Urdu",wt:700,size:64,col:"a",ur:1},
+ {n:"اردو بولڈ",f:"Lalezar",wt:400,size:80,col:"d",ur:1},
+ {n:"اردو گلزار",f:"Gulzar",wt:400,size:70,col:"a",ur:1},
+ {n:"عربی کوفی",f:"Reem Kufi",wt:700,size:70,grad:["a","b"],ur:1},
+ {n:"اردو ہائی لائٹ",f:"Noto Naskh Arabic",wt:700,size:52,col:"#ffffff",bg:"a",ur:1},
+ {n:"اردو آؤٹ لائن",f:"Lalezar",wt:400,size:86,col:"none",stroke:"a",sw:3,ur:1}
+];
+
+/* موضوعات (ہر ایک کے اردو + انگریزی ٹیکسٹ) — k=اوپر والی لائن، t=ہیڈنگ، s=سب ہیڈنگ، p=نکات، c=بٹن، b=بیج */
+const GROUPS=[["edu","🎓","تعلیم","Education"],["biz","💼","کاروبار","Business"],["job","🧑‍💼","نوکری","Jobs"],["food","🍔","کھانا","Food"],["health","🏥","صحت و خوبصورتی","Health & Beauty"],["event","🎉","تہوار و ایونٹ","Festivals & Events"],["social","💬","سوشل","Social"]];
+const TOPICS=[
+ {g:"edu",e:"🤖",ic:"ai",ur:{k:"داخلے جاری ہیں",t:"کمپیوٹر اور AI کورس",s:"مستقبل کی مہارت آج سیکھیں",p:["آرٹیفیشل انٹیلیجنس اور ChatGPT","پائتھن پروگرامنگ اور ویب ڈیزائن","پریکٹیکل کلاسز + سرٹیفیکیٹ"],c:"ابھی رجسٹر کریں",b:"50% رعایت"},
+  en:{k:"Admissions Open",t:"Computer & AI Course",s:"Learn the skills of the future today",p:["Artificial Intelligence & ChatGPT","Python programming & web design","Practical classes + certificate"],c:"Register Now",b:"50% OFF"}},
+ {g:"edu",e:"💻",ic:"laptop",ur:{k:"شارٹ کورسز",t:"آئی ٹی اسکلز کورس",s:"MS Office • گرافک ڈیزائن • فری لانسنگ",p:["ایم ایس ورڈ، ایکسل، پاورپوائنٹ","فوٹوشاپ اور Canva ڈیزائن","فری لانسنگ سے آن لائن کمائی"],c:"سیٹ بک کریں",b:"3 ماہ"},
+  en:{k:"Short Courses",t:"IT Skills Training",s:"MS Office • Graphic Design • Freelancing",p:["MS Word, Excel & PowerPoint","Photoshop & Canva design","Earn online with freelancing"],c:"Book Your Seat",b:"3 Months"}},
+ {g:"edu",e:"🏫",ic:"home",ur:{k:"نیا تعلیمی سال",t:"اسکول میں داخلے جاری",s:"پلے گروپ سے میٹرک تک",p:["تجربہ کار اور تربیت یافتہ اساتذہ","کمپیوٹر لیب اور لائبریری","محفوظ اور خوشگوار ماحول"],c:"آج ہی داخلہ لیں",b:"داخلہ فری"},
+  en:{k:"New Academic Session",t:"School Admissions Open",s:"Play Group to Matric",p:["Qualified, experienced teachers","Computer lab & library","Safe and friendly environment"],c:"Enroll Today",b:"Free Admission"}},
+ {g:"edu",e:"📚",ic:"book",ur:{k:"انٹرمیڈیٹ",t:"کالج داخلہ 2026",s:"FSc • ICS • I.Com • FA",p:["بہترین نتائج کا ریکارڈ","اسکالرشپ کی سہولت","ٹرانسپورٹ اور ہاسٹل"],c:"فارم حاصل کریں",b:"اسکالرشپ"},
+  en:{k:"Intermediate",t:"College Admission 2026",s:"FSc • ICS • I.Com • FA",p:["Outstanding result record","Scholarships available","Transport & hostel"],c:"Get Your Form",b:"Scholarship"}},
+ {g:"edu",e:"🎓",ic:"grad",ur:{k:"بیچلر اور ماسٹر",t:"یونیورسٹی داخلے",s:"اپنا روشن مستقبل یہاں سے شروع کریں",p:["BS کمپیوٹر سائنس، بزنس، انگلش","HEC سے منظور شدہ پروگرام","آسان اقساط میں فیس"],c:"آن لائن اپلائی کریں",b:"آخری تاریخ قریب"},
+  en:{k:"Bachelor & Master",t:"University Admissions",s:"Start your bright future here",p:["BS Computer Science, Business, English","HEC recognised programs","Easy fee installments"],c:"Apply Online",b:"Last Date Soon"}},
+ {g:"edu",e:"✏️",ic:"book",ur:{k:"ٹیوشن اکیڈمی",t:"کامیابی کی ضمانت",s:"نہم، دہم، فرسٹ ایئر، سیکنڈ ایئر",p:["تمام مضامین کے ماہر اساتذہ","ہفتہ وار ٹیسٹ سیشن","کم بچے، زیادہ توجہ"],c:"ڈیمو کلاس فری",b:"نیا بیچ"},
+  en:{k:"Tuition Academy",t:"Success Guaranteed",s:"Class 9, 10, 11 & 12",p:["Expert teachers for all subjects","Weekly test sessions","Small groups, more attention"],c:"Free Demo Class",b:"New Batch"}},
+ {g:"edu",e:"🏆",ic:"trophy",ur:{k:"مبارک ہو",t:"شاندار کامیابی",s:"ہمارے طلبہ کی بورڈ میں نمایاں پوزیشنز",p:["1100 میں سے 1085 نمبر","100% کامیابی کا تناسب","والدین اور اساتذہ کو مبارکباد"],c:"ہمارا حصہ بنیں",b:"ٹاپر"},
+  en:{k:"Congratulations",t:"Outstanding Result",s:"Our students secured top board positions",p:["1085 out of 1100 marks","100% pass rate","Thanks to parents & teachers"],c:"Join Us",b:"Topper"}},
+ {g:"edu",e:"🗣️",ic:"mega",ur:{k:"اسپوکن انگلش",t:"انگریزی بولنا سیکھیں",s:"اعتماد کے ساتھ روانی سے",p:["IELTS اور انٹرویو کی تیاری","گرامر اور واکیبلری","روزانہ بول چال کی مشق"],c:"ابھی جوائن کریں",b:"نیا کورس"},
+  en:{k:"Spoken English",t:"Speak English Fluently",s:"With confidence and clarity",p:["IELTS & interview preparation","Grammar & vocabulary","Daily speaking practice"],c:"Join Now",b:"New Course"}},
+ {g:"edu",e:"📖",ic:"book",ur:{k:"قرآن اکیڈمی",t:"ناظرہ و حفظ قرآن",s:"تجوید کے ساتھ آن لائن اور فزیکل کلاسز",p:["مرد و خواتین قاری صاحبان","بچوں اور بڑوں کے لیے","اوقات آپ کی سہولت کے مطابق"],c:"رابطہ کریں",b:"داخلے جاری"},
+  en:{k:"Quran Academy",t:"Learn Quran with Tajweed",s:"Online & on-campus classes",p:["Male & female teachers","For kids and adults","Flexible timings"],c:"Contact Us",b:"Enroll Now"}},
+ {g:"edu",e:"📝",ic:"target",ur:{k:"ٹیسٹ کی تیاری",t:"MDCAT / ECAT / NTS",s:"کامیابی کا پکا راستہ",p:["ماہرین کے لیکچرز","ہزاروں پریکٹس سوالات","ماک ٹیسٹ اور نتائج"],c:"سیٹ بک کریں",b:"کریش کورس"},
+  en:{k:"Test Preparation",t:"MDCAT / ECAT / NTS",s:"Your sure path to success",p:["Lectures by experts","Thousands of practice MCQs","Mock tests with results"],c:"Book Your Seat",b:"Crash Course"}},
+ {g:"biz",e:"🏦",ic:"bank",ur:{k:"آسان بینکاری",t:"اپنا اکاؤنٹ آج کھولیں",s:"محفوظ، تیز اور قابل اعتماد بینکنگ",p:["صفر بیلنس اکاؤنٹ","موبائل ایپ اور ڈیبٹ کارڈ","آسان اقساط پر قرضہ"],c:"قریبی برانچ آئیں",b:"منافع 20%"},
+  en:{k:"Smart Banking",t:"Open Your Account Today",s:"Safe, fast and trusted banking",p:["Zero balance account","Mobile app & debit card","Easy installment loans"],c:"Visit Nearest Branch",b:"20% Profit"}},
+ {g:"biz",e:"🏭",ic:"factory",ur:{k:"معیار ہماری پہچان",t:"فیکٹری ریٹ پر مال",s:"براہ راست مینوفیکچرر سے خریدیں",p:["اعلیٰ معیار کی مصنوعات","ہول سیل اور ریٹیل","ملک بھر میں ڈیلیوری"],c:"آرڈر کریں",b:"ISO سرٹیفائیڈ"},
+  en:{k:"Quality is Our Identity",t:"Factory Rate Products",s:"Buy direct from the manufacturer",p:["Premium quality products","Wholesale & retail","Delivery nationwide"],c:"Order Now",b:"ISO Certified"}},
+ {g:"biz",e:"🎊",ic:"sparkle",ur:{k:"خوشخبری",t:"گرینڈ اوپننگ",s:"ہمارے نئے آؤٹ لیٹ کا افتتاح",p:["پہلے 100 گاہکوں کو تحفہ","افتتاحی خصوصی رعایت","فیملی کے ساتھ تشریف لائیں"],c:"آپ مدعو ہیں",b:"جمعہ 5 بجے"},
+  en:{k:"Good News",t:"Grand Opening",s:"Our new outlet is now open",p:["Gift for first 100 customers","Special opening discount","Bring your family"],c:"You Are Invited",b:"Friday 5 PM"}},
+ {g:"biz",e:"🔥",ic:"tag",ur:{k:"محدود وقت",t:"میگا سیل",s:"ہر چیز پر زبردست رعایت",p:["کپڑے، جوتے اور اسیسریز","ایک کے ساتھ ایک مفت","صرف اس ہفتے"],c:"ابھی خریدیں",b:"70% OFF"},
+  en:{k:"Limited Time",t:"Mega Sale",s:"Huge discounts on everything",p:["Clothes, shoes & accessories","Buy one get one free","This week only"],c:"Shop Now",b:"70% OFF"}},
+ {g:"biz",e:"🚀",ic:"rocket",ur:{k:"نیا متعارف",t:"نئی پروڈکٹ لانچ",s:"معیار اور جدت ایک ساتھ",p:["جدید ٹیکنالوجی","ایک سال وارنٹی","تعارفی قیمت"],c:"پری آرڈر کریں",b:"نیا"},
+  en:{k:"Introducing",t:"New Product Launch",s:"Quality meets innovation",p:["Latest technology","1 year warranty","Introductory price"],c:"Pre-order Now",b:"NEW"}},
+ {g:"biz",e:"🏠",ic:"home",ur:{k:"پراپرٹی",t:"اپنا گھر، اپنا خواب",s:"پلاٹ، گھر اور دکانیں آسان اقساط پر",p:["5، 10 مرلہ اور 1 کنال پلاٹ","قبضہ فوری","قانونی دستاویزات مکمل"],c:"وزٹ بک کریں",b:"قسط صرف 25 ہزار"},
+  en:{k:"Real Estate",t:"Your Dream Home",s:"Plots, houses & shops on easy installments",p:["5, 10 Marla & 1 Kanal plots","Instant possession","Clear legal documents"],c:"Book a Visit",b:"Only 25K / month"}},
+ {g:"biz",e:"📱",ic:"mobile",ur:{k:"موبائل زون",t:"نئے موبائل فونز دستیاب",s:"ایکسچینج اور اقساط کی سہولت",p:["تمام برانڈز کے اصلی فونز","ریپئرنگ اور اسیسریز","PTA منظور شدہ"],c:"آج ہی تشریف لائیں",b:"آفر"},
+  en:{k:"Mobile Zone",t:"Latest Smartphones",s:"Exchange & installment available",p:["Original phones, all brands","Repairs & accessories","PTA approved"],c:"Visit Today",b:"Offer"}},
+ {g:"biz",e:"🖨️",ic:"printer",ur:{k:"ڈیجیٹل سروسز",t:"پرنٹنگ اینڈ ڈیزائننگ",s:"فلیکس، کارڈ، اسٹیکر، بینر",p:["شادی کارڈ اور وزٹنگ کارڈ","پینافلیکس اور شیلڈز","فوری اور معیاری کام"],c:"آرڈر دیں",b:"24 گھنٹے"},
+  en:{k:"Digital Services",t:"Printing & Designing",s:"Flex, cards, stickers & banners",p:["Wedding & visiting cards","Panaflex & shields","Fast, quality work"],c:"Place Order",b:"24 Hours"}},
+ {g:"biz",e:"🚗",ic:"car",ur:{k:"رینٹ اے کار",t:"آرام دہ سفر، مناسب ریٹ",s:"ڈرائیور کے ساتھ یا بغیر",p:["شادی، ٹور اور ایئرپورٹ","نئے ماڈل کی گاڑیاں","24/7 سروس"],c:"ابھی بک کریں",b:"روزانہ 5000"},
+  en:{k:"Rent a Car",t:"Comfortable Rides, Fair Rates",s:"With or without driver",p:["Weddings, tours & airport","Latest model cars","24/7 service"],c:"Book Now",b:"5000 / day"}},
+ {g:"biz",e:"👗",ic:"tag",ur:{k:"نیا کلیکشن",t:"فیشن بوتیک",s:"عید اور شادی کا خصوصی کلیکشن",p:["لان، شیفون اور ریڈی میڈ","اپنی پسند کا ڈیزائن","ہوم ڈیلیوری"],c:"ابھی دیکھیں",b:"نیا اسٹاک"},
+  en:{k:"New Collection",t:"Fashion Boutique",s:"Exclusive Eid & wedding collection",p:["Lawn, chiffon & ready-to-wear","Custom designs","Home delivery"],c:"Explore Now",b:"New Arrival"}},
+ {g:"biz",e:"📺",ic:"bolt",ur:{k:"الیکٹرانکس",t:"الیکٹرانکس میلہ",s:"LED، AC، فریج، واشنگ مشین",p:["آسان اقساط پر","کمپنی وارنٹی","فری ہوم ڈیلیوری"],c:"آج ہی خریدیں",b:"قسط پر"},
+  en:{k:"Electronics",t:"Electronics Festival",s:"LED, AC, fridge, washing machine",p:["Easy installments","Company warranty","Free home delivery"],c:"Buy Today",b:"Installments"}},
+ {g:"biz",e:"🚚",ic:"truck",ur:{k:"کوریئر سروس",t:"تیز اور محفوظ ڈیلیوری",s:"شہر اور ملک بھر میں",p:["اسی دن ڈیلیوری","کیش آن ڈیلیوری","آن لائن ٹریکنگ"],c:"بکنگ کریں",b:"24 گھنٹے"},
+  en:{k:"Courier Service",t:"Fast & Safe Delivery",s:"Citywide and nationwide",p:["Same-day delivery","Cash on delivery","Online tracking"],c:"Book Now",b:"24 Hours"}},
+ {g:"biz",e:"📈",ic:"chart",ur:{k:"ڈیجیٹل مارکیٹنگ",t:"اپنا کاروبار آن لائن بڑھائیں",s:"سوشل میڈیا، ویب سائٹ اور اشتہارات",p:["فیس بک اور انسٹاگرام ایڈز","ویب سائٹ اور SEO","برانڈنگ اور لوگو ڈیزائن"],c:"فری مشاورت",b:"نتائج کی ضمانت"},
+  en:{k:"Digital Marketing",t:"Grow Your Business Online",s:"Social media, websites & ads",p:["Facebook & Instagram ads","Website & SEO","Branding & logo design"],c:"Free Consultation",b:"Guaranteed Results"}},
+ {g:"biz",e:"🏗️",ic:"building",ur:{k:"تعمیرات",t:"کنسٹرکشن کمپنی",s:"نقشہ سے چابی تک مکمل تعمیر",p:["گرے اسٹرکچر اور فنشنگ","تجربہ کار انجینئرز","وقت پر مکمل کام"],c:"کوٹیشن لیں",b:"15 سال تجربہ"},
+  en:{k:"Construction",t:"Building Your Dreams",s:"From design to keys",p:["Grey structure & finishing","Experienced engineers","On-time completion"],c:"Get a Quote",b:"15 Years"}},
+ {g:"job",e:"🧑‍💼",ic:"brief",ur:{k:"نوکری کا موقع",t:"ہمیں ضرورت ہے",s:"قابل اور محنتی افراد کی",p:["اکاؤنٹنٹ اور کمپیوٹر آپریٹر","سیلز اور مارکیٹنگ اسٹاف","پرکشش تنخواہ + بونس"],c:"CV بھیجیں",b:"فوری بھرتی"},
+  en:{k:"Job Opportunity",t:"We Are Hiring",s:"Talented and hardworking people",p:["Accountant & computer operator","Sales & marketing staff","Attractive salary + bonus"],c:"Send Your CV",b:"Urgent"}},
+ {g:"job",e:"🏭",ic:"factory",ur:{k:"فیکٹری میں نوکریاں",t:"ورکرز کی ضرورت",s:"مرد و خواتین دونوں اپلائی کریں",p:["مشین آپریٹر اور ہیلپر","کوالٹی چیکر اور سپروائزر","رہائش اور کھانا فری"],c:"انٹرویو کے لیے آئیں",b:"50 آسامیاں"},
+  en:{k:"Factory Jobs",t:"Workers Required",s:"Male and female can apply",p:["Machine operators & helpers","Quality checkers & supervisors","Free food & accommodation"],c:"Walk-in Interview",b:"50 Posts"}},
+ {g:"job",e:"🎯",ic:"users",ur:{k:"طلبہ کے لیے",t:"انٹرن شپ پروگرام",s:"عملی تجربہ حاصل کریں",p:["آئی ٹی، مارکیٹنگ اور ایچ آر","ماہانہ وظیفہ","تجربے کا سرٹیفیکیٹ"],c:"ابھی اپلائی کریں",b:"پیڈ"},
+  en:{k:"For Students",t:"Internship Program",s:"Gain real work experience",p:["IT, marketing & HR","Monthly stipend","Experience certificate"],c:"Apply Now",b:"Paid"}},
+ {g:"food",e:"🍔",ic:"food",ur:{k:"مزیدار ڈیل",t:"فیملی برگر ڈیل",s:"ذائقہ جو دل جیت لے",p:["4 برگر + فرائز + ڈرنک","فری ہوم ڈیلیوری","تازہ اور حلال"],c:"ابھی آرڈر کریں",b:"صرف 1999"},
+  en:{k:"Tasty Deal",t:"Family Burger Deal",s:"Taste that wins hearts",p:["4 burgers + fries + drinks","Free home delivery","Fresh & halal"],c:"Order Now",b:"Only 1999"}},
+ {g:"food",e:"🎂",ic:"cake",ur:{k:"بیکری",t:"تازہ کیک اور مٹھائیاں",s:"ہر خوشی کے موقع کے لیے",p:["سالگرہ اور شادی کے کیک","اپنی پسند کا ڈیزائن","روزانہ تازہ"],c:"آرڈر بک کریں",b:"نیا ذائقہ"},
+  en:{k:"Bakery",t:"Fresh Cakes & Sweets",s:"For every happy moment",p:["Birthday & wedding cakes","Custom designs","Baked fresh daily"],c:"Book Your Order",b:"New Flavour"}},
+ {g:"food",e:"☕",ic:"coffee",ur:{k:"کیفے",t:"چائے، کافی اور گپ شپ",s:"دوستوں کے ساتھ خوبصورت شام",p:["اسپیشل کڑک چائے","کولڈ کافی اور شیکس","اسنیکس اور بریک فاسٹ"],c:"آج ہی آئیں",b:"2 پر 1 مفت"},
+  en:{k:"Cafe",t:"Coffee & Good Vibes",s:"Beautiful evenings with friends",p:["Special karak chai","Cold coffee & shakes","Snacks & breakfast"],c:"Visit Today",b:"Buy 1 Get 1"}},
+ {g:"health",e:"🩺",ic:"steth",ur:{k:"آپ کی صحت",t:"ہماری ترجیح",s:"ماہر ڈاکٹرز، جدید سہولیات",p:["جنرل فزیشن اور چائلڈ اسپیشلسٹ","لیبارٹری اور الٹراساؤنڈ","24 گھنٹے ایمرجنسی"],c:"اپوائنٹمنٹ لیں",b:"فری چیک اپ"},
+  en:{k:"Your Health",t:"Our Priority",s:"Expert doctors, modern facilities",p:["General physician & child specialist","Laboratory & ultrasound","24-hour emergency"],c:"Book Appointment",b:"Free Checkup"}},
+ {g:"health",e:"💊",ic:"pill",ur:{k:"فارمیسی",t:"اصلی ادویات، مناسب قیمت",s:"آپ کا قابل اعتماد میڈیکل اسٹور",p:["تمام کمپنیوں کی ادویات","ہوم ڈیلیوری","ہر بل پر رعایت"],c:"واٹس ایپ کریں",b:"10% رعایت"},
+  en:{k:"Pharmacy",t:"Genuine Medicines",s:"Your trusted medical store",p:["Medicines from all companies","Home delivery","Discount on every bill"],c:"WhatsApp Us",b:"10% OFF"}},
+ {g:"health",e:"💪",ic:"dumbbell",ur:{k:"فٹنس کلب",t:"آج سے فٹ رہنا شروع کریں",s:"جم، کارڈیو اور ڈائٹ پلان",p:["تجربہ کار ٹرینرز","جدید مشینیں","مرد و خواتین الگ ٹائمنگ"],c:"ابھی جوائن کریں",b:"پہلا مہینہ فری"},
+  en:{k:"Fitness Club",t:"Get Fit Starting Today",s:"Gym, cardio & diet plans",p:["Certified trainers","Modern machines","Separate timings for ladies"],c:"Join Now",b:"1st Month Free"}},
+ {g:"health",e:"💇",ic:"scissors",ur:{k:"بیوٹی سیلون",t:"خوبصورتی آپ کا حق",s:"برائیڈل میک اپ، فیشل اور ہیئر",p:["برائیڈل اور پارٹی میک اپ","فیشل، مینیکیور، پیڈیکیور","ہیئر کٹ اور کلرنگ"],c:"بکنگ کریں",b:"30% آفر"},
+  en:{k:"Beauty Salon",t:"Beauty You Deserve",s:"Bridal makeup, facials & hair",p:["Bridal & party makeup","Facial, manicure, pedicure","Haircut & colouring"],c:"Book Now",b:"30% OFF"}},
+ {g:"event",e:"🌙",ic:"moon",ur:{k:"آپ سب کو",t:"عید مبارک",s:"اللہ آپ کی خوشیاں دوبالا کرے",p:["","",""],c:"عید مبارک",b:"✨"},
+  en:{k:"Wishing You",t:"Eid Mubarak",s:"May Allah bless you with joy",p:["","",""],c:"Eid Mubarak",b:"✨"}},
+ {g:"event",e:"🕌",ic:"moon",ur:{k:"خوش آمدید",t:"رمضان کریم",s:"رحمتوں اور برکتوں کا مہینہ",p:["سحری: 4:30","افطاری: 6:45","دعاؤں میں یاد رکھیں"],c:"رمضان مبارک",b:"1447ھ"},
+  en:{k:"Welcome",t:"Ramadan Kareem",s:"The month of mercy and blessings",p:["Sehri: 4:30","Iftar: 6:45","Remember us in your prayers"],c:"Ramadan Mubarak",b:"1447 AH"}},
+ {g:"event",e:"🇵🇰",ic:"flag",ur:{k:"14 اگست",t:"یوم آزادی مبارک",s:"پاکستان زندہ باد",p:["","",""],c:"جشن آزادی",b:"79 سال"},
+  en:{k:"14th August",t:"Happy Independence Day",s:"Pakistan Zindabad",p:["","",""],c:"Celebrate Freedom",b:"79 Years"}},
+ {g:"event",e:"🎤",ic:"mega",ur:{k:"سیمینار",t:"AI اور مستقبل",s:"ماہرین کے ساتھ خصوصی سیشن",p:["تاریخ: 15 نومبر 2026","وقت: صبح 10 بجے","مقام: مین ہال"],c:"فری رجسٹریشن",b:"لائیو"},
+  en:{k:"Seminar",t:"AI & The Future",s:"A special session with experts",p:["Date: 15 November 2026","Time: 10:00 AM","Venue: Main Hall"],c:"Free Registration",b:"LIVE"}},
+ {g:"event",e:"💍",ic:"heart",ur:{k:"شادی کی تقریب",t:"آپ مدعو ہیں",s:"ہماری خوشیوں میں شریک ہوں",p:["بارات: ہفتہ 7 بجے","ولیمہ: اتوار 1 بجے","مقام: شالیمار مارکی"],c:"تشریف لائیں",b:"♥"},
+  en:{k:"Wedding Ceremony",t:"You Are Invited",s:"Join us in our happiness",p:["Barat: Saturday 7 PM","Walima: Sunday 1 PM","Venue: Shalimar Marquee"],c:"Please Join Us",b:"♥"}},
+ {g:"event",e:"🏏",ic:"trophy",ur:{k:"اسپورٹس",t:"کرکٹ ٹورنامنٹ",s:"نائٹ میچ • ٹیپ بال",p:["پہلا انعام 1 لاکھ","انٹری فیس 5000","آخری تاریخ: 20 تاریخ"],c:"ٹیم رجسٹر کریں",b:"1 لاکھ انعام"},
+  en:{k:"Sports",t:"Cricket Tournament",s:"Night matches • Tape ball",p:["1st prize 100,000","Entry fee 5000","Last date: 20th"],c:"Register Your Team",b:"100K Prize"}},
+ {g:"event",e:"🕋",ic:"kaaba",ur:{k:"ٹریول اینڈ ٹورز",t:"عمرہ پیکج 2026",s:"آرام دہ سفر، بہترین رہائش",p:["حرم کے قریب ہوٹل","ویزہ اور ٹکٹ","زیارات اور ٹرانسپورٹ"],c:"سیٹ بک کریں",b:"15 دن"},
+  en:{k:"Travel & Tours",t:"Umrah Package 2026",s:"Comfortable travel, best stay",p:["Hotels near Haram","Visa & tickets","Ziyarat & transport"],c:"Book Your Seat",b:"15 Days"}},
+ {g:"event",e:"🕌",ic:"moon",ur:{k:"جمعہ کا دن",t:"جمعہ مبارک",s:"اللہ آپ کی تمام دعائیں قبول فرمائے",p:["","",""],c:"آمین",b:"✨"},
+  en:{k:"Blessed Friday",t:"Jumma Mubarak",s:"May Allah accept all your prayers",p:["","",""],c:"Ameen",b:"✨"}},
+ {g:"event",e:"🎉",ic:"sparkle",ur:{k:"خوش آمدید",t:"نیا سال مبارک",s:"نئی امیدیں، نئی کامیابیاں",p:["","",""],c:"2027",b:"🎉"},
+  en:{k:"Welcome",t:"Happy New Year",s:"New hopes, new success",p:["","",""],c:"2027",b:"🎉"}},
+ {g:"social",e:"💡",ic:"quote",ur:{k:"آج کی بات",t:"محنت کبھی رائیگاں نہیں جاتی",s:"کامیابی ان کا مقدر ہے جو ہار نہیں مانتے",p:["","",""],c:"#Motivation",b:"💡"},
+  en:{k:"Thought of the Day",t:"Hard Work Never Goes Waste",s:"Success belongs to those who never give up",p:["","",""],c:"#Motivation",b:"💡"}},
+ {g:"social",e:"🙏",ic:"heart",ur:{k:"شکریہ",t:"10 ہزار فالوورز",s:"آپ کی محبت اور ساتھ کا شکریہ",p:["","",""],c:"ساتھ رہیں",b:"10K"},
+  en:{k:"Thank You",t:"10K Followers",s:"Thanks for your love and support",p:["","",""],c:"Stay Connected",b:"10K"}},
+ {g:"social",e:"⏳",ic:"clock",ur:{k:"انتظار کریں",t:"جلد آ رہا ہے",s:"کچھ نیا اور خاص",p:["","",""],c:"ہمیں فالو کریں",b:"جلد"},
+  en:{k:"Stay Tuned",t:"Coming Soon",s:"Something new and special",p:["","",""],c:"Follow Us",b:"Soon"}},
+ {g:"social",e:"🤝",ic:"hand",ur:{k:"مدد کا ہاتھ",t:"عطیہ کریں، زندگی بچائیں",s:"آپ کا ایک قدم کسی کی امید",p:["غریب بچوں کی تعلیم","مفت علاج","راشن تقسیم"],c:"ابھی عطیہ کریں",b:"زکوٰۃ"},
+  en:{k:"Lend a Hand",t:"Donate, Save Lives",s:"Your one step is someone's hope",p:["Education for poor children","Free treatment","Ration distribution"],c:"Donate Now",b:"Zakat"}},
+ {g:"social",e:"🎂",ic:"cake",ur:{k:"سالگرہ مبارک",t:"ہیپی برتھ ڈے",s:"اللہ آپ کو ڈھیروں خوشیاں دے",p:["","",""],c:"🎈",b:"🎂"},
+  en:{k:"Best Wishes",t:"Happy Birthday",s:"Wishing you lots of happiness",p:["","",""],c:"🎈",b:"🎂"}},
+ {g:"social",e:"🌿",ic:"shield",ur:{k:"عوامی آگاہی",t:"صاف ماحول، صحت مند زندگی",s:"درخت لگائیں، کچرا صحیح جگہ پھینکیں",p:["پانی ضائع نہ کریں","پلاسٹک کم استعمال کریں","ہر گھر ایک پودا"],c:"آئیے مل کر",b:"🌿"},
+  en:{k:"Public Awareness",t:"Clean Environment, Healthy Life",s:"Plant trees, dispose waste properly",p:["Don't waste water","Use less plastic","One plant per home"],c:"Let's Act Together",b:"🌿"}}
+];
+const SIZES=[
+ ["post","Instagram / Facebook Post","انسٹاگرام / فیس بک پوسٹ",1080,1080],["portrait","Instagram Portrait","انسٹاگرام پورٹریٹ",1080,1350],
+ ["story","Story / WhatsApp Status","اسٹوری / واٹس ایپ اسٹیٹس",1080,1920],["fbpost","Facebook Landscape","فیس بک لینڈ اسکیپ",1200,630],
+ ["fbcover","Facebook Cover","فیس بک کور",1640,624],["yt","YouTube Thumbnail","یوٹیوب تھمب نیل",1280,720],
+ ["a4","A4 Poster / Flyer","A4 پوسٹر / فلائر",1240,1754],["a3","A3 Poster","A3 پوسٹر",1754,2480],["a5","A5 Flyer","A5 فلائر",874,1240],
+ ["banner","Panaflex Banner 3:1","پینافلیکس بینر 3:1",2400,800],["rollup","Roll-up Standee","رول اپ اسٹینڈی",800,2000],
+ ["linkedin","LinkedIn Post","لنکڈ اِن پوسٹ",1200,627],["twitter","X / Twitter Post","ایکس / ٹویٹر پوسٹ",1600,900],["pin","Pinterest Pin","پنٹرسٹ پن",1000,1500]
+];
+
+/* ===== پوسٹر اسٹوڈیو: رینڈر + لے آؤٹ ===== */
+const RTLX=/[\u0590-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const mc=document.createElement("canvas").getContext("2d");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>"o"+Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const r2=v=>Math.round(v*100)/100;
+function hex2rgb(h){h=(h||"#000").replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h.slice(0,6),16)||0;return[n>>16&255,n>>8&255,n&255]}
+function mix(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function isDark(h){const[r,g,b]=hex2rgb(h);return(r*299+g*587+b*114)/1000<140}
+let CURPAL=PALS[0];
+/* "@a" جیسے رنگ تھیم سے آتے ہیں، اس لیے رنگ تھیم بدلنے سے پورا ڈیزائن بدل جاتا ہے */
+function col(v,P){P=P||CURPAL;if(!v||v==="none")return"none";if(v[0]!=="@")return v;const k=v.slice(1);
+ switch(k){case"a":return P.a;case"b":return P.b;case"d":return P.d;case"l":return P.l;case"w":return"#ffffff";case"k":return"#111827";
+  case"ad":return mix(P.a,"#000000",.35);case"al":return mix(P.a,"#ffffff",.82);case"bd":return mix(P.b,"#000000",.3);case"bl":return mix(P.b,"#ffffff",.8);
+  case"dl":return mix(P.d,"#ffffff",.15);case"ta":return isDark(P.a)?"#ffffff":"#111827";case"tb":return isDark(P.b)?"#ffffff":"#111827";
+  case"td":return"#ffffff";case"tl":return P.d;default:return P[k]||"#000"}}
+
+/* ---------- ٹیکسٹ ناپنا ---------- */
+const isNast=f=>/Nastaliq|Gulzar/.test(f||"");
+function fstr(o,size){return`${o.it?"italic ":""}${o.wt||400} ${size||o.size}px '${o.f||"Poppins"}','Noto Naskh Arabic',sans-serif`}
+function measure(s,o,size){mc.font=fstr(o,size);let w=mc.measureText(s).width;if(o.ls)w+=o.ls*(size||o.size)/o.size*[...s].length;return w}
+const lhOf=o=>o.size*(o.lh||(isNast(o.f)?1.85:1.22));
+const padOf=o=>o.bg&&o.bg!=="none"?o.size*(o.pad==null?.35:o.pad):0;
+function txtOf(o){const s=String(o.text==null?"":o.text);return o.up?s.toUpperCase():s}
+function wrapT(o,size){size=size||o.size;const W=o.w-2*padOf(Object.assign({},o,{size}))-1,out=[];
+ txtOf(o).split("\n").forEach(par=>{const ws=par.split(" ");let line="";ws.forEach(w=>{const ts=line?line+" "+w:w;if(line&&measure(ts,o,size)>W){out.push(line);line=w}else line=ts});out.push(line)});return out}
+function textH(o){const L=wrapT(o);return L.length*lhOf(o)+2*padOf(o)}
+function fitSize(o,maxH,maxS,minS){let s=maxS||o.size;minS=minS||8;
+ for(let i=0;i<60&&s>minS;i++){const t=Object.assign({},o,{size:s}),L=wrapT(t,s),W=t.w-2*padOf(t)-1;
+  const wide=txtOf(t).split(/\s|\n/).some(w=>measure(w,t,s)>W);if(!wide&&L.length*lhOf(t)+2*padOf(t)<=maxH)break;s*=.94}
+ return Math.max(minS,Math.round(s))}
+
+/* ---------- شکلیں (100×100 اکائی میں) ---------- */
+function polyPts(n,inner,rot){const p=[];const N=inner?n*2:n;for(let i=0;i<N;i++){const a=(rot||-90)*Math.PI/180+i*2*Math.PI/N,r=inner&&i%2?inner:1;p.push([50+50*r*Math.cos(a),50+50*r*Math.sin(a)])}
+ const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ return"M"+p.map(q=>r2((q[0]-x0)*100/(x1-x0))+" "+r2((q[1]-y0)*100/(y1-y0))).join("L")+"Z"}
+const SP={
+ tri:"M50 0L100 100H0Z",diamond:"M50 0L100 50L50 100L0 50Z",pent:polyPts(5),hex:polyPts(6,0,0),star:polyPts(5,.45),star4:polyPts(4,.32),burst:polyPts(16,.78),
+ heart:"M50 96C20 74 0 56 0 30 0 13 13 0 29 0c9 0 16 4 21 11C55 4 62 0 71 0c16 0 29 13 29 30 0 26-20 44-50 66z",
+ arrowR:"M0 32H62V5L100 50 62 95V68H0Z",chev:"M0 0H62L100 50 62 100H0L38 50Z",
+ ribbon:"M0 0H100L88 50 100 100H0L12 50Z",banner:"M8 0H92V100H8L0 88V12ZM92 0L100 12V88L92 100Z",
+ bubble:"M10 0H90A10 10 0 0 1 100 10V68A10 10 0 0 1 90 78H40L18 100 24 78H10A10 10 0 0 1 0 68V10A10 10 0 0 1 10 0Z",
+ wave:"M0 30C17 10 33 10 50 30S83 50 100 30V100H0Z",
+ blob1:"M83 15C97 29 101 52 92 70S62 99 41 98 5 85 2 63 10 22 27 10 69 1 83 15Z",
+ blob2:"M76 8C92 16 99 38 96 58S78 95 56 99 13 92 4 71 4 30 20 15 60 0 76 8Z",
+ arch:"M0 100V50A50 50 0 0 1 100 50V100Z",cross:"M35 0H65V35H100V65H65V100H35V65H0V35H35Z",para:"M25 0H100L75 100H0Z",
+ halfc:"M50 0A50 50 0 0 1 50 100Z",corner:"M0 0H22V78H100V100H0Z",
+ ring:"M50 0A50 50 0 1 1 49.99 0ZM50 14A36 36 0 1 0 50.01 14Z",frame:"M0 0H100V100H0ZM7 7V93H93V7Z"
+};
+function shapeD(sh,w,h,r){ /* اصل سائز میں path */
+ if(sh==="rect"||sh==="round"){const rr=sh==="round"?Math.min(w,h)*.18:Math.min(r||0,Math.min(w,h)/2);
+  return rr?`M${rr} 0H${w-rr}A${rr} ${rr} 0 0 1 ${w} ${rr}V${h-rr}A${rr} ${rr} 0 0 1 ${w-rr} ${h}H${rr}A${rr} ${rr} 0 0 1 0 ${h-rr}V${rr}A${rr} ${rr} 0 0 1 ${rr} 0Z`:`M0 0H${w}V${h}H0Z`}
+ if(sh==="circle"||sh==="ellipse"){const rx=w/2,ry=h/2;return`M${rx} 0A${rx} ${ry} 0 1 1 ${rx-.01} 0Z`}
+ const d=SP[sh]||SP.tri;const sx=w/100,sy=h/100;
+ return d.replace(/([MLHVACSZ])([^MLHVACSZ]*)/gi,(m,c,a)=>{const n=a.trim()?a.trim().split(/[\s,]+/).map(Number):[];let o=[];const C=c.toUpperCase();
+  if(C==="H")o=n.map(v=>r2(v*sx));else if(C==="V")o=n.map(v=>r2(v*sy));
+  else if(C==="A"){for(let i=0;i<n.length;i+=7)o.push(r2(n[i]*sx),r2(n[i+1]*sy),n[i+2],n[i+3],n[i+4],r2(n[i+5]*sx),r2(n[i+6]*sy))}
+  else o=n.map((v,i)=>r2(i%2?v*sy:v*sx));return c+o.join(" ")})}
+
+/* ---------- گریڈینٹ / فلٹر ---------- */
+function gradDef(id,cs,ang,ops,P){const a=((ang==null?135:ang)-90)*Math.PI/180,x=Math.cos(a)/2,y=Math.sin(a)/2;
+ return`<linearGradient id="${id}" x1="${r2(.5-x)}" y1="${r2(.5-y)}" x2="${r2(.5+x)}" y2="${r2(.5+y)}">${cs.map((c,i)=>`<stop offset="${cs.length<2?0:i/(cs.length-1)}" stop-color="${col(c,P)}" stop-opacity="${ops?ops[i]:1}"/>`).join("")}</linearGradient>`}
+function fxDef(o,P){const f=[];
+ if(o.shd)f.push(`<feDropShadow dx="${o.shd.x||0}" dy="${o.shd.y==null?6:o.shd.y}" stdDeviation="${o.shd.b==null?8:o.shd.b}" flood-color="${col(o.shd.c||"#000",P)}" flood-opacity="${o.shd.o==null?.35:o.shd.o}"/>`);
+ if(o.glow)f.push(`<feDropShadow dx="0" dy="0" stdDeviation="${(o.size||40)*.12}" flood-color="${col(o.glow,P)}" flood-opacity="1"/><feDropShadow dx="0" dy="0" stdDeviation="${(o.size||40)*.3}" flood-color="${col(o.glow,P)}" flood-opacity=".8"/>`);
+ if(o.hs)f.push(`<feDropShadow dx="${(o.size||40)*.07}" dy="${(o.size||40)*.07}" stdDeviation="0" flood-color="${col(o.hs,P)}" flood-opacity="1"/>`);
+ return f.length?`<filter id="f_${o.id}" x="-30%" y="-30%" width="160%" height="160%">${f.join("")}</filter>`:""}
+
+/* ---------- ہر عنصر کا SVG ---------- */
+function rText(o,P,defs){
+ const L=wrapT(o),lh=lhOf(o),pad=padOf(o),rtl=RTLX.test(o.text||"");o.h=Math.max(10,L.length*lh+2*pad);
+ let fill=col(o.col,P);if(o.grad){defs.push(gradDef("g_"+o.id,o.grad,o.gang==null?90:o.gang,null,P));fill=`url(#g_${o.id})`}
+ const al=o.al||"center",anc=al==="center"?"middle":(al==="left")!==rtl?"start":"end";
+ const X=al==="center"?o.w/2:al==="left"?pad:o.w-pad;let bgs="",s="";
+ L.forEach((ln,i)=>{const y=pad+i*lh+lh/2;
+  if(o.bg&&o.bg!=="none"&&ln.trim()){const lw=measure(ln,o)+2*pad,bx=al==="center"?(o.w-lw)/2:al==="left"?0:o.w-lw,rr=o.size*(o.bgr==null?.25:o.bgr);
+   bgs+=`<rect x="${r2(bx)}" y="${r2(y-lh/2-pad*.55)}" width="${r2(lw)}" height="${r2(lh+pad*1.1)}" rx="${r2(rr)}" fill="${o.bgo?"none":col(o.bg,P)}" ${o.bgo?`stroke="${col(o.bg,P)}" stroke-width="${r2(o.size*.08)}"`:""}/>`}
+  s+=`<text x="${r2(X)}" y="${r2(y)}">${esc(ln)}</text>`});
+ const st=o.stroke&&o.stroke!=="none"?`stroke="${col(o.stroke,P)}" stroke-width="${o.sw||2}" paint-order="stroke" stroke-linejoin="round"`:"";
+ return bgs+`<g font-family="'${esc(o.f||"Poppins")}','Noto Naskh Arabic',sans-serif" font-size="${o.size}" font-weight="${o.wt||400}" ${o.it?'font-style="italic"':""} fill="${fill}" text-anchor="${anc}" dominant-baseline="central" ${o.ls?`letter-spacing="${o.ls}"`:""} ${rtl?'direction="rtl"':""} ${o.ul?'text-decoration="underline"':""} ${st}>${s}</g>`}
+function rShape(o,P,defs){
+ let fill=col(o.fill,P);if(o.grad){defs.push(gradDef("g_"+o.id,o.grad,o.gang,o.gop,P));fill=`url(#g_${o.id})`}
+ const st=o.stroke&&o.stroke!=="none"?`stroke="${col(o.stroke,P)}" stroke-width="${o.sw||2}"`:"";
+ if(o.sh2==="line"||o.sh2==="dash"||o.sh==="line"||o.sh==="dash"){return`<line x1="0" y1="${o.h/2}" x2="${o.w}" y2="${o.h/2}" stroke="${col(o.stroke&&o.stroke!=="none"?o.stroke:o.fill,P)}" stroke-width="${o.sw||Math.max(2,o.h)}" stroke-linecap="round" ${o.sh==="dash"?`stroke-dasharray="${(o.sw||o.h)*2.5} ${(o.sw||o.h)*2}"`:""}/>`}
+ if(o.sh==="dots"){let s="";const n=o.n||6,m=Math.max(1,Math.round(n*o.h/o.w)),r=Math.min(o.w/n,o.h/m)*.18;for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=`<circle cx="${r2((i+.5)*o.w/n)}" cy="${r2((j+.5)*o.h/m)}" r="${r2(r)}"/>`;return`<g fill="${fill}">${s}</g>`}
+ return`<path d="${shapeD(o.sh,o.w,o.h,o.r)}" fill="${fill}" fill-rule="evenodd" ${st}/>`}
+function rImg(o,P,defs,ed){
+ const d=shapeD(o.mask||"rect",o.w,o.h,o.r);defs.push(`<clipPath id="c_${o.id}"><path d="${d}"/></clipPath>`);let inner;
+ if(o.src){const fl=o.flt?`filter="url(#fi_${o.id})"`:"";if(o.flt)defs.push(`<filter id="fi_${o.id}"><feColorMatrix type="saturate" values="${o.flt.sat==null?1:o.flt.sat}"/><feComponentTransfer><feFuncR type="linear" slope="${o.flt.br||1}"/><feFuncG type="linear" slope="${o.flt.br||1}"/><feFuncB type="linear" slope="${o.flt.br||1}"/></feComponentTransfer></filter>`);
+  inner=`<image href="${o.src}" x="0" y="0" width="${o.w}" height="${o.h}" preserveAspectRatio="xMidYMid ${o.fit==="contain"?"meet":"slice"}" ${fl}/>`}
+ else{defs.push(gradDef("pg_"+o.id,[o.c1||"@a",o.c2||"@b"],135,null,P));const m=Math.min(o.w,o.h);
+  inner=`<rect width="${o.w}" height="${o.h}" fill="url(#pg_${o.id})"/><text x="${o.w/2}" y="${o.h/2}" font-size="${r2(m*.42)}" text-anchor="middle" dominant-baseline="central">${esc(o.e||"📷")}</text>`+
+  (ed?`<rect x="${o.w/2-m*.3}" y="${o.h-m*.2}" width="${m*.6}" height="${m*.12}" rx="${m*.06}" fill="rgba(0,0,0,.45)"/><text x="${o.w/2}" y="${o.h-m*.14}" font-size="${r2(m*.055)}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Poppins,'Noto Naskh Arabic'">📷 ${typeof t==="function"?esc(t("putPhoto")):"Photo"}</text>`:"")}
+ const st=o.stroke&&o.stroke!=="none"?`<path d="${d}" fill="none" stroke="${col(o.stroke,P)}" stroke-width="${o.sw||6}"/>`:"";
+ return`<g clip-path="url(#c_${o.id})">${inner}</g>${st}`}
+function rIcon(o,P){const s=Math.min(o.w,o.h);let bg="";
+ if(o.bgc&&o.bgc!=="none")bg=`<circle cx="${o.w/2}" cy="${o.h/2}" r="${s/2}" fill="${col(o.bgc,P)}"/>`;const k=o.bgc&&o.bgc!=="none"?.55:1,sz=s*k;
+ return bg+`<g transform="translate(${r2((o.w-sz)/2)} ${r2((o.h-sz)/2)}) scale(${r2(sz/24)})"><path d="${ICONS[o.ic]||ICONS.star}" fill="${o.solid?col(o.col,P):"none"}" stroke="${col(o.col,P)}" stroke-width="${o.iw||2}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function rEmoji(o){return`<text x="${o.w/2}" y="${o.h/2}" font-size="${r2(Math.min(o.w,o.h)*.82)}" text-anchor="middle" dominant-baseline="central">${esc(o.ch)}</text>`}
+function rObj(o,P,defs,ed){if(o.hid)return"";let inner="";
+ if(o.k==="text")inner=rText(o,P,defs);else if(o.k==="shape")inner=rShape(o,P,defs);else if(o.k==="img")inner=rImg(o,P,defs,ed);else if(o.k==="icon")inner=rIcon(o,P);else if(o.k==="emoji")inner=rEmoji(o);
+ const fx=fxDef(o,P);if(fx)defs.push(fx);
+ const tr=`translate(${r2(o.x)} ${r2(o.y)})`+(o.rot?` rotate(${r2(o.rot)} ${r2(o.w/2)} ${r2(o.h/2)})`:"")+(o.fx?` translate(${r2(o.w)} 0) scale(-1 1)`:"")+(o.fy?` translate(0 ${r2(o.h)}) scale(1 -1)`:"");
+ return`<g data-id="${o.id}" transform="${tr}" opacity="${o.op==null?1:o.op}" ${fx?`filter="url(#f_${o.id})"`:""}>${inner}</g>`}
+const PATS={dots:(c,s)=>`<circle cx="${s/2}" cy="${s/2}" r="${s*.09}" fill="${c}"/>`,grid:(c,s)=>`<path d="M${s} 0H0V${s}" fill="none" stroke="${c}" stroke-width="${s*.03}"/>`,
+ diag:(c,s)=>`<path d="M0 ${s}L${s} 0M-${s/4} ${s/4}L${s/4} -${s/4}M${s*.75} ${s*1.25}L${s*1.25} ${s*.75}" stroke="${c}" stroke-width="${s*.06}"/>`,
+ cross:(c,s)=>`<path d="M${s/2} ${s*.35}V${s*.65}M${s*.35} ${s/2}H${s*.65}" stroke="${c}" stroke-width="${s*.05}"/>`,
+ circles:(c,s)=>`<circle cx="${s/2}" cy="${s/2}" r="${s*.32}" fill="none" stroke="${c}" stroke-width="${s*.04}"/>`,
+ zigzag:(c,s)=>`<path d="M0 ${s*.6}L${s/4} ${s*.4}L${s/2} ${s*.6}L${s*.75} ${s*.4}L${s} ${s*.6}" fill="none" stroke="${c}" stroke-width="${s*.05}"/>`,
+ waves:(c,s)=>`<path d="M0 ${s/2}Q${s/4} ${s*.25} ${s/2} ${s/2}T${s} ${s/2}" fill="none" stroke="${c}" stroke-width="${s*.05}"/>`,
+ tri:(c,s)=>`<path d="M${s/2} ${s*.3}L${s*.7} ${s*.65}H${s*.3}Z" fill="${c}"/>`};
+function svgString(doc,ed){
+ const P=PALS[doc.pal||0]||PALS[0];CURPAL=P;const W=doc.w,H=doc.h,defs=[],b=doc.bg||{};let bg;
+ if(b.t==="lin"||b.t==="rad"){if(b.t==="lin")defs.push(gradDef("bgG",[b.c1,b.c2],b.ang==null?135:b.ang,null,P));else defs.push(`<radialGradient id="bgG" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="${col(b.c1,P)}"/><stop offset="1" stop-color="${col(b.c2,P)}"/></radialGradient>`);bg=`<rect width="${W}" height="${H}" fill="url(#bgG)"/>`}
+ else bg=`<rect width="${W}" height="${H}" fill="${col(b.c1||"#ffffff",P)}"/>`;
+ if(b.img)bg+=`<image href="${b.img}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" opacity="${b.imgO==null?1:b.imgO}"/>`;
+ if(b.ov&&b.ov!=="none")bg+=`<rect width="${W}" height="${H}" fill="${col(b.ov,P)}" opacity="${b.ovO==null?.4:b.ovO}"/>`;
+ if(b.pat&&PATS[b.pat]){const s=Math.round(Math.min(W,H)/(b.patS||22));defs.push(`<pattern id="bgP" width="${s}" height="${s}" patternUnits="userSpaceOnUse">${PATS[b.pat](col(b.patC||"@w",P),s)}</pattern>`);bg+=`<rect width="${W}" height="${H}" fill="url(#bgP)" opacity="${b.patO==null?.15:b.patO}"/>`}
+ const body=(doc.objs||[]).map(o=>rObj(o,P,defs,ed)).join("");
+ /* ہر SVG کی id الگ تاکہ ایک صفحے پر کئی ڈیزائن آپس میں نہ ٹکرائیں */
+ const pre="v"+(++SVGN).toString(36)+"_",inner=(`<defs>${defs.join("")}</defs>${bg}${body}`).replace(/ id="/g,` id="${pre}`).replace(/url\(#/g,`url(#${pre}`);
+ return`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}${ed?'<g id="selG"></g>':""}</svg>`}
+let SVGN=0;
+
+/* ---------- ٹیمپلیٹ بنانے والے مددگار ---------- */
+let BRAND={};try{BRAND=JSON.parse(localStorage.getItem("cc_poster_brand")||"{}")||{}}catch(e){}
+function contentOf(ti,lg){const tp=TOPICS[ti],c=clone(tp[lg]||tp.en);c.e=tp.e;c.ic=tp.ic;
+ c.name=BRAND.name||(lg==="ur"?"کمپیوٹر سینٹر":"Computer Center");c.phone=BRAND.phone||"0300-1234567";c.web=BRAND.web||"www.yourwebsite.com";c.addr=BRAND.addr||(lg==="ur"?"مین بازار، آپ کا شہر":"Main Bazar, Your City");c.logo=BRAND.logo||"";return c}
+const FPAIR={ur:[["Lalezar","Noto Naskh Arabic"],["Noto Nastaliq Urdu","Noto Naskh Arabic"],["Gulzar","Noto Naskh Arabic"],["Reem Kufi","Noto Naskh Arabic"],["Lalezar","Noto Naskh Arabic"],["Rakkas","Noto Naskh Arabic"]],
+ en:[["Anton","Poppins"],["Montserrat","Poppins"],["Bebas Neue","Montserrat"],["Playfair Display","Raleway"],["Archivo Black","Poppins"],["Oswald","Montserrat"]]};
+function T_(text,x,y,w,maxH,o){o=o||{};const t={id:uid(),k:"text",text,x,y,w,h:10,f:o.f||"Poppins",wt:o.wt||400,col:o.col||"@d",al:o.al||"center",size:10};
+ ["it","up","ls","lh","bg","pad","bgr","bgo","stroke","sw","grad","gang","shd","glow","hs","op","tag","rot"].forEach(k=>{if(o[k]!=null)t[k]=o[k]});
+ t.size=fitSize(t,maxH,o.max||Math.round(maxH),o.min||8);t.h=textH(t);return t}
+const S_=(sh,x,y,w,h,fill,o)=>Object.assign({id:uid(),k:"shape",sh,x,y,w,h,fill},o||{});
+const I_=(x,y,w,h,mask,C,o)=>Object.assign({id:uid(),k:"img",x,y,w,h,mask,e:C.e,c1:"@a",c2:"@b",src:""},o||{});
+const IC_=(ic,x,y,s,c,o)=>Object.assign({id:uid(),k:"icon",ic,x,y,w:s,h:s,col:c},o||{});
+const E_=(ch,x,y,s,o)=>Object.assign({id:uid(),k:"emoji",ch,x,y,w:s,h:s},o||{});
+/* متن کا بلاک: کِکر، ہیڈنگ، سب ہیڈنگ، نکات، بٹن — زون میں فٹ ہو کر درمیان میں آتا ہے */
+function block(z,C,F,S){const out=[],al=S.al||"center",pts=(C.p||[]).filter(Boolean),gap=z.h*.03;
+ const parts=[["k",.085],["t",S.tH||.34],["s",.12]];if(pts.length&&S.pts!=="none")parts.push(["p",.27]);if(S.cta!=="none")parts.push(["c",.1]);
+ const tot=parts.reduce((a,b)=>a+b[1],0),avail=z.h-gap*(parts.length-1);let items=[];
+ parts.forEach(([k,f])=>{const h=avail*f/tot;
+  if(k==="k"&&C.k)items.push([T_(C.k,z.x,0,z.w,h,{f:F[1],wt:700,col:S.kc||"@a",al,bg:S.kick==="pill"?(S.kb||"@a"):null,up:S.up,ls:S.kls,max:Math.min(h,z.w*.06),tag:"k"})]);
+  if(k==="t")items.push([T_(C.t,z.x,0,z.w,h,Object.assign({f:F[0],wt:700,col:S.tc||"@d",al,up:S.up&&!RTLX.test(C.t),max:S.tMax||z.w*.2,tag:"t"},S.tx||{}))]);
+  if(k==="s"&&C.s)items.push([T_(C.s,z.x,0,z.w,h,{f:F[1],wt:400,col:S.sc||S.tc||"@d",al,max:Math.min(h*.8,z.w*.05),op:.92,tag:"s"})]);
+  if(k==="p"){const ph=h/pts.length,g=[];const fs=Math.min(ph*.62,z.w*(z.h>z.w*1.1?.058:.045));let wMax=0;
+   pts.forEach(p=>{wMax=Math.max(wMax,measure(p,{f:F[1],wt:600,size:fs}))});
+   const iw=fs*1.25,lw=Math.min(z.w-iw*1.4,wMax+fs*.6),bx=al==="center"?z.x+(z.w-lw-iw*1.4)/2:al==="left"?z.x:z.x+z.w-lw-iw*1.4;
+   pts.forEach((p,i)=>{const y=i*ph,tt=T_(p,bx+iw*1.4,y,lw,ph*.9,{f:F[1],wt:600,col:S.pc||S.tc||"@d",al:"left",max:fs,tag:"p"+i});tt.y=y+(ph-tt.h)/2;
+    const ic=S.pts==="num"?T_(String(i+1),bx,y+(ph-iw)/2,iw,iw,{f:F[0],wt:700,col:S.pic||"@w",bg:S.pib||"@a",pad:.25,max:iw*.55}):IC_(S.pts==="dot"?"star":"check",bx,y+(ph-iw)/2,iw,S.pic||"@w",{bgc:S.pib||"@a",iw:3});
+    if(S.pts==="num"){ic.y=y+(ph-ic.h)/2}g.push(tt,ic)});items.push(g)}
+  if(k==="c"&&C.c)items.push([T_(C.c,z.x,0,z.w,h,{f:F[1],wt:700,col:S.cc||"@w",al,bg:S.cb||"@a",bgo:S.cta==="outline",pad:.55,bgr:S.cr==null?1:S.cr,max:Math.min(h*.55,z.w*.05),tag:"c"})])});
+ const hOf=g=>{let a=Infinity,b=-Infinity;g.forEach(o=>{a=Math.min(a,o.y);b=Math.max(b,o.y+o.h)});return[a,b]};
+ let used=items.reduce((s,g)=>{const[a,b]=hOf(g);return s+(b-a)},0)+gap*(items.length-1);
+ let y=z.y+(S.v==="top"?0:S.v==="bottom"?z.h-used:(z.h-used)/2);
+ items.forEach(g=>{const[a,b]=hOf(g);g.forEach(o=>{o.y=o.y-a+y});y+=b-a+gap;out.push(...g)});return out}
+function contacts(x,y,w,h,C,F,c,ic){const items=[["phone",C.phone],["globe",C.web],["pin",C.addr]],n=items.length,cw=w/n,o=[];
+ items.forEach(([k,v],i)=>{const s=h*.55,t=T_(v,0,0,cw-s*1.5,h*.8,{f:F[1],wt:600,col:c,al:"left",max:h*.36,tag:k==="phone"?"phone":k==="globe"?"web":"addr"});
+  const tw=Math.min(cw-s*1.5,measure(t.text,t)+4);t.w=tw+2;const gx=x+i*cw+(cw-s*1.3-tw)/2;o.push(IC_(k,gx,y+(h-s)/2,s,ic||c,{iw:2.4}));t.x=gx+s*1.3;t.y=y+(h-t.h)/2;o.push(t)});return o}
+function logoObj(x,y,s,C){return C.logo?I_(x,y,s,s,"circle",C,{src:C.logo,tag:"logo"}):IC_(C.ic,x,y,s,"@w",{bgc:"@a",iw:2.2,tag:"logo"})}
+
+/* ---------- 12 لے آؤٹ ---------- */
+const LAYOUTS=[
+ ["split","Split Photo","تصویر + ٹیکسٹ"],["diag","Diagonal","ترچھا"],["hero","Circle Hero","گول ہیرو"],["grad","Gradient Bold","گریڈینٹ بولڈ"],
+ ["frame","Minimal Frame","سادہ فریم"],["corp","Corporate","کارپوریٹ"],["neon","Neon Tech","نیون ٹیک"],["sale","Sale Burst","سیل بیج"],
+ ["wave","Waves","لہریں"],["mag","Magazine","میگزین"],["blob","Blob Modern","ماڈرن بلاب"],["card","Info Card","انفو کارڈ"]];
+function buildLayout(li,ti,pi,W,H,lg){
+ const C=contentOf(ti,lg),m=Math.min(W,H),land=W/H>1.3,tall=H/W>1.45,F=FPAIR[lg==="ur"?"ur":"en"][(ti+li)%6],o=[];let bg={t:"solid",c1:"@l"};const p=m*.06;
+ const bar=(h,fill,tc)=>{o.push(S_("rect",0,H-h,W,h,fill));o.push(...contacts(p,H-h,W-2*p,h,C,F,tc||"@w"))};
+ const cb=land?H*.11:H*(tall?.06:.085);
+ switch(LAYOUTS[li][0]){
+ case"split":{bg={t:"solid",c1:"@l"};
+  if(land){o.push(I_(W*.55,0,W*.45,H-cb,"rect",C));o.push(S_("para",W*.5,0,W*.12,H-cb,"@a"));o.push(...block({x:p,y:p,w:W*.48-p,h:H-cb-2*p},C,F,{al:"left",kick:"pill",kc:"@w",tc:"@d",pts:"check",cb:"@b",cc:"@tb"}))}
+  else{const ih=H*(tall?.36:.4);o.push(I_(0,0,W,ih,"rect",C));o.push(S_("wave",0,ih-m*.12,W,m*.14,"@l"));o.push(...block({x:p,y:ih+p*.2,w:W-2*p,h:H-ih-cb-p*1.2},C,F,{kick:"pill",kc:"@w",tc:"@d",pts:"check",cb:"@a"}))}
+  o.push(E_(C.e,land?W*.5-m*.09:W-p-m*.16,land?p:p,m*.16,{op:.95}));bar(cb,"@d");break}
+ case"diag":{bg={t:"solid",c1:"@d"};o.push(S_("dots",W*.02,H*.03,m*.3,m*.18,"@b",{op:.5,n:8}));
+  if(land){o.push(S_("para",W*.42,0,W*.7,H,"@a"));const s=H*.62;o.push(I_(W*.62,H*.12,s,s,"circle",C,{stroke:"@b",sw:m*.02}));o.push(...block({x:p,y:p,w:W*.45-p,h:H-cb-2*p},C,F,{al:"left",kick:"plain",kc:"@b",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@b",cc:"@tb",up:1}))}
+  else{o.push(S_("para",-W*.2,H*.02,W*1.4,H*.3,"@a",{rot:-8}));const s=m*.5;o.push(I_(W-s-p,H*.06,s,s,"circle",C,{stroke:"@b",sw:m*.018}));o.push(...block({x:p,y:H*.36,w:W-2*p,h:H*.64-cb-p},C,F,{al:"left",kick:"plain",kc:"@b",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@b",cc:"@tb",up:1}))}
+  o.push(logoObj(p,p*.6,m*.1,C));bar(cb,"@a");break}
+ case"hero":{bg={t:"rad",c1:"@a",c2:"@ad",pat:"dots",patC:"@w",patO:.12};
+  if(land){const s=H*.72;o.push(S_("ring",W*.62-s*.06,H*.1-s*.06,s*1.12,s*1.12,"@b",{op:.6}));o.push(I_(W*.62,H*.1,s,s,"circle",C));o.push(S_("burst",W*.58,H*.06,m*.26,m*.26,"@b",{rot:12}));o.push(T_(C.b,W*.58+m*.04,H*.06+m*.08,m*.18,m*.1,{f:F[0],wt:700,col:"@tb",tag:"b"}));
+   o.push(...block({x:p,y:p,w:W*.55-p,h:H-cb-2*p},C,F,{al:"left",kick:"pill",kb:"@w",kc:"@a",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@w",cc:"@a"}))}
+  else{const s=m*(tall?.62:.5);const cx=(W-s)/2,cy=H*(tall?.08:.06);o.push(S_("ring",cx-s*.06,cy-s*.06,s*1.12,s*1.12,"@b",{op:.6}));o.push(I_(cx,cy,s,s,"circle",C));const bs=m*.24;o.push(S_("burst",cx+s-bs*.6,cy,bs,bs,"@b",{rot:12}));o.push(T_(C.b,cx+s-bs*.6+bs*.15,cy+bs*.3,bs*.7,bs*.4,{f:F[0],wt:700,col:"@tb",tag:"b"}));
+   o.push(...block({x:p,y:cy+s*1.1,w:W-2*p,h:H-(cy+s*1.1)-cb-p*.4},C,F,{kick:"pill",kb:"@w",kc:"@a",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@w",cc:"@a"}))}
+  bar(cb,"@d");break}
+ case"grad":{bg={t:"lin",c1:"@a",c2:"@b",ang:145};o.push(S_("circle",-m*.2,-m*.2,m*.6,m*.6,"@w",{op:.1}));o.push(S_("circle",W-m*.3,H-m*.45,m*.55,m*.55,"@w",{op:.1}));
+  o.push(E_(C.e,W-m*.42,m*.04,m*.38,{op:.25,rot:-12}));o.push(logoObj(p,p,m*.1,C));
+  o.push(...block({x:p,y:p*1.8+m*.08,w:W-2*p,h:H-cb-p*2.6-m*.08},C,F,{kick:"line",kc:"@w",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@w",pic:"@a",cb:"@w",cc:"@a",tH:.42,tx:{shd:{x:0,y:6,b:10,o:.35}}}));
+  o.push(S_("rect",0,H-cb,W,cb,"@d",{op:.35}));o.push(...contacts(p,H-cb,W-2*p,cb,C,F,"@w"));break}
+ case"frame":{bg={t:"solid",c1:"@l"};o.push(S_("frame",m*.03,m*.03,W-m*.06,H-m*.06,"@a",{op:.9}));o.push(S_("corner",m*.012,m*.012,m*.09,m*.09,"@b",{rot:90}));o.push(S_("corner",W-m*.102,H-m*.102,m*.09,m*.09,"@b",{rot:-90}));
+  if(land){o.push(I_(W*.6,H*.12,W*.32,H*.76,"arch",C));o.push(...block({x:p*1.5,y:p*1.5,w:W*.52-p*1.5,h:H-p*3-cb},C,F,{al:"left",kick:"plain",kc:"@a",tc:"@d",kls:4,pts:"dot",pib:"@a",cta:"outline",cb:"@a",cc:"@a",tx:{f:lg==="ur"?"Noto Nastaliq Urdu":"Playfair Display"}}))}
+  else{const iw=W*.56,ih=H*(tall?.3:.34);o.push(I_((W-iw)/2,p*1.4,iw,ih,"arch",C));o.push(...block({x:p*1.5,y:p*1.4+ih+p*.4,w:W-p*3,h:H-ih-p*3.2-cb},C,F,{kick:"plain",kc:"@a",tc:"@d",kls:4,pts:"dot",pib:"@a",cta:"outline",cb:"@a",cc:"@a",tx:{f:lg==="ur"?"Noto Nastaliq Urdu":"Playfair Display"}}))}
+  o.push(...contacts(p*1.5,H-cb-m*.045,W-p*3,cb,C,F,"@d","@a"));break}
+ case"corp":{bg={t:"solid",c1:"#ffffff"};const hh=land?H*.15:H*(tall?.08:.11);o.push(S_("rect",0,0,W,hh,"@a"));o.push(S_("rect",0,hh,W,m*.012,"@b"));
+  o.push(logoObj(p,hh*.15,hh*.7,C));const nt=T_(C.name,p+hh*.85,0,W*.6,hh*.5,{f:F[1],wt:700,col:"@w",al:"left",tag:"name"});nt.y=(hh-nt.h)/2;o.push(nt);
+  if(land){o.push(I_(W*.56,hh+p,W*.44-p,H-hh-cb-2*p,"round",C));o.push(...block({x:p,y:hh+p*.6,w:W*.52-p,h:H-hh-cb-p*1.2},C,F,{al:"left",kick:"plain",kc:"@a",tc:"@d",pts:"num",cb:"@a"}))}
+  else{const ih=H*(tall?.28:.3);o.push(I_(p,hh+p,W-2*p,ih,"round",C));o.push(...block({x:p,y:hh+ih+p*1.4,w:W-2*p,h:H-hh-ih-cb-p*1.8},C,F,{kick:"plain",kc:"@a",tc:"@d",pts:"num",cb:"@a"}))}
+  bar(cb,"@d");break}
+ case"neon":{bg={t:"rad",c1:"@dl",c2:"@d",pat:"grid",patC:"@a",patO:.18,patS:14};o.push(S_("ring",W-m*.42,-m*.12,m*.55,m*.55,"@a",{op:.45,glow:"@a",size:40}));o.push(S_("ring",-m*.15,H-m*.38,m*.45,m*.45,"@b",{op:.4}));
+  const is=m*.2;o.push(IC_(C.ic,land?W*.74:(W-is)/2,land?H*.2:p*1.2,land?H*.5:is,"@a",{glow:"@a",size:60,iw:1.6}));
+  const z=land?{x:p,y:p,w:W*.6-p,h:H-cb-2*p}:{x:p,y:p*1.4+is+p*.3,w:W-2*p,h:H-is-cb-p*2.6};
+  o.push(...block(z,C,F,{al:land?"left":"center",kick:"plain",kc:"@b",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@a",pic:"@d",cta:"outline",cb:"@a",cc:"@a",up:1,tx:{grad:["@a","@b"],gang:90,glow:"@a"}}));
+  o.push(S_("line",p,H-cb,W-2*p,2,"@a",{op:.6}));o.push(...contacts(p,H-cb,W-2*p,cb,C,F,"@w","@a"));break}
+ case"sale":{bg={t:"solid",c1:"@a",pat:"diag",patC:"@w",patO:.08};const bs=land?H*.6:m*.46;
+  const bx=land?W*.68:W-bs-p*.4,by=land?H*.12:p*.6;o.push(S_("burst",bx,by,bs,bs,"@b",{shd:{y:8,b:12,o:.3}}));o.push(T_(C.b,bx+bs*.16,by+bs*.3,bs*.68,bs*.4,{f:F[0],wt:700,col:"@tb",tag:"b",up:1}));
+  o.push(S_("star",p,by+bs*.1,m*.06,m*.06,"@b"));o.push(S_("star",land?W*.6:p*2.6,land?H*.78:by+bs*.6,m*.04,m*.04,"@w"));
+  if(!land){o.push(I_(p,by+bs*.15,W-bs-p*1.4,bs*.75,"blob1",C))}else{o.push(I_(W*.42,H*.18,W*.26,H*.55,"blob1",C))}
+  const z=land?{x:p,y:p,w:W*.42-p,h:H-cb-2*p}:{x:p,y:by+bs+p*.3,w:W-2*p,h:H-by-bs-cb-p*1.2};
+  o.push(...block(z,C,F,{al:land?"left":"center",kick:"pill",kb:"@d",kc:"@w",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@b",cc:"@tb",up:1,tH:.4,tx:{hs:"@d"}}));
+  bar(cb,"@d");break}
+ case"wave":{bg={t:"solid",c1:"@l"};o.push(S_("wave",0,-m*.05,W,H*.2,"@a",{fy:1,op:.95}));o.push(S_("wave",0,-m*.02,W,H*.17,"@b",{fy:1,op:.5}));
+  o.push(S_("wave",0,H-cb-m*.12,W,m*.14,"@a",{op:.4}));
+  if(land){const s=H*.6;o.push(I_(W*.6,H*.2,s*1.1,s,"blob2",C,{stroke:"@a",sw:m*.012}));o.push(...block({x:p,y:H*.18,w:W*.55-p,h:H*.82-cb-p},C,F,{al:"left",kick:"pill",kc:"@w",tc:"@a",sc:"@d",pc:"@d",pts:"check",cb:"@d"}))}
+  else{const s=m*.48;o.push(I_((W-s)/2,H*.12,s,s,"blob2",C,{stroke:"@a",sw:m*.012}));o.push(...block({x:p,y:H*.12+s+p*.3,w:W-2*p,h:H-H*.12-s-cb-p*1.6},C,F,{kick:"pill",kc:"@w",tc:"@a",sc:"@d",pc:"@d",pts:"check",cb:"@d"}))}
+  o.push(logoObj(p,p*.5,m*.1,C));bar(cb,"@a");break}
+ case"mag":{bg={t:"solid",c1:"@d"};o.push(I_(0,0,W,H,"rect",C,{c1:"@a",c2:"@d"}));o.push(S_("rect",0,H*.25,W,H*.75,"@d",{grad:["@d","@d"],gop:[0,.95],gang:180}));
+  o.push(S_("rect",p,p,m*.012,m*.18,"@b"));o.push(T_(C.name,p+m*.03,p,W*.6,m*.07,{f:F[1],wt:700,col:"@w",al:"left",tag:"name"}));
+  o.push(...block(land?{x:p,y:H*.3,w:W*.6,h:H*.7-cb-p*.6}:{x:p,y:H*.42,w:W-2*p,h:H*.58-cb-p*.6},C,F,{al:"left",v:"bottom",kick:"pill",kb:"@b",kc:"@tb",tc:"@w",sc:"@w",pc:"@w",pts:"check",pib:"@b",pic:"@d",cb:"@b",cc:"@tb",up:1}));
+  o.push(...contacts(p,H-cb,W-2*p,cb,C,F,"@w","@b"));break}
+ case"blob":{bg={t:"solid",c1:"@l"};o.push(S_("blob1",-m*.2,-m*.18,m*.7,m*.6,"@a",{op:.18}));o.push(S_("blob2",W-m*.45,H-m*.55,m*.6,m*.6,"@b",{op:.25}));o.push(S_("dots",W-m*.3,m*.05,m*.24,m*.14,"@a",{op:.5,n:7}));
+  if(land){const s=H*.66;o.push(S_("blob2",W*.6-s*.05,H*.14,s*1.1,s*1.05,"@b"));o.push(I_(W*.6,H*.16,s,s,"blob1",C));o.push(...block({x:p,y:p,w:W*.55-p,h:H-cb-2*p},C,F,{al:"left",kick:"plain",kc:"@a",tc:"@d",pts:"num",pib:"@b",pic:"@tb",cb:"@a"}))}
+  else{const s=m*.5;o.push(S_("blob2",(W-s)/2-s*.05,H*.05,s*1.1,s*1.05,"@b"));o.push(I_((W-s)/2,H*.06,s,s,"blob1",C));o.push(...block({x:p,y:H*.06+s*1.08,w:W-2*p,h:H-H*.06-s*1.08-cb-p*.5},C,F,{kick:"plain",kc:"@a",tc:"@d",pts:"num",pib:"@b",pic:"@tb",cb:"@a"}))}
+  bar(cb,"@a");break}
+ case"card":{bg={t:"lin",c1:"@a",c2:"@ad",ang:160,pat:"dots",patC:"@w",patO:.15};const cx=land?W*.08:p,cw=land?W*.84:W-2*p,cy=p,ch=H-cb-p*1.4;
+  o.push(S_("rect",cx,cy,cw,ch,"#ffffff",{r:m*.04,shd:{y:12,b:20,o:.3}}));const is=m*.14;o.push(IC_(C.ic,cx+(cw-is)/2,cy-is*.0+p*.4,is,"@w",{bgc:"@a",iw:2}));
+  o.push(...block({x:cx+p*.6,y:cy+is+p*.6,w:cw-p*1.2,h:ch-is-p*1.2},C,F,{kick:"plain",kc:"@b",tc:"@a",sc:"@d",pc:"@d",pts:"num",pib:"@a",cb:"@a"}));
+  o.push(...contacts(p,H-cb,W-2*p,cb,C,F,"@w"));break}
+ }
+ const doc={w:W,h:H,pal:pi,bg,objs:o,tpl:[li,ti]};
+ if(lg==="ur")mirror(doc);return doc}
+/* اردو کے لیے ڈیزائن آئینے کی طرح الٹا (دائیں سے بائیں) */
+function mirror(doc){doc.objs.forEach(o=>{o.x=doc.w-o.x-o.w;if(o.k==="text"){if(o.al==="left")o.al="right";else if(o.al==="right")o.al="left"}if(o.rot)o.rot=-o.rot;if(o.k==="shape"&&/para|chev|arrowR|halfc|corner|ribbon/.test(o.sh))o.fx=!o.fx});}
+
+/* ===== پوسٹر اسٹوڈیو: ایپ ===== */
+const $=id=>document.getElementById(id);
+let lang="ur";try{lang=localStorage.getItem("lang")||"ur"}catch(e){}
+const T={
+ ur:{home:"ہوم",title:"پوسٹر",designs:"ڈیزائن",elements:"عناصر",text:"ٹیکسٹ",uploads:"فوٹو",bg:"پس منظر",colors:"رنگ",brand:"میری معلومات",size:"سائز",layers:"لیئرز",edit:"ایڈٹ",
+  download:"ڈاؤن لوڈ",save:"محفوظ",saved:"محفوظ ہو گیا",fit:"فٹ",search:"ڈیزائن تلاش کریں… (مثلاً AI، اسکول، سیل)",all:"سب",mine:"میرے محفوظ ڈیزائن",layout:"اسٹائل",
+  putPhoto:"فوٹو لگائیں",heading:"بڑی ہیڈنگ شامل کریں",subheading:"سب ہیڈنگ شامل کریں",body:"عام ٹیکسٹ شامل کریں",tstyles:"تیار ٹیکسٹ اسٹائل",shapes:"شکلیں",frames:"فوٹو فریم",icons:"آئیکن",emoji:"ایموجی",lines:"لکیریں",
+  upload:"فوٹو اپ لوڈ کریں",upTip:"فوٹو منتخب ڈیزائن کے فریم میں لگانے کے لیے پہلے فریم پر کلک کریں، پھر یہاں سے فوٹو چنیں۔",bgcolor:"سادہ رنگ",grads:"گریڈینٹ",pats:"پیٹرن",bgimg:"پس منظر فوٹو",overlay:"اوپر رنگ کی تہہ",none:"کوئی نہیں",
+  pals:"رنگ تھیم (پورا ڈیزائن بدلیں)",custom:"اپنے رنگ",c_a:"مین",c_b:"دوسرا",c_d:"گہرا",c_l:"ہلکا",bname:"ادارے / دکان کا نام",bphone:"فون / واٹس ایپ",bweb:"ویب سائٹ / پیج",baddr:"پتہ",blogo:"لوگو",bapply:"اس ڈیزائن پر لگائیں",bsave:"محفوظ کریں",
+  brandTip:"یہ معلومات ہر نئے ٹیمپلیٹ میں خود لگ جائیں گی۔",csize:"اپنا سائز",w:"چوڑائی",h:"اونچائی",apply:"لگائیں",resized:"سائز بدل گیا",
+  nosel:"کینوس پر کسی چیز پر کلک کریں تاکہ اس کی سیٹنگ یہاں کھلے۔ ٹیکسٹ پر ڈبل کلک کر کے لکھیں۔",content:"ٹیکسٹ",font:"فونٹ",fsize:"سائز",color:"رنگ",align:"سیدھ",
+  bold:"بولڈ",italic:"ترچھا",under:"لائن",upper:"بڑے حروف",grad:"گریڈینٹ",outline:"آؤٹ لائن",highlight:"پس منظر",glow:"چمک",hshadow:"3D سایہ",shadow:"سایہ",ls:"حروف کا فاصلہ",lh:"لائن کا فاصلہ",
+  fill:"رنگ",stroke:"بارڈر",radius:"گولائی",shape:"شکل",replace:"فوٹو بدلیں",mask:"فریم کی شکل",fitc:"پورا بھریں",fitn:"پوری دکھائیں",bright:"روشنی",sat:"رنگت",rmphoto:"فوٹو ہٹائیں",
+  icon:"آئیکن",bgc:"گول پس منظر",solid:"بھرا ہوا",opacity:"شفافیت",rotate:"گھماؤ",pos:"پیج پر جگہ",arrange:"ترتیب",dup:"کاپی",del:"ڈیلیٹ",lock:"لاک",unlock:"ان لاک",
+  front:"سب سے آگے",back:"سب سے پیچھے",fwd:"آگے",bwd:"پیچھے",flipH:"الٹا ↔",flipV:"الٹا ↕",angle:"زاویہ",width:"موٹائی",blur:"دھندلاہٹ",png:"PNG فوٹو (HD)",jpg:"JPG فوٹو",
+  pdf:"PDF / پرنٹ",json:"ڈیزائن فائل (.json)",open:"فائل کھولیں",newd:"نیا خالی",share:"شیئر (واٹس ایپ وغیرہ)",quality:"کوالٹی",confirmNew:"نیا خالی ڈیزائن شروع کریں؟",
+  storeFull:"براؤزر میں جگہ کم ہے۔ ڈیزائن فائل (.json) محفوظ کریں۔",exporting:"تیار ہو رہا ہے…",done:"تیار",th0:"ڈارک گرین",th1:"سفید لائٹ",th2:"رائل بلیو",th3:"کریم گولڈ",
+  tpls:"ٹیمپلیٹس",more:"مزید",hidden:"چھپا",visible:"دکھائیں",textHere:"اپنا ٹیکسٹ یہاں لکھیں",headText:"بڑی ہیڈنگ",subText:"سب ہیڈنگ",bodyText:"یہاں اپنا پیغام لکھیں",
+  empty:"خالی",magic:"ڈیزائن کو نئے سائز پر دوبارہ بنائیں",keep:"اسی ڈیزائن کو بڑا/چھوٹا کریں",changeAll:"تمام صفحات",style:"اسٹائل",ph:"خالی فریم",order:"ترتیب",
+  tipKeys:"ٹِپ: Delete = ہٹائیں، Ctrl+D = کاپی، Ctrl+Z = واپس، تیر = سرکائیں",count:"ٹیمپلیٹس",cat:"قسم",spacing:"فاصلہ"},
+ en:{home:"Home",title:"Poster",designs:"Designs",elements:"Elements",text:"Text",uploads:"Photos",bg:"Background",colors:"Colours",brand:"My Info",size:"Size",layers:"Layers",edit:"Edit",
+  download:"Download",save:"Save",saved:"Saved",fit:"Fit",search:"Search designs… (e.g. AI, school, sale)",all:"All",mine:"My saved designs",layout:"Style",
+  putPhoto:"Add photo",heading:"Add a heading",subheading:"Add a subheading",body:"Add body text",tstyles:"Ready text styles",shapes:"Shapes",frames:"Photo frames",icons:"Icons",emoji:"Emoji",lines:"Lines",
+  upload:"Upload photos",upTip:"To put a photo inside a frame, click the frame first, then pick a photo here.",bgcolor:"Solid colour",grads:"Gradients",pats:"Patterns",bgimg:"Background photo",overlay:"Colour overlay",none:"None",
+  pals:"Colour themes (recolour whole design)",custom:"Custom colours",c_a:"Main",c_b:"Second",c_d:"Dark",c_l:"Light",bname:"Institute / shop name",bphone:"Phone / WhatsApp",bweb:"Website / page",baddr:"Address",blogo:"Logo",bapply:"Apply to this design",bsave:"Save",
+  brandTip:"This info is added automatically to every new template.",csize:"Custom size",w:"Width",h:"Height",apply:"Apply",resized:"Resized",
+  nosel:"Click anything on the canvas to see its settings here. Double-click text to type.",content:"Text",font:"Font",fsize:"Size",color:"Colour",align:"Align",
+  bold:"Bold",italic:"Italic",under:"Underline",upper:"Uppercase",grad:"Gradient",outline:"Outline",highlight:"Background",glow:"Glow",hshadow:"3D shadow",shadow:"Shadow",ls:"Letter spacing",lh:"Line spacing",
+  fill:"Fill",stroke:"Border",radius:"Radius",shape:"Shape",replace:"Replace photo",mask:"Frame shape",fitc:"Fill frame",fitn:"Show whole",bright:"Brightness",sat:"Saturation",rmphoto:"Remove photo",
+  icon:"Icon",bgc:"Circle background",solid:"Filled",opacity:"Opacity",rotate:"Rotate",pos:"Position on page",arrange:"Arrange",dup:"Duplicate",del:"Delete",lock:"Lock",unlock:"Unlock",
+  front:"To front",back:"To back",fwd:"Forward",bwd:"Backward",flipH:"Flip ↔",flipV:"Flip ↕",angle:"Angle",width:"Width",blur:"Blur",png:"PNG image (HD)",jpg:"JPG image",
+  pdf:"PDF / Print",json:"Design file (.json)",open:"Open file",newd:"New blank",share:"Share (WhatsApp etc.)",quality:"Quality",confirmNew:"Start a new blank design?",
+  storeFull:"Browser storage is full. Save as design file (.json).",exporting:"Preparing…",done:"Ready",th0:"Dark Green",th1:"White Light",th2:"Royal Blue",th3:"Cream Gold",
+  tpls:"Templates",more:"More",hidden:"Hidden",visible:"Show",textHere:"Type your text here",headText:"Big Heading",subText:"Subheading",bodyText:"Write your message here",
+  empty:"Empty",magic:"Rebuild the design for the new size",keep:"Scale this design",changeAll:"All pages",style:"Style",ph:"Empty frame",order:"Order",
+  tipKeys:"Tip: Delete = remove, Ctrl+D = duplicate, Ctrl+Z = undo, arrows = nudge",count:"templates",cat:"Category",spacing:"Spacing"}
+};
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+/* ===== ہوم والی تھیم ===== */
+const HPAL=[
+ {bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",stage:"#0b1118",input:"#182433",btn:"#1a2636",text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",line:"rgba(255,255,255,.15)",sw:"#111923",mode:"dark"},
+ {bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",stage:"#e2e8f0",input:"#f1f5f9",btn:"#e2e8f0",text:"#0f172a",heading:"#020617",muted:"#475569",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",line:"rgba(15,23,42,.18)",sw:"#ffffff",mode:"light"},
+ {bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",stage:"#091933",input:"#173564",btn:"#1b3d73",text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",line:"rgba(147,197,253,.22)",sw:"#1d4ed8",mode:"dark"},
+ {bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",stage:"#e6dec8",input:"#f3ece0",btn:"#e8dfd1",text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",line:"rgba(120,53,15,.22)",sw:"#f59e0b",mode:"light"}
+];
+let hpal=0;try{hpal=+localStorage.getItem("pal")||0}catch(e){}if(!(hpal>=0&&hpal<4))hpal=0;
+function applyHome(){
+ const p=HPAL[hpal],r=document.documentElement.style;
+ const m={"--bg1":p.bg1,"--bg2":p.bg2,"--card":p.card,"--card2":p.card2,"--topbar-bg":p.topbar,"--stage-bg":p.stage,"--input-bg":p.input,"--btn-bg":p.btn,"--text":p.text,"--heading":p.heading,"--muted":p.muted,"--lime":p.lime,"--gold":p.lime,"--accent-soft":p.accentSoft,"--accent-text":p.accentText,"--gold-btn-text":p.goldBtnText,"--line":p.line};
+ for(const k in m)r.setProperty(k,m[k]);
+ document.documentElement.classList.toggle("light",p.mode==="light");
+ $("thmenu").innerHTML=HPAL.map((q,i)=>`<button type="button" data-p="${i}" class="${i===hpal?"on":""}"><i style="background:${q.sw}"></i>${t("th"+i)}</button>`).join("");
+}
+function syncFromHome(){let l=lang,p=hpal;try{l=localStorage.getItem("lang")||"ur";p=+localStorage.getItem("pal")||0}catch(e){}if(l!==lang){lang=l;applyLang()}if(p!==hpal){hpal=p;applyHome()}}
+window.addEventListener("storage",syncFromHome);window.addEventListener("pageshow",syncFromHome);
+
+
+
+/* ===== حالت ===== */
+let doc=null,sel=null,hist=[],fut=[],zoom=1,fitMode=true,curPanel="designs",tplCat="all",tplLay=-1,tplQ="",clip=null,dirty=false,lastHist=0,lastKey="";
+const isMobile=()=>innerWidth<=820;
+const PAL=()=>doc.cp||PALS[doc.pal||0]||PALS[0];
+function pushHist(key){const now=Date.now();if(key&&key===lastKey&&now-lastHist<900){lastHist=now;return}lastKey=key||"";lastHist=now;hist.push(JSON.stringify(doc));if(hist.length>80)hist.shift();fut=[];dirty=true}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(doc));doc=JSON.parse(hist.pop());lastKey="";afterLoad()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(doc));doc=JSON.parse(fut.pop());lastKey="";afterLoad()}
+function afterLoad(){if(!doc.objs.find(o=>o.id===sel))sel=null;draw();refreshPanel()}
+let saveT=null;function autosave(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("cc_poster_cur",JSON.stringify({name:$("fileName").value,doc}))}catch(e){}},500)}
+
+/* ===== ڈرا ===== */
+const stage=()=>$("stage");
+function svgEl(){return stage().querySelector("svg")}
+function draw(){if(doc.cp)PALS_CUSTOM();stage().innerHTML=svgString(doc.cp?Object.assign({},doc,{pal:-1}):doc,true);drawSel();setZoom();autosave();if(curPanel==="layers")renderLayers()}
+function PALS_CUSTOM(){PALS[-1]=doc.cp}
+function kScale(){const sv=svgEl();if(!sv)return 1;const r=sv.getBoundingClientRect();return r.width?doc.w/r.width:1}
+function drawSel(guides){const g=document.getElementById("selG");if(!g)return;const o=doc.objs.find(q=>q.id===sel);const k=kScale();let s="";
+ if(guides)guides.forEach(([x1,y1,x2,y2])=>{s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ec4899" stroke-width="${1.5*k}" stroke-dasharray="${6*k} ${4*k}"/>`});
+ if(o&&!o.hid){const hs=7*k,tr=`translate(${o.x} ${o.y})`+(o.rot?` rotate(${o.rot} ${o.w/2} ${o.h/2})`:"");
+  s+=`<g transform="${tr}"><rect x="0" y="0" width="${o.w}" height="${o.h}" fill="none" stroke="#7c3aed" stroke-width="${2*k}" ${o.lock?`stroke-dasharray="${5*k} ${4*k}"`:""}/>`;
+  if(!o.lock){const H=handlesFor(o);H.forEach(([h,x,y])=>{s+=`<circle data-h="${h}" cx="${x}" cy="${y}" r="${hs}" fill="#fff" stroke="#7c3aed" stroke-width="${2*k}" style="cursor:${curFor(h)}"/>`});
+   s+=`<line x1="${o.w/2}" y1="0" x2="${o.w/2}" y2="${-28*k}" stroke="#7c3aed" stroke-width="${1.5*k}"/><circle data-h="rot" cx="${o.w/2}" cy="${-34*k}" r="${hs*1.1}" fill="#7c3aed" stroke="#fff" stroke-width="${2*k}" style="cursor:grab"/>`}
+  else s+=`<text x="${o.w/2}" y="${-14*k}" font-size="${16*k}" text-anchor="middle">🔒</text>`;s+=`</g>`}
+ g.innerHTML=s}
+function handlesFor(o){const w=o.w,h=o.h;if(o.k==="text")return[["nw",0,0],["ne",w,0],["se",w,h],["sw",0,h],["e",w,h/2],["w",0,h/2]];
+ if(o.k==="icon"||o.k==="emoji")return[["nw",0,0],["ne",w,0],["se",w,h],["sw",0,h]];
+ return[["nw",0,0],["n",w/2,0],["ne",w,0],["e",w,h/2],["se",w,h],["s",w/2,h],["sw",0,h],["w",0,h/2]]}
+const curFor=h=>({n:"ns-resize",s:"ns-resize",e:"ew-resize",w:"ew-resize",nw:"nwse-resize",se:"nwse-resize",ne:"nesw-resize",sw:"nesw-resize"}[h]||"pointer");
+function setZoom(){const sv=svgEl();if(!sv)return;const wr=$("canvasWrap");if(fitMode){const aw=wr.clientWidth-40,ah=wr.clientHeight-40;zoom=Math.max(.05,Math.min(aw/doc.w,ah/doc.h))}
+ sv.style.width=Math.round(doc.w*zoom)+"px";sv.style.height=Math.round(doc.h*zoom)+"px";$("zoomTxt").textContent=Math.round(zoom*100)+"%"}
+addEventListener("resize",()=>{if(fitMode){setZoom();drawSel()}});
+
+/* ===== ماؤس / ٹچ ===== */
+function svgPt(e){const sv=svgEl(),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=sv.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:0,y:0}}
+const rotV=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]};
+let drag=null;
+stage().addEventListener("pointerdown",e=>{if(e.button>0)return;closeInline();const p=svgPt(e),hEl=e.target.closest("[data-h]");
+ if(hEl){const o=doc.objs.find(q=>q.id===sel);if(!o)return;e.preventDefault();pushHist();drag={mode:hEl.dataset.h==="rot"?"rot":"rs",h:hEl.dataset.h,o0:clone(o),p0:p,shift:e.shiftKey};stage().setPointerCapture(e.pointerId);return}
+ const g=e.target.closest("[data-id]");
+ if(g){const id=g.dataset.id;let o=doc.objs.find(q=>q.id===id);
+  if(o&&o.lock&&sel!==id){sel=id;drawSel();refreshPanel();return}
+  sel=id;if(o&&!o.lock){e.preventDefault();drag={mode:"mv",o0:clone(o),p0:p,moved:false};stage().setPointerCapture(e.pointerId)}
+  drawSel();if(curPanel!=="edit"&&!isMobile())openPanel("edit");else refreshPanel();return}
+ if(sel){sel=null;drawSel();refreshPanel()}});
+stage().addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e),o=doc.objs.find(q=>q.id===sel);if(!o)return;const o0=drag.o0,k=kScale();
+ if(drag.mode==="mv"){const dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;if(!drag.moved&&Math.hypot(dx,dy)<2*k)return;if(!drag.moved){pushHist();drag.moved=true}
+  let nx=o0.x+dx,ny=o0.y+dy;const th=7*k,G=[];const cx=nx+o.w/2,cy=ny+o.h/2;
+  if(Math.abs(cx-doc.w/2)<th){nx=doc.w/2-o.w/2;G.push([doc.w/2,0,doc.w/2,doc.h])}if(Math.abs(cy-doc.h/2)<th){ny=doc.h/2-o.h/2;G.push([0,doc.h/2,doc.w,doc.h/2])}
+  if(Math.abs(nx)<th){nx=0;G.push([0,0,0,doc.h])}if(Math.abs(nx+o.w-doc.w)<th){nx=doc.w-o.w;G.push([doc.w,0,doc.w,doc.h])}
+  if(Math.abs(ny)<th){ny=0;G.push([0,0,doc.w,0])}if(Math.abs(ny+o.h-doc.h)<th){ny=doc.h-o.h;G.push([0,doc.h,doc.w,doc.h])}
+  o.x=Math.round(nx);o.y=Math.round(ny);moveFast(o);drawSel(G);return}
+ if(drag.mode==="rot"){const cx=o0.x+o0.w/2,cy=o0.y+o0.h/2;let a=Math.atan2(p.y-cy,p.x-cx)*180/Math.PI+90;a=((a%360)+540)%360-180;[0,45,90,135,180,-45,-90,-135,-180].forEach(s=>{if(Math.abs(a-s)<4)a=s});o.rot=Math.round(a);draw();return}
+ /* سائز بدلنا (گھومی ہوئی چیز میں بھی) */
+ const a=(o0.rot||0)*Math.PI/180,c0x=o0.x+o0.w/2,c0y=o0.y+o0.h/2;const[lx,ly]=rotV(p.x-c0x,p.y-c0y,-a);let l=-o0.w/2,r=o0.w/2,tp=-o0.h/2,b=o0.h/2;const h=drag.h,mn=12*k;
+ if(h.includes("w"))l=Math.min(lx,r-mn);if(h.includes("e"))r=Math.max(lx,l+mn);if(h.includes("n"))tp=Math.min(ly,b-mn);if(h.includes("s"))b=Math.max(ly,tp+mn);
+ const corner=h.length===2,keep=corner&&(o.k!=="shape"||e.shiftKey);
+ if(keep){const ratio=o0.w/o0.h;let nw=r-l,nh=b-tp;if(nw/nh>ratio)nw=nh*ratio;else nh=nw/ratio;if(h.includes("w"))l=r-nw;else r=l+nw;if(h.includes("n"))tp=b-nh;else b=tp+nh}
+ const nw=r-l,nh=b-tp,[ccx,ccy]=rotV((l+r)/2,(tp+b)/2,a);
+ if(o.k==="text"){if(corner){const s=nw/o0.w;o.size=Math.max(4,Math.round(o0.size*s*10)/10);if(o0.ls)o.ls=o0.ls*s;if(o0.sw)o.sw=o0.sw*s}o.w=Math.round(nw);o.x=Math.round(c0x+ccx-o.w/2);o.y=Math.round(c0y+ccy-o.h/2)}
+ else{o.w=Math.round(nw);o.h=Math.round(nh);o.x=Math.round(c0x+ccx-nw/2);o.y=Math.round(c0y+ccy-nh/2)}
+ draw()});
+function moveFast(o){const g=stage().querySelector(`[data-id="${o.id}"]`);if(!g){draw();return}g.setAttribute("transform",`translate(${o.x} ${o.y})`+(o.rot?` rotate(${o.rot} ${o.w/2} ${o.h/2})`:"")+(o.fx?` translate(${o.w} 0) scale(-1 1)`:"")+(o.fy?` translate(0 ${o.h}) scale(1 -1)`:""))}
+stage().addEventListener("pointerup",e=>{if(!drag)return;const wasMv=drag.mode==="mv"&&drag.moved;drag=null;draw();if(wasMv||true)refreshPanel()});
+stage().addEventListener("dblclick",e=>{const g=e.target.closest("[data-id]");if(!g)return;const o=doc.objs.find(q=>q.id===g.dataset.id);if(!o||o.lock)return;
+ if(o.k==="text")openInline(o);else if(o.k==="img"){sel=o.id;$("upIn").click()}else if(o.k==="emoji"||o.k==="icon"){sel=o.id;openPanel("edit")}});
+/* ٹیکسٹ پر براہ راست لکھنا */
+function openInline(o){const ta=$("inlineEd"),sv=svgEl(),r=sv.getBoundingClientRect(),wr=$("canvasWrap").getBoundingClientRect(),z=r.width/doc.w;
+ ta.value=o.text;ta.style.left=(r.left-wr.left+$("canvasWrap").scrollLeft+o.x*z)+"px";ta.style.top=(r.top-wr.top+$("canvasWrap").scrollTop+o.y*z)+"px";ta.style.width=Math.max(80,o.w*z)+"px";ta.style.minHeight=Math.max(30,o.h*z)+"px";
+ ta.style.fontFamily=`'${o.f}','Noto Naskh Arabic',sans-serif`;ta.style.fontSize=Math.max(11,o.size*z)+"px";ta.style.fontWeight=o.wt||400;ta.style.textAlign=o.al||"center";ta.style.direction=RTLX.test(o.text)?"rtl":"ltr";ta.style.lineHeight=(lhOf(o)/o.size)+"";
+ ta.dataset.id=o.id;ta.classList.remove("hide");pushHist();ta.focus();ta.select()}
+function closeInline(){const ta=$("inlineEd");if(ta.classList.contains("hide"))return;ta.classList.add("hide");refreshPanel()}
+$("inlineEd").addEventListener("input",e=>{const o=doc.objs.find(q=>q.id===e.target.dataset.id);if(!o)return;o.text=e.target.value;e.target.style.direction=RTLX.test(o.text)?"rtl":"ltr";draw()});
+$("inlineEd").addEventListener("blur",closeInline);
+$("inlineEd").addEventListener("keydown",e=>{if(e.key==="Escape")$("inlineEd").blur();e.stopPropagation()});
+
+/* ===== کی بورڈ ===== */
+document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.target.isContentEditable)return;const o=doc.objs.find(q=>q.id===sel),c=e.ctrlKey||e.metaKey;
+ if(c&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return}if(c&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return}
+ if(c&&e.key.toLowerCase()==="s"){e.preventDefault();saveMine();return}
+ if(!o){if(c&&e.key.toLowerCase()==="v"&&clip){e.preventDefault();paste()}return}
+ if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();act("del");return}
+ if(c&&e.key.toLowerCase()==="d"){e.preventDefault();act("dup");return}if(c&&e.key.toLowerCase()==="c"){clip=clone(o);toast("✓");return}if(c&&e.key.toLowerCase()==="v"&&clip){e.preventDefault();paste();return}
+ if(e.key==="Escape"){sel=null;drawSel();refreshPanel();return}if(e.key==="Enter"&&o.k==="text"){e.preventDefault();openInline(o);return}
+ const st=e.shiftKey?10:1,mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(mv&&!o.lock){e.preventDefault();pushHist("nudge");o.x+=mv[0];o.y+=mv[1];draw()}});
+function paste(){pushHist();const o=clone(clip);o.id=uid();o.x+=30;o.y+=30;doc.objs.push(o);sel=o.id;clip=clone(o);draw();refreshPanel()}
+function act(a){const i=doc.objs.findIndex(q=>q.id===sel);if(i<0)return;const o=doc.objs[i];
+ if(a==="lock"){pushHist();o.lock=!o.lock;draw();refreshPanel();return}if(o.lock&&a!=="dup")return;pushHist();
+ if(a==="del"){doc.objs.splice(i,1);sel=null}
+ else if(a==="dup"){const c=clone(o);c.id=uid();c.x+=24;c.y+=24;c.lock=false;doc.objs.splice(i+1,0,c);sel=c.id}
+ else if(a==="front"){doc.objs.splice(i,1);doc.objs.push(o)}else if(a==="back"){doc.objs.splice(i,1);doc.objs.unshift(o)}
+ else if(a==="fwd"&&i<doc.objs.length-1){doc.objs[i]=doc.objs[i+1];doc.objs[i+1]=o}else if(a==="bwd"&&i>0){doc.objs[i]=doc.objs[i-1];doc.objs[i-1]=o}
+ else if(a==="flipH")o.fx=!o.fx;else if(a==="flipV")o.fy=!o.fy;
+ else if(/^al/.test(a)){const m={alL:()=>o.x=0,alC:()=>o.x=(doc.w-o.w)/2,alR:()=>o.x=doc.w-o.w,alT:()=>o.y=0,alM:()=>o.y=(doc.h-o.h)/2,alB:()=>o.y=doc.h-o.h};m[a]&&m[a]();o.x=Math.round(o.x);o.y=Math.round(o.y)}
+ draw();refreshPanel()}
+
+/* ===== ریل اور پینل ===== */
+const RAIL=[["designs","🎨"],["elements","🧩"],["text","🔤"],["uploads","🖼️"],["bg","🌈"],["colors","🎨"],["brand","🏷️"],["size","📐"],["layers","🗂️"],["edit","✏️"]];
+RAIL[5][1]="🖌️";
+function renderRail(){$("rail").innerHTML=RAIL.map(([k,ic])=>`<button type="button" class="rb ${k===curPanel&&!$("app").classList.contains("pclosed")?"on":""}" data-p="${k}"><span>${ic}</span><small>${t(k)}</small></button>`).join("")}
+$("rail").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const k=b.dataset.p;if(k===curPanel&&!$("app").classList.contains("pclosed")){$("app").classList.add("pclosed");renderRail();setTimeout(()=>{setZoom();drawSel()},230);return}openPanel(k)});
+$("panelClose").onclick=()=>{$("app").classList.add("pclosed");renderRail();setTimeout(()=>{setZoom();drawSel()},230)};
+function openPanel(k){const was=$("app").classList.contains("pclosed");curPanel=k;$("app").classList.remove("pclosed");renderRail();$("panelTitle").textContent=t(k);refreshPanel(true);if(was)setTimeout(()=>{setZoom();drawSel()},230)}
+function refreshPanel(force){const f={designs:renderDesigns,elements:renderElements,text:renderText,uploads:renderUploads,bg:renderBg,colors:renderColors,brand:renderBrand,size:renderSize,layers:renderLayers,edit:renderEdit}[curPanel];
+ if(!f)return;if(!force&&/designs|elements|text|uploads|brand|size/.test(curPanel))return;const pb=$("panelBody"),st=pb.scrollTop;f();if(!force)pb.scrollTop=st}
+
+/* --- ڈیزائن / ٹیمپلیٹس --- */
+const TPL_CACHE=new Map();let tplObs=null,tplList=[],tplShown=0;
+function tplKey(li,ti){return[doc.w,doc.h,lang,li,ti,BRAND.v||0].join("|")}
+function thumbSvg(d){return svgString(d,false).replace(/^<svg([^>]*) width="\d+" height="\d+"/,'<svg$1 width="100%" height="100%" preserveAspectRatio="xMidYMid meet"')}
+function tplList_(){const q=tplQ.trim().toLowerCase(),out=[];
+ TOPICS.forEach((tp,ti)=>{if(tplCat!=="all"&&tp.g!==tplCat)return;const hay=(tp.ur.t+" "+tp.ur.k+" "+tp.en.t+" "+tp.en.k+" "+tp.g+" "+tp.e).toLowerCase();if(q&&!q.split(/\s+/).every(w=>hay.includes(w)))return;
+  for(let li=0;li<LAYOUTS.length;li++){if(tplLay>=0&&li!==tplLay)continue;out.push([li,ti])}});
+ /* ہر موضوع کے مختلف اسٹائل آپس میں ملا کر دکھائیں */
+ out.sort((a,b)=>(a[0]-b[0])||(a[1]-b[1]));return out}
+function renderDesigns(){const pb=$("panelBody");let mine=[];try{mine=JSON.parse(localStorage.getItem("cc_poster_docs")||"[]")}catch(e){}
+ pb.innerHTML=`<input class="inp" id="tplSearch" placeholder="${esc(t("search"))}" value="${esc(tplQ)}">
+ <div class="chips">${[["all","✨",t("all"),t("all")]].concat(GROUPS).map(g=>`<button type="button" class="chip ${tplCat===g[0]?"on":""}" data-cat="${g[0]}">${g[1]} ${lang==="ur"?g[2]:g[3]}</button>`).join("")}</div>
+ <div class="chips sm"><button type="button" class="chip ${tplLay<0?"on":""}" data-lay="-1">${t("all")} ${t("layout")}</button>${LAYOUTS.map((L,i)=>`<button type="button" class="chip ${tplLay===i?"on":""}" data-lay="${i}">${lang==="ur"?L[2]:L[1]}</button>`).join("")}</div>
+ ${mine.length?`<h4>${t("mine")}</h4><div class="tgrid">${mine.map((m,i)=>`<div class="tcard" data-mine="${i}"><div class="tth" style="aspect-ratio:${m.doc.w}/${m.doc.h}">${thumbSvg(m.doc)}</div><span>${esc(m.name)}</span><button type="button" class="tdel" data-mdel="${i}">✕</button></div>`).join("")}</div>`:""}
+ <h4><span>${t("tpls")}</span><span id="tplCount"></span></h4><div class="tgrid" id="tplGrid"></div><div id="tplMore" style="height:30px"></div>`;
+ tplList=tplList_();tplShown=0;$("tplCount").textContent=tplList.length+" "+t("count");moreTpl();
+ if(tplObs)tplObs.disconnect();tplObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)moreTpl()})},{root:pb,rootMargin:"300px"});tplObs.observe($("tplMore"));
+ $("tplSearch").oninput=e=>{tplQ=e.target.value;clearTimeout(window._ts);window._ts=setTimeout(()=>{const p=e.target.selectionStart;renderDesigns();const s=$("tplSearch");s.focus();s.setSelectionRange(p,p)},350)}}
+function moreTpl(){const g=$("tplGrid");if(!g)return;const end=Math.min(tplList.length,tplShown+16);const ar=`${doc.w}/${doc.h}`;
+ for(let i=tplShown;i<end;i++){const[li,ti]=tplList[i],key=tplKey(li,ti);let svg=TPL_CACHE.get(key);
+  if(!svg){svg=thumbSvg(buildLayout(li,ti,tplPal(li,ti),doc.w,doc.h,lang));TPL_CACHE.set(key,svg)}
+  const d=document.createElement("div");d.className="tcard";d.dataset.tpl=li+","+ti;const tp=TOPICS[ti];
+  d.innerHTML=`<div class="tth" style="aspect-ratio:${ar}">${svg}</div><span>${esc((tp[lang]||tp.en).t)} · ${lang==="ur"?LAYOUTS[li][2]:LAYOUTS[li][1]}</span>`;g.appendChild(d)}
+ tplShown=end}
+const tplPal=(li,ti)=>(ti*7+li*5)%PALS.length;
+$("panelBody").addEventListener("click",e=>{
+ const c=e.target.closest("[data-cat]");if(c&&curPanel==="designs"){tplCat=c.dataset.cat;renderDesigns();return}
+ const l=e.target.closest("[data-lay]");if(l&&curPanel==="designs"){tplLay=+l.dataset.lay;renderDesigns();return}
+ const md=e.target.closest("[data-mdel]");if(md){e.stopPropagation();let mine=JSON.parse(localStorage.getItem("cc_poster_docs")||"[]");mine.splice(+md.dataset.mdel,1);localStorage.setItem("cc_poster_docs",JSON.stringify(mine));renderDesigns();return}
+ const mi=e.target.closest("[data-mine]");if(mi){const mine=JSON.parse(localStorage.getItem("cc_poster_docs")||"[]"),m=mine[+mi.dataset.mine];if(m){pushHist();doc=clone(m.doc);$("fileName").value=m.name;sel=null;dirty=false;draw();toast("✓")}return}
+ const tp=e.target.closest("[data-tpl]");if(tp){const[li,ti]=tp.dataset.tpl.split(",").map(Number);loadTpl(li,ti);return}});
+function loadTpl(li,ti,pal){pushHist();const keep=doc.cp;doc=buildLayout(li,ti,pal==null?tplPal(li,ti):pal,doc.w,doc.h,lang);sel=null;dirty=false;draw();
+ const tp=TOPICS[ti];$("fileName").value=(tp[lang]||tp.en).t;if(isMobile())$("app").classList.add("pclosed"),renderRail(),setTimeout(()=>{setZoom();drawSel()},230)}
+
+/* --- عناصر --- */
+function addObj(o,noSel){pushHist();const m=Math.min(doc.w,doc.h);o=Object.assign({id:uid(),x:0,y:0,w:m*.3,h:m*.3},o);if(o.x===0&&o.y===0&&!o.keepPos){o.x=Math.round((doc.w-o.w)/2);o.y=Math.round((doc.h-o.h)/2)}delete o.keepPos;
+ if(o.k==="text")o.h=textH(o);doc.objs.push(o);if(!noSel)sel=o.id;draw();if(!noSel){if(!isMobile())openPanel("edit");else refreshPanel()}return o}
+function renderElements(){const pb=$("panelBody"),P=PAL();
+ pb.innerHTML=`<h4>${t("shapes")}</h4><div class="egrid g5">${SHAPES.map(([k,ic])=>`<button type="button" class="eb" data-shape="${k}" title="${k}"><svg viewBox="-6 -6 112 112" width="34" height="34">${shapePrev(k,P)}</svg></button>`).join("")}</div>
+ <h4>${t("frames")}</h4><div class="egrid g5">${MASKS.map(([k])=>`<button type="button" class="eb" data-frame="${k}"><svg viewBox="-6 -6 112 112" width="34" height="34"><path d="${shapeD(k,100,100,14)}" fill="${P.a}" opacity=".35"/><text x="50" y="54" font-size="36" text-anchor="middle" dominant-baseline="central">📷</text></svg></button>`).join("")}</div>
+ <h4>${t("icons")}</h4><div class="egrid g6">${ICON_KEYS.map(k=>`<button type="button" class="eb" data-icon="${k}" title="${k}"><svg viewBox="0 0 24 24" width="24" height="24"><path d="${ICONS[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}</div>
+ <h4>${t("emoji")}</h4><div class="egrid g6 em">${EMOJI.map(ch=>`<button type="button" class="eb" data-emo="${ch}">${ch}</button>`).join("")}</div>`}
+function shapePrev(k,P){if(k==="line")return`<line x1="0" y1="50" x2="100" y2="50" stroke="${P.a}" stroke-width="8" stroke-linecap="round"/>`;if(k==="dash")return`<line x1="0" y1="50" x2="100" y2="50" stroke="${P.a}" stroke-width="8" stroke-dasharray="16 12"/>`;
+ if(k==="dots"){let s="";for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+=`<circle cx="${12+i*25}" cy="${12+j*25}" r="6" fill="${P.a}"/>`;return s}
+ return`<path d="${shapeD(k,100,k==="banner"||k==="ribbon"||k==="wave"?60:100,14)}" transform="translate(0 ${k==="banner"||k==="ribbon"||k==="wave"?20:0})" fill="${P.a}" fill-rule="evenodd"/>`}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="elements")return;const m=Math.min(doc.w,doc.h);
+ const s=e.target.closest("[data-shape]");if(s){const k=s.dataset.shape;const wide=/banner|ribbon|wave|line|dash|arrowR/.test(k);
+  addObj({k:"shape",sh:k,w:Math.round(m*(wide?.5:.28)),h:Math.round(k==="line"||k==="dash"?Math.max(6,m*.012):m*(wide?.14:.28)),fill:k==="frame"||k==="ring"||k==="corner"?"@a":"@a",sw:k==="line"||k==="dash"?Math.max(4,m*.008):0});return}
+ const f=e.target.closest("[data-frame]");if(f){addObj({k:"img",mask:f.dataset.frame,w:Math.round(m*.4),h:Math.round(m*.4),src:"",e:"📷",c1:"@al",c2:"@a",r:Math.round(m*.03)});return}
+ const ic=e.target.closest("[data-icon]");if(ic){addObj({k:"icon",ic:ic.dataset.icon,w:Math.round(m*.14),h:Math.round(m*.14),col:"@a",iw:2});return}
+ const em=e.target.closest("[data-emo]");if(em){addObj({k:"emoji",ch:em.dataset.emo,w:Math.round(m*.16),h:Math.round(m*.16)})}});
+
+/* --- ٹیکسٹ --- */
+function renderText(){const pb=$("panelBody"),P=PAL(),ur=lang==="ur";
+ pb.innerHTML=`<button type="button" class="eb wide" data-tx="h"><b style="font-size:22px">${t("heading")}</b></button><button type="button" class="eb wide" data-tx="s"><b style="font-size:16px">${t("subheading")}</b></button><button type="button" class="eb wide" data-tx="b"><span style="font-size:13px">${t("body")}</span></button>
+ <h4>${t("tstyles")}</h4><div class="tsg">${TSTY.map((s,i)=>{const smp=s.ur?"اردو":(ur?"Aa":"Aa");const fill=s.grad?`url(#tg${i})`:s.col==="none"?"none":col(s.col.length<3?"@"+s.col:s.col,P);
+  const st=s.stroke?`stroke="${col("@"+s.stroke,P)}" stroke-width="2" paint-order="stroke"`:"";const gd=s.grad?`<defs><linearGradient id="tg${i}"><stop offset="0" stop-color="${col(s.grad[0].length<3?"@"+s.grad[0]:s.grad[0],P)}"/><stop offset="1" stop-color="${col(s.grad[1].length<3?"@"+s.grad[1]:s.grad[1],P)}"/></linearGradient></defs>`:"";
+  const bgc=s.bg?col(s.bg.length<3?"@"+s.bg:s.bg,P):"";
+  return`<button type="button" class="eb ts" data-ts="${i}" title="${esc(s.n)}"><svg viewBox="0 0 120 60" width="100%" height="48">${gd}${bgc?`<rect x="14" y="10" width="92" height="40" rx="8" fill="${bgc}"/>`:""}<text x="60" y="32" text-anchor="middle" dominant-baseline="central" font-family="'${s.f}'" font-size="${s.ur?26:30}" font-weight="${s.wt}" ${s.it?'font-style="italic"':""} fill="${fill}" ${st}>${s.up?smp.toUpperCase():smp}</text></svg><small>${esc(s.n)}</small></button>`}).join("")}</div>`}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="text")return;const m=Math.min(doc.w,doc.h),ur=lang==="ur";
+ const x=e.target.closest("[data-tx]");if(x){const k=x.dataset.tx;const base={k:"text",w:Math.round(doc.w*.7),al:"center",col:"@d"};
+  if(k==="h")addObj(Object.assign(base,{text:t("headText"),f:ur?"Lalezar":"Anton",wt:700,size:Math.round(m*.1)}));
+  if(k==="s")addObj(Object.assign(base,{text:t("subText"),f:ur?"Noto Naskh Arabic":"Montserrat",wt:700,size:Math.round(m*.055)}));
+  if(k==="b")addObj(Object.assign(base,{text:t("bodyText"),f:ur?"Noto Naskh Arabic":"Poppins",wt:400,size:Math.round(m*.035),w:Math.round(doc.w*.6)}));return}
+ const s=e.target.closest("[data-ts]");if(s){const st=TSTY[+s.dataset.ts];const o=styleObj(st,{k:"text",text:st.ur?(ur?"اپنا ٹیکسٹ":"اردو ٹیکسٹ"):(ur?"Your Text":"Your Text"),w:Math.round(doc.w*.75),al:"center"});o.size=Math.round(st.size*m/1080);addObj(o)}});
+const R_=v=>v==null?v:(v.length<3&&v!=="none"?"@"+v:v);
+function styleObj(st,o){["bg","stroke","grad","glow","hs","shd","bgo","pad","ls","it","up"].forEach(k=>delete o[k]);
+ Object.assign(o,{f:st.f,wt:st.wt,col:R_(st.col)||"@d"});if(st.it)o.it=1;if(st.up)o.up=1;if(st.ls)o.ls=st.ls;if(st.stroke){o.stroke=R_(st.stroke);o.sw=st.sw}
+ if(st.grad)o.grad=st.grad.map(R_);if(st.glow)o.glow=R_(st.glow);if(st.hs)o.hs=R_(st.hs);if(st.bg)o.bg=R_(st.bg);if(st.sh)o.shd={x:0,y:5,b:6,o:.35};return o}
+
+/* --- فوٹو --- */
+let UPS=[];try{UPS=JSON.parse(localStorage.getItem("cc_poster_up")||"[]")}catch(e){}
+function renderUploads(){$("panelBody").innerHTML=`<label class="btn primary wide">⬆ ${t("upload")}<input type="file" accept="image/*" multiple id="upMany" hidden></label><p class="muted">${t("upTip")}</p><div class="ugrid">${UPS.map((u,i)=>`<div class="ui"><img src="${u}" data-up="${i}"><button type="button" class="tdel" data-updel="${i}">✕</button></div>`).join("")}</div>`;
+ $("upMany").onchange=e=>{[...e.target.files].forEach(f=>readImg(f,src=>{UPS.unshift(src);UPS=UPS.slice(0,12);try{localStorage.setItem("cc_poster_up",JSON.stringify(UPS))}catch(er){UPS=UPS.slice(0,4);try{localStorage.setItem("cc_poster_up",JSON.stringify(UPS))}catch(e2){}}renderUploads();usePhoto(src)}));e.target.value=""}}
+function readImg(f,cb,max){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=max||1600,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+ const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);const png=/png|webp|gif/.test(f.type);cb(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.88),c.width/c.height)};im.src=r.result};r.readAsDataURL(f)}
+function usePhoto(src){const o=doc.objs.find(q=>q.id===sel);if(o&&o.k==="img"){pushHist();o.src=src;draw();refreshPanel();return}
+ const im=new Image();im.onload=()=>{const m=Math.min(doc.w,doc.h)*.5,ar=im.width/im.height;addObj({k:"img",mask:"rect",src,w:Math.round(ar>=1?m:m*ar),h:Math.round(ar>=1?m/ar:m),r:0})};im.src=src}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="uploads")return;const d=e.target.closest("[data-updel]");if(d){UPS.splice(+d.dataset.updel,1);try{localStorage.setItem("cc_poster_up",JSON.stringify(UPS))}catch(er){}renderUploads();return}
+ const u=e.target.closest("[data-up]");if(u)usePhoto(UPS[+u.dataset.up])});
+$("upIn").onchange=e=>{const f=e.target.files[0];e.target.value="";readImg(f,src=>{UPS.unshift(src);UPS=UPS.slice(0,12);try{localStorage.setItem("cc_poster_up",JSON.stringify(UPS))}catch(er){}usePhoto(src)})};
+/* فائل کینوس پر چھوڑیں */
+$("canvasWrap").addEventListener("dragover",e=>e.preventDefault());
+$("canvasWrap").addEventListener("drop",e=>{e.preventDefault();const f=[...(e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(!f)return;const g=document.elementFromPoint(e.clientX,e.clientY);const gg=g&&g.closest&&g.closest("[data-id]");
+ if(gg){const o=doc.objs.find(q=>q.id===gg.dataset.id);if(o&&o.k==="img")sel=o.id}readImg(f,src=>{UPS.unshift(src);UPS=UPS.slice(0,12);try{localStorage.setItem("cc_poster_up",JSON.stringify(UPS))}catch(er){}usePhoto(src)})});
+
+/* --- رنگ کنٹرول --- */
+const ROLES=["@a","@b","@d","@l","@w","@k"];
+let RECENT=[];try{RECENT=JSON.parse(localStorage.getItem("cc_poster_rc")||"[]")}catch(e){}
+function hexOf(v){const c=col(v,PAL());return/^#[0-9a-f]{6}$/i.test(c)?c:"#000000"}
+function colorCtl(id,label,v,allowNone){const P=PAL();return`<div class="cc" data-cc="${id}"><label>${label}</label><div class="sw">${allowNone?`<button type="button" class="swn ${!v||v==="none"?"on":""}" data-cv="none" title="none">⦸</button>`:""}${ROLES.map(r=>`<button type="button" data-cv="${r}" class="${v===r?"on":""}" style="background:${col(r,P)}"></button>`).join("")}${RECENT.slice(0,5).map(c=>`<button type="button" data-cv="${c}" class="${v===c?"on":""}" style="background:${c}"></button>`).join("")}<input type="color" data-cpick="${id}" value="${hexOf(v&&v!=="none"?v:"#000000")}"></div></div>`}
+function addRecent(c){RECENT=[c,...RECENT.filter(x=>x!==c)].slice(0,8);try{localStorage.setItem("cc_poster_rc",JSON.stringify(RECENT))}catch(e){}}
+let CCB={};/* id -> function(value) */
+$("panelBody").addEventListener("click",e=>{const b=e.target.closest("[data-cv]");if(!b)return;const w=b.closest("[data-cc]");if(!w||!CCB[w.dataset.cc])return;CCB[w.dataset.cc](b.dataset.cv,true);refreshPanel()});
+$("panelBody").addEventListener("input",e=>{const p=e.target.dataset.cpick;if(p&&CCB[p]){CCB[p](e.target.value,false)}});
+$("panelBody").addEventListener("change",e=>{const p=e.target.dataset.cpick;if(p&&CCB[p]){addRecent(e.target.value);refreshPanel()}});
+
+/* --- پس منظر --- */
+const GRADS=[["@a","@b"],["@a","@ad"],["@d","@a"],["@l","@al"],["#ff9a9e","#fad0c4"],["#a18cd1","#fbc2eb"],["#f6d365","#fda085"],["#84fab0","#8fd3f4"],["#4facfe","#00f2fe"],["#43e97b","#38f9d7"],["#fa709a","#fee140"],["#30cfd0","#330867"],
+ ["#0f2027","#2c5364"],["#141e30","#243b55"],["#ff512f","#dd2476"],["#1d976c","#93f9b9"],["#e65c00","#f9d423"],["#3a1c71","#ffaf7b"],["#000428","#004e92"],["#b8892b","#f5d27a"],["#01411c","#16a34a"],["#ee0979","#ff6a00"],["#11998e","#38ef7d"],["#232526","#414345"]];
+function renderBg(){const pb=$("panelBody"),b=doc.bg||(doc.bg={t:"solid",c1:"#fff"}),P=PAL();
+ CCB={bg1:(v,c)=>{pushHist("bg1");b.c1=v;if(b.t!=="solid"&&!b.c2)b.c2="@b";draw()},bg2:(v)=>{pushHist("bg2");b.c2=v;draw()},pc:(v)=>{pushHist("pc");b.patC=v;draw()},ov:(v)=>{pushHist("ov");b.ov=v;draw()}};
+ pb.innerHTML=`<div class="seg3">${["solid","lin","rad"].map(k=>`<button type="button" class="chip ${b.t===k||(!b.t&&k==="solid")?"on":""}" data-bgt="${k}">${k==="solid"?t("bgcolor"):k==="lin"?t("grad")+" ↘":t("grad")+" ◎"}</button>`).join("")}</div>
+ ${colorCtl("bg1",t("color")+" 1",b.c1)}${b.t&&b.t!=="solid"?colorCtl("bg2",t("color")+" 2",b.c2||"@b")+(b.t==="lin"?`<label class="lbl">${t("angle")} <input type="range" min="0" max="360" value="${b.ang==null?135:b.ang}" data-bgr="ang"></label>`:""):""}
+ <h4>${t("grads")}</h4><div class="ggrid">${GRADS.map((g,i)=>`<button type="button" data-grad="${i}" style="background:linear-gradient(135deg,${col(g[0],P)},${col(g[1],P)})"></button>`).join("")}</div>
+ <h4>${t("pats")}</h4><div class="ggrid">${["none",...Object.keys(PATS)].map(k=>`<button type="button" data-pat="${k}" class="${(b.pat||"none")===k?"on":""}" style="background:${col("@l",P)}">${k==="none"?"⦸":`<svg viewBox="0 0 40 40" width="100%" height="100%"><defs><pattern id="pp_${k}" width="13" height="13" patternUnits="userSpaceOnUse">${PATS[k](P.a,13)}</pattern></defs><rect width="40" height="40" fill="url(#pp_${k})"/></svg>`}</button>`).join("")}</div>
+ ${b.pat&&b.pat!=="none"?colorCtl("pc",t("color"),b.patC||"@w")+`<label class="lbl">${t("opacity")} <input type="range" min="2" max="80" value="${Math.round((b.patO==null?.15:b.patO)*100)}" data-bgr="patO"></label><label class="lbl">${t("size")} <input type="range" min="6" max="60" value="${b.patS||22}" data-bgr="patS"></label>`:""}
+ <h4>${t("bgimg")}</h4><div class="row2"><label class="btn sm">⬆ ${t("upload")}<input type="file" accept="image/*" id="bgImgIn" hidden></label>${b.img?`<button type="button" class="btn sm danger" id="bgImgRm">✕</button>`:""}</div>
+ ${b.img?`<label class="lbl">${t("opacity")} <input type="range" min="5" max="100" value="${Math.round((b.imgO==null?1:b.imgO)*100)}" data-bgr="imgO"></label>`:""}
+ <h4>${t("overlay")}</h4>${colorCtl("ov",t("color"),b.ov||"none",true)}${b.ov&&b.ov!=="none"?`<label class="lbl">${t("opacity")} <input type="range" min="5" max="95" value="${Math.round((b.ovO==null?.4:b.ovO)*100)}" data-bgr="ovO"></label>`:""}`;
+ pb.querySelectorAll("[data-bgr]").forEach(r=>r.oninput=()=>{const k=r.dataset.bgr;pushHist("bgr"+k);b[k]=k==="ang"||k==="patS"?+r.value:+r.value/100;draw()});
+ $("bgImgIn").onchange=e=>readImg(e.target.files[0],src=>{pushHist();b.img=src;draw();renderBg()},2000);if($("bgImgRm"))$("bgImgRm").onclick=()=>{pushHist();b.img="";draw();renderBg()}}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="bg")return;const b=doc.bg;
+ const tb=e.target.closest("[data-bgt]");if(tb){pushHist();b.t=tb.dataset.bgt;if(b.t!=="solid"&&!b.c2)b.c2="@b";draw();renderBg();return}
+ const g=e.target.closest("[data-grad]");if(g){pushHist();const G=GRADS[+g.dataset.grad];b.t="lin";b.c1=G[0];b.c2=G[1];draw();renderBg();return}
+ const p=e.target.closest("[data-pat]");if(p){pushHist();b.pat=p.dataset.pat==="none"?"":p.dataset.pat;if(b.pat&&!b.patC)b.patC=isDark(col(b.c1,PAL()))?"@w":"@a";draw();renderBg()}});
+
+/* --- رنگ تھیم --- */
+function renderColors(){const pb=$("panelBody"),cp=doc.cp;
+ CCB={};["a","b","d","l"].forEach(k=>{CCB["cp"+k]=(v)=>{pushHist("cp"+k);if(!doc.cp)doc.cp=Object.assign({n:"Custom"},PALS[doc.pal||0]);doc.cp[k]=v[0]==="@"?col(v,PALS[doc.pal||0]):v;draw()}});
+ pb.innerHTML=`<h4>${t("pals")}</h4><div class="pgrid">${PALS.map((p,i)=>`<button type="button" class="pal ${!cp&&(doc.pal||0)===i?"on":""}" data-pal="${i}"><i style="background:${p.a}"></i><i style="background:${p.b}"></i><i style="background:${p.d}"></i><i style="background:${p.l}"></i><small>${p.n}</small></button>`).join("")}</div>
+ <h4>${t("custom")}</h4><div class="cpg">${["a","b","d","l"].map(k=>`<label class="cpick"><input type="color" data-cpk="${k}" value="${(cp||PALS[doc.pal||0])[k]}">${t("c_"+k)}</label>`).join("")}</div>`;
+ pb.querySelectorAll("[data-cpk]").forEach(inp=>inp.oninput=()=>{const k=inp.dataset.cpk;pushHist("cp"+k);if(!doc.cp)doc.cp=Object.assign({},PALS[doc.pal||0],{n:"Custom"});doc.cp[k]=inp.value;draw()})}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="colors")return;const p=e.target.closest("[data-pal]");if(p){pushHist();doc.pal=+p.dataset.pal;delete doc.cp;draw();renderColors()}});
+
+/* --- میری معلومات (برانڈ) --- */
+function renderBrand(){const pb=$("panelBody");
+ pb.innerHTML=`<p class="muted">${t("brandTip")}</p><label class="lbl2">${t("bname")}</label><input class="inp" id="bName" value="${esc(BRAND.name||"")}">
+ <label class="lbl2">${t("bphone")}</label><input class="inp" id="bPhone" value="${esc(BRAND.phone||"")}" dir="ltr"><label class="lbl2">${t("bweb")}</label><input class="inp" id="bWeb" value="${esc(BRAND.web||"")}" dir="ltr">
+ <label class="lbl2">${t("baddr")}</label><input class="inp" id="bAddr" value="${esc(BRAND.addr||"")}"><label class="lbl2">${t("blogo")}</label>
+ <div class="row2"><div class="blogo">${BRAND.logo?`<img src="${BRAND.logo}">`:"🏷️"}</div><label class="btn sm">⬆<input type="file" accept="image/*" id="bLogoIn" hidden></label>${BRAND.logo?`<button type="button" class="btn sm danger" id="bLogoRm">✕</button>`:""}</div>
+ <button type="button" class="btn primary wide" id="bApply">✔ ${t("bapply")}</button><button type="button" class="btn wide" id="bSave">💾 ${t("bsave")}</button>`;
+ const read=()=>{BRAND.name=$("bName").value.trim();BRAND.phone=$("bPhone").value.trim();BRAND.web=$("bWeb").value.trim();BRAND.addr=$("bAddr").value.trim()};
+ const store=()=>{read();BRAND.v=(BRAND.v||0)+1;try{localStorage.setItem("cc_poster_brand",JSON.stringify(BRAND))}catch(e){toast(t("storeFull"))}};
+ $("bSave").onclick=()=>{store();toast("✓ "+t("saved"))};
+ $("bLogoIn").onchange=e=>readImg(e.target.files[0],src=>{BRAND.logo=src;store();renderBrand()},500);if($("bLogoRm"))$("bLogoRm").onclick=()=>{BRAND.logo="";store();renderBrand()};
+ $("bApply").onclick=()=>{store();pushHist();const C={name:BRAND.name,phone:BRAND.phone,web:BRAND.web,addr:BRAND.addr};
+  doc.objs.forEach(o=>{if(o.k==="text"&&C[o.tag]){o.text=C[o.tag]}if(o.tag==="logo"&&BRAND.logo){Object.assign(o,{k:"img",mask:"circle",src:BRAND.logo});delete o.ic;delete o.bgc}});draw();toast("✓")}}
+
+/* --- سائز --- */
+function renderSize(){const pb=$("panelBody");
+ pb.innerHTML=SIZES.map(([k,en,ur,w,h])=>`<button type="button" class="eb wide sz ${doc.w===w&&doc.h===h?"on":""}" data-sz="${w}x${h}"><span class="szb" style="aspect-ratio:${w}/${h}"></span><b>${lang==="ur"?ur:en}</b><small>${w}×${h}</small></button>`).join("")+
+ `<h4>${t("csize")}</h4><div class="row2"><input class="inp" id="cW" type="number" value="${doc.w}" title="${t("w")}">×<input class="inp" id="cH" type="number" value="${doc.h}" title="${t("h")}"><button type="button" class="btn primary" id="cApply">${t("apply")}</button></div>
+ ${doc.tpl?`<label class="ck"><input type="checkbox" id="magicRs" ${dirty?"":"checked"}>${t("magic")}</label>`:""}`;
+ $("cApply").onclick=()=>resize(+$("cW").value,+$("cH").value)}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="size")return;const b=e.target.closest("[data-sz]");if(b){const[w,h]=b.dataset.sz.split("x").map(Number);resize(w,h)}});
+function resize(W,H){if(!(W>=100&&H>=100&&W<=6000&&H<=6000))return;const magic=$("magicRs")&&$("magicRs").checked&&doc.tpl;pushHist();
+ if(magic){const[li,ti]=doc.tpl,pal=doc.pal,cp=doc.cp;doc=buildLayout(li,ti,pal,W,H,lang);if(cp)doc.cp=cp}
+ else{const s=Math.min(W/doc.w,H/doc.h),ox=(W-doc.w*s)/2,oy=(H-doc.h*s)/2;doc.objs.forEach(o=>{o.x=o.x*s+ox;o.y=o.y*s+oy;o.w*=s;o.h*=s;if(o.size)o.size*=s;if(o.sw)o.sw*=s;if(o.ls)o.ls*=s;if(o.r)o.r*=s});
+  /* پورے پیج پر پھیلی چیزیں (پٹیاں) نئی چوڑائی میں */
+  doc.objs.forEach(o=>{if(o.k==="shape"&&o.w>=W*.98-2*ox&&ox>0){o.x=0;o.w=W}if(o.k==="shape"&&o.h>=H*.98-2*oy&&oy>0){o.y=0;o.h=H}});doc.w=W;doc.h=H;delete doc.tpl}
+ sel=null;fitMode=true;TPL_CACHE.clear();draw();renderSize();toast("✓ "+t("resized"))}
+
+/* --- لیئرز --- */
+const KN={text:"🔤",shape:"⬛",img:"🖼️",icon:"⭐",emoji:"😀"};
+function renderLayers(){const pb=$("panelBody");
+ pb.innerHTML=doc.objs.slice().reverse().map(o=>`<div class="lay ${o.id===sel?"on":""}" data-lid="${o.id}"><span>${KN[o.k]||"▫"}</span><b>${esc(o.k==="text"?o.text.slice(0,28):o.k==="shape"?o.sh:o.k==="icon"?o.ic:o.k==="emoji"?o.ch:(o.src?"Photo":t("ph")))}</b>
+ <button type="button" data-la="hid" title="${t("hidden")}">${o.hid?"🙈":"👁"}</button><button type="button" data-la="lock">${o.lock?"🔒":"🔓"}</button><button type="button" data-la="up">▲</button><button type="button" data-la="dn">▼</button><button type="button" data-la="del">✕</button></div>`).join("")||`<p class="muted">${t("empty")}</p>`}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="layers")return;const r=e.target.closest("[data-lid]");if(!r)return;const id=r.dataset.lid,b=e.target.closest("[data-la]");sel=id;
+ if(b){const a=b.dataset.la,i=doc.objs.findIndex(o=>o.id===id),o=doc.objs[i];pushHist();if(a==="hid")o.hid=!o.hid;if(a==="lock")o.lock=!o.lock;if(a==="del"){doc.objs.splice(i,1);sel=null}
+  if(a==="up"&&i<doc.objs.length-1){doc.objs[i]=doc.objs[i+1];doc.objs[i+1]=o}if(a==="dn"&&i>0){doc.objs[i]=doc.objs[i-1];doc.objs[i-1]=o}}draw();renderLayers()});
+
+/* --- ایڈٹ --- */
+function rng(key,label,v,min,max,step){return`<label class="lbl">${label} <b>${v}</b><input type="range" data-r="${key}" min="${min}" max="${max}" step="${step||1}" value="${v}"></label>`}
+function tog(key,label,on){return`<button type="button" class="chip ${on?"on":""}" data-tg="${key}">${label}</button>`}
+function upd(fn,key){const o=doc.objs.find(q=>q.id===sel);if(!o)return;pushHist(key);fn(o);draw()}
+function renderEdit(){const pb=$("panelBody"),o=doc.objs.find(q=>q.id===sel);CCB={};
+ if(!o){pb.innerHTML=`<p class="muted">${t("nosel")}</p><p class="muted">${t("tipKeys")}</p>`;return}
+ let h=`<div class="tools">${["dup","del","lock"].map(a=>`<button type="button" class="btn sm ${a==="del"?"danger":""}" data-act="${a}">${a==="dup"?"⧉":a==="del"?"🗑":(o.lock?"🔒":"🔓")} ${a==="lock"&&o.lock?t("unlock"):t(a)}</button>`).join("")}</div>`;
+ if(o.k==="text"){
+  CCB.tc=(v)=>upd(q=>{q.col=v;delete q.grad},"tc");CCB.tg1=(v)=>upd(q=>{q.grad=[v,(q.grad||[])[1]||"@b"]},"tg1");CCB.tg2=(v)=>upd(q=>{q.grad=[(q.grad||[])[0]||"@a",v]},"tg2");
+  CCB.ts=(v)=>upd(q=>{q.stroke=v;if(!q.sw)q.sw=Math.max(1,q.size*.04)},"ts");CCB.tb=(v)=>upd(q=>{q.bg=v},"tb");CCB.tgl=(v)=>upd(q=>{q.glow=v},"tgl");CCB.ths=(v)=>upd(q=>{q.hs=v},"ths");
+  h+=`<h4>${t("content")}</h4><textarea class="inp" id="eText" rows="3" dir="auto">${esc(o.text)}</textarea>
+  <div class="row2"><select class="inp grow" id="eFont">${FONTS.map(f=>`<option value="${esc(f[0])}" ${o.f===f[0]?"selected":""} style="font-family:'${f[0]}'">${esc(f[1])}</option>`).join("")}</select>
+  <button type="button" class="btn sm" data-fs="-1">−</button><input class="inp num" id="eSize" type="number" value="${Math.round(o.size)}"><button type="button" class="btn sm" data-fs="1">+</button></div>
+  <div class="chips">${tog("wt",`<b>B</b>`,o.wt>=700)}${tog("it",`<i>I</i>`,o.it)}${tog("ul",`<u>U</u>`,o.ul)}${tog("up","AA",o.up)}
+  ${["left","center","right"].map(a=>`<button type="button" class="chip ${(o.al||"center")===a?"on":""}" data-al="${a}">${a==="left"?"⯇":a==="center"?"≡":"⯈"}</button>`).join("")}</div>
+  ${o.grad?colorCtl("tg1",t("grad")+" 1",o.grad[0])+colorCtl("tg2",t("grad")+" 2",o.grad[1]):colorCtl("tc",t("color"),o.col)}
+  <div class="chips">${tog("grad",t("grad"),!!o.grad)}${tog("stroke",t("outline"),!!(o.stroke&&o.stroke!=="none"))}${tog("bg",t("highlight"),!!(o.bg&&o.bg!=="none"))}${tog("glow",t("glow"),!!o.glow)}${tog("hs",t("hshadow"),!!o.hs)}${tog("shd",t("shadow"),!!o.shd)}</div>
+  ${o.grad?rng("gang",t("angle"),o.gang==null?90:o.gang,0,360):""}
+  ${o.stroke&&o.stroke!=="none"?colorCtl("ts",t("outline"),o.stroke)+rng("sw",t("width"),r2(o.sw||2),.5,Math.max(20,Math.round(o.size*.2)),.5):""}
+  ${o.bg&&o.bg!=="none"?colorCtl("tb",t("highlight"),o.bg)+rng("pad",t("spacing"),r2(o.pad==null?.35:o.pad),0,1.5,.05)+rng("bgr",t("radius"),r2(o.bgr==null?.25:o.bgr),0,1.5,.05)+`<div class="chips">${tog("bgo",t("outline"),o.bgo)}</div>`:""}
+  ${o.glow?colorCtl("tgl",t("glow"),o.glow):""}${o.hs?colorCtl("ths",t("hshadow"),o.hs):""}
+  ${rng("ls",t("ls"),r2(o.ls||0),-5,Math.round(o.size*.5),.5)}${rng("lh",t("lh"),r2(o.lh||(isNast(o.f)?1.85:1.22)),.7,3,.05)}
+  <h4>${t("tstyles")}</h4><div class="chips">${TSTY.map((s,i)=>`<button type="button" class="chip" data-tsa="${i}" style="font-family:'${s.f}'">${esc(s.n)}</button>`).join("")}</div>`}
+ if(o.k==="shape"){CCB.sf=(v)=>upd(q=>{q.fill=v;delete q.grad},"sf");CCB.sg1=(v)=>upd(q=>{q.grad=[v,(q.grad||[])[1]||"@b"]},"sg1");CCB.sg2=(v)=>upd(q=>{q.grad=[(q.grad||[])[0]||"@a",v]},"sg2");CCB.ss=(v)=>upd(q=>{q.stroke=v;if(!q.sw)q.sw=4},"ss");
+  h+=`<h4>${t("shape")}</h4><div class="egrid g6">${SHAPES.map(([k])=>`<button type="button" class="eb ${o.sh===k?"on":""}" data-chsh="${k}"><svg viewBox="-6 -6 112 112" width="22" height="22">${shapePrev(k,PAL())}</svg></button>`).join("")}</div>
+  ${o.grad?colorCtl("sg1",t("grad")+" 1",o.grad[0])+colorCtl("sg2",t("grad")+" 2",o.grad[1])+rng("gang",t("angle"),o.gang==null?135:o.gang,0,360):colorCtl("sf",t("fill"),o.fill,true)}
+  <div class="chips">${tog("grad",t("grad"),!!o.grad)}${tog("shd",t("shadow"),!!o.shd)}</div>${colorCtl("ss",t("stroke"),o.stroke||"none",true)}${o.stroke&&o.stroke!=="none"||/line|dash/.test(o.sh)?rng("sw",t("width"),r2(o.sw||2),1,80):""}
+  ${o.sh==="rect"?rng("r",t("radius"),Math.round(o.r||0),0,Math.round(Math.min(o.w,o.h)/2)):""}${o.sh==="dots"?rng("n","n",o.n||6,2,20):""}`}
+ if(o.k==="img"){CCB.is=(v)=>upd(q=>{q.stroke=v;if(!q.sw)q.sw=Math.round(Math.min(q.w,q.h)*.02)},"is");const fl=o.flt||{};
+  h+=`<button type="button" class="btn primary wide" id="eReplace">🖼️ ${o.src?t("replace"):t("putPhoto")}</button>${o.src?`<button type="button" class="btn wide" id="eRmPh">✕ ${t("rmphoto")}</button>`:""}
+  <h4>${t("mask")}</h4><div class="egrid g5">${MASKS.map(([k])=>`<button type="button" class="eb ${(o.mask||"rect")===k?"on":""}" data-mask="${k}"><svg viewBox="-6 -6 112 112" width="24" height="24"><path d="${shapeD(k,100,100,14)}" fill="currentColor"/></svg></button>`).join("")}</div>
+  ${(o.mask||"rect")==="rect"?rng("r",t("radius"),Math.round(o.r||0),0,Math.round(Math.min(o.w,o.h)/2)):""}
+  <div class="chips"><button type="button" class="chip ${o.fit!=="contain"?"on":""}" data-fit="cover">${t("fitc")}</button><button type="button" class="chip ${o.fit==="contain"?"on":""}" data-fit="contain">${t("fitn")}</button>${tog("shd",t("shadow"),!!o.shd)}</div>
+  ${o.src?rng("br",t("bright"),r2(fl.br||1),.3,2,.05)+rng("sat",t("sat"),r2(fl.sat==null?1:fl.sat),0,2.5,.05):""}
+  ${colorCtl("is",t("stroke"),o.stroke||"none",true)}${o.stroke&&o.stroke!=="none"?rng("sw",t("width"),Math.round(o.sw||6),1,80):""}`}
+ if(o.k==="icon"){CCB.ic=(v)=>upd(q=>{q.col=v},"ic");CCB.ib=(v)=>upd(q=>{q.bgc=v},"ib");
+  h+=colorCtl("ic",t("color"),o.col)+colorCtl("ib",t("bgc"),o.bgc||"none",true)+rng("iw",t("width"),r2(o.iw||2),.5,4,.1)+`<div class="chips">${tog("solid",t("solid"),o.solid)}${tog("shd",t("shadow"),!!o.shd)}</div>
+  <h4>${t("icon")}</h4><div class="egrid g6">${ICON_KEYS.map(k=>`<button type="button" class="eb ${o.ic===k?"on":""}" data-chic="${k}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="${ICONS[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}</div>`}
+ if(o.k==="emoji")h+=`<h4>${t("emoji")}</h4><div class="egrid g6 em">${EMOJI.map(ch=>`<button type="button" class="eb ${o.ch===ch?"on":""}" data-chem="${ch}">${ch}</button>`).join("")}</div><div class="chips">${tog("shd",t("shadow"),!!o.shd)}</div>`;
+ if(o.shd){CCB.shc=(v)=>upd(q=>{q.shd.c=v},"shc");h+=`<h4>${t("shadow")}</h4>${colorCtl("shc",t("color"),o.shd.c||"#000000")}${rng("shb",t("blur"),o.shd.b==null?8:o.shd.b,0,60)}${rng("shy",t("angle")+" ↕",o.shd.y==null?6:o.shd.y,-60,60)}${rng("sho",t("opacity"),Math.round((o.shd.o==null?.35:o.shd.o)*100),5,100)}`}
+ h+=`<h4>${t("opacity")} / ${t("rotate")}</h4>${rng("op",t("opacity"),Math.round((o.op==null?1:o.op)*100),5,100)}${rng("rot",t("rotate"),Math.round(o.rot||0),-180,180)}
+ <h4>${t("pos")}</h4><div class="tools">${[["alL","⇤"],["alC","↔"],["alR","⇥"],["alT","⤒"],["alM","↕"],["alB","⤓"]].map(([a,i])=>`<button type="button" class="btn sm" data-act="${a}">${i}</button>`).join("")}<button type="button" class="btn sm" data-act="flipH">${t("flipH")}</button><button type="button" class="btn sm" data-act="flipV">${t("flipV")}</button></div>
+ <h4>${t("arrange")}</h4><div class="tools">${["front","fwd","bwd","back"].map(a=>`<button type="button" class="btn sm" data-act="${a}">${t(a)}</button>`).join("")}</div>
+ <div class="g4"><label>X<input class="inp" type="number" data-xy="x" value="${Math.round(o.x)}"></label><label>Y<input class="inp" type="number" data-xy="y" value="${Math.round(o.y)}"></label><label>${t("w")}<input class="inp" type="number" data-xy="w" value="${Math.round(o.w)}"></label>${o.k!=="text"?`<label>${t("h")}<input class="inp" type="number" data-xy="h" value="${Math.round(o.h)}"></label>`:""}</div>`;
+ pb.innerHTML=h;
+ if($("eText"))$("eText").oninput=e=>upd(q=>{q.text=e.target.value},"text");
+ if($("eFont"))$("eFont").onchange=e=>{upd(q=>{q.f=e.target.value;if(isNast(q.f)&&!q.lh)q.lh=1.85});document.fonts&&document.fonts.load(`20px '${e.target.value}'`).then(()=>draw())};
+ if($("eSize"))$("eSize").oninput=e=>{const v=+e.target.value;if(v>=2)upd(q=>{q.size=v},"size")};
+ if($("eReplace"))$("eReplace").onclick=()=>$("upIn").click();if($("eRmPh"))$("eRmPh").onclick=()=>upd(q=>{q.src=""});
+ pb.querySelectorAll("[data-r]").forEach(r=>r.oninput=()=>{const k=r.dataset.r,v=+r.value;r.previousElementSibling.textContent=v;upd(q=>{
+  if(k==="op")q.op=v/100;else if(k==="br"||k==="sat"){q.flt=q.flt||{};q.flt[k]=v}else if(k==="shb")q.shd.b=v;else if(k==="shy")q.shd.y=v;else if(k==="sho")q.shd.o=v/100;else q[k]=v},"r"+k)});
+ pb.querySelectorAll("[data-xy]").forEach(i=>i.oninput=()=>{const v=+i.value;if(isFinite(v))upd(q=>{q[i.dataset.xy]=v},"xy"+i.dataset.xy)})}
+$("panelBody").addEventListener("click",e=>{if(curPanel!=="edit")return;const o=doc.objs.find(q=>q.id===sel);
+ const a=e.target.closest("[data-act]");if(a){act(a.dataset.act);return}if(!o)return;
+ const tg=e.target.closest("[data-tg]");if(tg){const k=tg.dataset.tg;upd(q=>{
+  if(k==="wt")q.wt=q.wt>=700?400:700;else if(k==="grad"){if(q.grad)delete q.grad;else q.grad=[q.k==="text"?(q.col&&q.col!=="none"?q.col:"@a"):(q.fill||"@a"),"@b"]}
+  else if(k==="stroke"){if(q.stroke&&q.stroke!=="none")delete q.stroke;else{q.stroke="@d";q.sw=Math.max(1,q.size*.04)}}
+  else if(k==="bg"){if(q.bg&&q.bg!=="none")delete q.bg;else q.bg="@a"}else if(k==="glow"){if(q.glow)delete q.glow;else q.glow="@a"}else if(k==="hs"){if(q.hs)delete q.hs;else q.hs="@d"}
+  else if(k==="shd"){if(q.shd)delete q.shd;else q.shd={x:0,y:Math.round(Math.min(doc.w,doc.h)*.008),b:Math.round(Math.min(doc.w,doc.h)*.012),o:.35,c:"#000000"}}
+  else q[k]=q[k]?0:1});renderEdit();return}
+ const al=e.target.closest("[data-al]");if(al){upd(q=>{q.al=al.dataset.al});renderEdit();return}
+ const fs=e.target.closest("[data-fs]");if(fs){upd(q=>{q.size=Math.max(2,Math.round(q.size*(fs.dataset.fs==="1"?1.1:.9)))});renderEdit();return}
+ const ts=e.target.closest("[data-tsa]");if(ts){const st=TSTY[+ts.dataset.tsa];upd(q=>{styleObj(st,q)});document.fonts&&document.fonts.load(`20px '${st.f}'`).then(()=>draw());renderEdit();return}
+ const cs=e.target.closest("[data-chsh]");if(cs){upd(q=>{q.sh=cs.dataset.chsh});renderEdit();return}
+ const mk=e.target.closest("[data-mask]");if(mk){upd(q=>{q.mask=mk.dataset.mask;if(/circle|hex|star|heart|diamond|blob/.test(q.mask)){const s=Math.min(q.w,q.h);q.x+=(q.w-s)/2;q.y+=(q.h-s)/2;q.w=q.h=s}});renderEdit();return}
+ const ft=e.target.closest("[data-fit]");if(ft){upd(q=>{q.fit=ft.dataset.fit});renderEdit();return}
+ const ci=e.target.closest("[data-chic]");if(ci){upd(q=>{q.ic=ci.dataset.chic});renderEdit();return}
+ const ce=e.target.closest("[data-chem]");if(ce){upd(q=>{q.ch=ce.dataset.chem});renderEdit();return}});
+
+/* ===== فونٹ PNG میں شامل کرنا (انٹرنیٹ ہو تو) ===== */
+const FONT_CACHE={};
+async function fontCss(fams){let css="";for(const f of fams){if(FONT_CACHE[f]!=null){css+=FONT_CACHE[f];continue}let out="";
+ try{const q=f.replace(/ /g,"+")+(/(Poppins|Montserrat|Raleway|Playfair Display|Oswald|Roboto Slab|Noto Naskh Arabic|Noto Nastaliq Urdu|Cinzel|Reem Kufi|Amiri|Markazi Text)/.test(f)?":wght@400;700":"");
+  const r=await fetch("https://fonts.googleapis.com/css2?family="+q+"&display=swap");let txt=await r.text();const urls=[...new Set((txt.match(/url\((https:[^)]+)\)/g)||[]).map(u=>u.slice(4,-1)))];
+  for(const u of urls){try{const b=await(await fetch(u)).blob();const d=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});txt=txt.split(u).join(d)}catch(e){}}out=txt}catch(e){out=""}
+ FONT_CACHE[f]=out;css+=out}return css}
+async function exportSvg(){const fams=[...new Set(doc.objs.filter(o=>o.k==="text"&&!o.hid).map(o=>o.f||"Poppins").concat(["Noto Naskh Arabic"]))];let css="";try{css=await fontCss(fams)}catch(e){}
+ const d=doc.cp?Object.assign({},doc,{pal:-1}):doc;if(doc.cp)PALS[-1]=doc.cp;let s=svgString(d,false);if(css)s=s.replace("<defs>",`<defs><style>${css}</style>`);return s}
+async function toCanvas(scale){toast(t("exporting"));try{await document.fonts.ready}catch(e){}const s=await exportSvg();
+ return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=Math.round(doc.w*scale);c.height=Math.round(doc.h*scale);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);ok(c)};
+  img.onerror=()=>{alert("Export error");no()};img.src=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}))})}
+const fname=()=>($("fileName").value||"poster").replace(/[\\/:*?"<>|]+/g,"_");
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const qScale=()=>{const v=+($("qSel")&&$("qSel").value)||2;return Math.min(v,Math.max(1,6000/Math.max(doc.w,doc.h)))};
+$("dlBtn").onclick=e=>{e.stopPropagation();$("dlMenu").classList.toggle("hide");$("thmenu").classList.add("hide")};
+$("dlMenu").addEventListener("click",async e=>{e.stopPropagation();const b=e.target.closest("[data-dl]");if(!b)return;$("dlMenu").classList.add("hide");const k=b.dataset.dl;sel=null;drawSel();
+ if(k==="png"){const c=await toCanvas(qScale());c.toBlob(bl=>{dl(bl,fname()+".png");toast("✓ "+t("done"))},"image/png")}
+ if(k==="jpg"){const c=await toCanvas(qScale());c.toBlob(bl=>{dl(bl,fname()+".jpg");toast("✓ "+t("done"))},"image/jpeg",.93)}
+ if(k==="pdf"){const c=await toCanvas(Math.min(2,qScale()));const w=window.open("","_blank");if(!w){alert("Popup blocked");return}const mm=v=>(v*25.4/96).toFixed(1);
+  w.document.write(`<html><head><title>${esc(fname())}</title><style>@page{size:${mm(doc.w)}mm ${mm(doc.h)}mm;margin:0}html,body{margin:0}img{width:100%;height:auto;display:block}</style><style id="m-fix">
+/* موبائل لے آؤٹ (صرف چھوٹی سکرین؛ کمپیوٹر پر کوئی فرق نہیں) */
+@media (max-width:640px){
+  #app{grid-template-columns:minmax(0,1fr)!important}
+  .topbar{flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:6px 8px!important;min-width:0;max-width:100%}
+  .topbar .tl,.topbar .tr{display:flex!important;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+  .topbar .tl,.topbar .tr{width:100%;max-width:100%;box-sizing:border-box;align-self:stretch}
+  .topbar .tl{flex-wrap:nowrap}
+  .topbar .tl .fname{flex:1;min-width:0;width:auto!important}
+  .topbar .tr{justify-content:space-between}
+  .topbar .tr .btn:not(.primary) span{display:none}
+  .topbar .tr .btn{padding:4px 8px!important;font-size:12px!important;min-height:32px!important}
+  .topbar .seg button{padding:4px 9px;min-width:30px}
+}
+</style>
+</head><body><img src="${c.toDataURL("image/jpeg",.95)}" onload="setTimeout(()=>print(),300)"></body></html>`);w.document.close()}
+ if(k==="share"){const c=await toCanvas(qScale());c.toBlob(async bl=>{const f=new File([bl],fname()+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fname()})}catch(er){}}else{dl(bl,fname()+".png")}},"image/png")}
+ if(k==="json")dl(new Blob([JSON.stringify({app:"cc-poster",name:fname(),doc})],{type:"application/json"}),fname()+".json");
+ if(k==="open")$("openIn").click();
+ if(k==="new"&&confirm(t("confirmNew"))){pushHist();doc={w:doc.w,h:doc.h,pal:doc.pal||0,bg:{t:"solid",c1:"#ffffff"},objs:[]};sel=null;draw();refreshPanel(true)}});
+$("qSel").addEventListener("click",e=>e.stopPropagation());
+$("openIn").onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value="";const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);pushHist();doc=j.doc||j;if(j.name)$("fileName").value=j.name;sel=null;fitMode=true;draw();refreshPanel(true);toast("✓")}catch(err){alert("JSON error")}};r.readAsText(f)};
+function saveMine(){let mine=[];try{mine=JSON.parse(localStorage.getItem("cc_poster_docs")||"[]")}catch(e){}const name=$("fileName").value||t("title");const i=mine.findIndex(m=>m.name===name);const it={name,doc:clone(doc),at:Date.now()};if(i>=0)mine.splice(i,1);mine.unshift(it);
+ for(let n=Math.min(mine.length,30);n>0;n--){try{localStorage.setItem("cc_poster_docs",JSON.stringify(mine.slice(0,n)));toast("✓ "+t("saved"));if(curPanel==="designs")renderDesigns();return}catch(e){}}alert(t("storeFull"))}
+$("saveBtn").onclick=saveMine;
+function toast(s){const d=$("toast");d.textContent=s;d.classList.add("on");clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove("on"),1700)}
+$("undoBtn").onclick=undo;$("redoBtn").onclick=redo;
+$("zIn").onclick=()=>{fitMode=false;zoom=Math.min(4,zoom*1.15);setZoom();drawSel()};$("zOut").onclick=()=>{fitMode=false;zoom=Math.max(.05,zoom/1.15);setZoom();drawSel()};$("zFit").onclick=()=>{fitMode=true;setZoom();drawSel()};
+$("canvasWrap").addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();fitMode=false;zoom=Math.max(.05,Math.min(4,zoom*(e.deltaY<0?1.1:1/1.1)));setZoom();drawSel()},{passive:false});
+$("themeBtn").onclick=e=>{e.stopPropagation();$("thmenu").classList.toggle("hide");$("dlMenu").classList.add("hide")};
+$("thmenu").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(b){hpal=+b.dataset.p;try{localStorage.setItem("pal",hpal)}catch(er){}applyHome();$("thmenu").classList.add("hide")}});
+document.addEventListener("click",()=>{$("thmenu").classList.add("hide");$("dlMenu").classList.add("hide")});
+$("langBtn").onclick=()=>{lang=lang==="ur"?"en":"ur";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+const goHome=()=>{location.href="../home.html"};$("backHomeBtn").onclick=goHome;$("brandHome").onclick=goHome;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dataset.dir=lang==="ur"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ $("langBtn").textContent=lang==="ur"?"English":"اردو";document.title=t("title")+" — Computer Center";applyHome();renderRail();$("panelTitle").textContent=t(curPanel);TPL_CACHE.clear();refreshPanel(true);if(doc)draw()}
+/* فونٹ لوڈ ہونے پر دوبارہ ڈرا تاکہ ناپ درست ہو */
+if(document.fonts){document.fonts.ready.then(()=>{TPL_CACHE.clear();if(curPanel==="designs")renderDesigns();draw()});document.fonts.onloadingdone=()=>{clearTimeout(window._fr);window._fr=setTimeout(()=>{TPL_CACHE.clear();draw();if(curPanel==="designs")renderDesigns()},400)}}
+
+/* ===== شروع ===== */
+(function init(){let d=null;try{d=JSON.parse(localStorage.getItem("cc_poster_cur")||"null")}catch(e){}
+ const q=new URLSearchParams(location.search);
+ if(d&&d.doc&&d.doc.objs){doc=d.doc;if(d.name)$("fileName").value=d.name}else{doc=buildLayout(0,0,0,1080,1080,lang);$("fileName").value=(TOPICS[0][lang]||TOPICS[0].en).t}
+ applyLang();if(isMobile())$("app").classList.add("pclosed");renderRail();draw();setTimeout(()=>{fitMode=true;setZoom();drawSel()},80)})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Center — Document Studio (doc3)</title>
+<meta name="theme-color" content="#070b10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23a3e635%22%20stroke-width%3D%227%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2274%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%2338bdf8%22%2F%3E%3C%2Fsvg%3E" id="favIcon">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;
+  --topbar-bg:rgba(11,16,24,.95);--stage-bg:#0b1118;--input-bg:#182433;--btn-bg:#1a2636;
+  --node-on1:#1e3a24;--gold:#a3e635;--lime:#a3e635;--accent-soft:rgba(163,230,53,.18);
+  --accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15);
+  --text:#f1f5f9;--heading:#ffffff;--muted:#94a3b8;--sb-track:#0b1118;--sb-thumb:#65a30d;
+}
+html[data-dir=rtl]{--d:rtl;--ta:right}
+html[data-dir=ltr]{--d:ltr;--ta:left}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--sb-track);border-radius:6px;border:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:var(--sb-thumb);border-radius:6px;border:2px solid var(--sb-track)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+html,body{direction:ltr;height:100dvh;max-height:100dvh;overflow:hidden}
+body{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,var(--bg2) 0%,var(--bg1) 75%);
+  background-color:var(--bg1);display:flex;flex-direction:column;line-height:1.4;
+}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+
+.topbar{
+  direction:ltr;flex:none;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--topbar-bg);
+  backdrop-filter:blur(14px);z-index:40;
+}
+.tl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.brand{display:flex;align-items:center;gap:7px;cursor:pointer}
+.logo{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--gold);overflow:hidden}
+.logo img{width:78%;height:78%;object-fit:contain}
+.brand-name{font-size:13.5px;font-weight:700;color:var(--heading)}
+.page-pill{
+  direction:var(--d);padding:4px 10px;border-radius:8px;border:1.5px solid var(--gold);
+  background:var(--node-on1);color:var(--heading);font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 0 2px var(--accent-soft);
+}
+.doc-select{
+  direction:var(--d);padding:3px 8px;border-radius:6px;border:1px solid var(--gold);
+  background:var(--input-bg);color:var(--heading);font-size:12.5px;font-weight:700;outline:none;cursor:pointer;
+}
+.nav-pill{
+  direction:var(--d);padding:4px 10px;border-radius:7px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:4px;transition:.18s;
+}
+.nav-pill:hover{border-color:var(--gold);color:var(--heading)}
+.back-btn{
+  direction:var(--d);padding:4px 11px;border-radius:7px;border:1.5px solid var(--gold);
+  background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;transition:.2s;
+}
+.back-btn:hover{background:var(--gold);color:var(--gold-btn-text)}
+.rbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--input-bg);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.rbtn:hover{border-color:var(--gold);background:var(--accent-soft)}
+.tw{position:relative}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;background:var(--gold);color:var(--gold-btn-text);font-weight:700;font-size:10.5px}
+
+.workspace-wrap{
+  flex:1;min-height:0;width:100%;max-width:1920px;margin:0 auto;padding:6px 10px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.ed-layout{
+  direction:ltr;flex:1;min-height:0;height:100%;display:grid;
+  grid-template-columns:minmax(0,63%) minmax(310px,37%);gap:10px;align-items:stretch;overflow:hidden;
+}
+.ed-left{
+  height:100%;min-height:0;overflow:hidden;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);padding:6px 8px;display:flex;flex-direction:column;
+  justify-content:space-between;gap:5px;box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.ed-stage{
+  position:relative;flex:1 1 0%;min-height:200px;border-radius:8px;background:var(--stage-bg);
+  border:1px solid var(--line);padding:6px;display:flex;align-items:center;
+  justify-content:center;overflow:auto;
+}
+.ed-stage canvas{
+  border-radius:4px;background:#fff;touch-action:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.55);max-width:100%;max-height:100%;
+  width:auto;height:auto;display:block;cursor:grab;
+}
+.ed-stage canvas:active{cursor:grabbing}
+.ed-stage.fit-width{align-items:flex-start}
+.ed-stage.fit-width canvas{
+  width:98%!important;height:auto!important;max-width:98%!important;max-height:none!important;margin:0 auto;
+}
+.ed-left-ctrl{direction:var(--d);text-align:var(--ta);flex:none;display:flex;flex-direction:column;gap:4px}
+
+.ed-right{
+  direction:ltr;height:100%;min-height:0;overflow-y:scroll;overflow-x:hidden;
+  padding-right:4px;padding-bottom:12px;display:flex;flex-direction:column;gap:7px;
+}
+.ed-right > *{direction:var(--d);text-align:var(--ta);flex:none}
+
+.card{
+  border:1px solid var(--line);background:var(--card);color:var(--text);
+  border-radius:8px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.16);
+}
+.edd{padding:0}
+.edd>summary{
+  cursor:pointer;padding:7px 10px;font-weight:700;color:var(--heading);list-style:none;
+  font-size:12.5px;border-bottom:1px solid transparent;display:flex;align-items:center;justify-content:space-between;
+  background:var(--card2);border-radius:7px;
+}
+.edd[open]>summary{border-bottom-color:var(--line);border-radius:7px 7px 0 0}
+.edd>summary::-webkit-details-marker{display:none}
+.edd>summary::after{content:"▾";opacity:.75;font-size:11px}
+.edd[open]>summary::after{content:"▴"}
+.edd>.cbody{padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+
+.tpl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.tpl-card{
+  padding:5px 6px;border-radius:6px;border:1.5px solid var(--line);background:var(--card2);
+  text-align:var(--ta);display:flex;flex-direction:column;gap:2px;transition:.15s;
+}
+.tpl-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.tpl-card.on{border-color:var(--gold);background:var(--node-on1);box-shadow:0 0 0 1.5px var(--accent-soft)}
+.tpl-top{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.tpl-num{font:700 9.5px Poppins,sans-serif;padding:0 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--gold)}
+.tpl-sw{display:flex;gap:2px;align-items:center}
+.tpl-sw span{width:9px;height:9px;border-radius:3px;border:1px solid rgba(255,255,255,.25)}
+.tpl-card b{font-size:10.5px;color:var(--heading);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl-card small{font-size:9px;color:var(--muted);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fld label{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.fld input[type=text],.fld input[type=number],.fld select,.fld textarea,.in{
+  width:100%;padding:4px 7px;border-radius:5px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:12px;outline:none;
+}
+.fld textarea{resize:vertical;min-height:50px;line-height:1.4}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.in:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--accent-soft)}
+.fld input[type=color]{width:100%;height:26px;padding:0;border:1px solid var(--line);border-radius:5px;background:none;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold);height:16px}
+.chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text);cursor:pointer}
+.chk input{accent-color:var(--gold);width:14px;height:14px}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.btn{
+  background:var(--btn-bg);color:var(--text);border:1px solid var(--line);
+  padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:4px;transition:.16s;
+}
+.btn:hover{border-color:var(--gold);color:var(--heading)}
+.btn.gold,.btn.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold);font-weight:700}
+.btn.big{padding:6px 11px;font-size:12px}
+.btn.danger{border-color:rgba(248,113,113,.45);color:#fca5a5}
+.btn.danger:hover{background:#ef4444;border-color:#ef4444;color:#fff}
+.ed-badge{font:700 10.5px Poppins,sans-serif;padding:2px 7px;border-radius:5px;background:var(--accent-soft);border:1px solid var(--gold);color:var(--accent-text);direction:ltr}
+.sel-box{padding:8px;border-radius:7px;background:var(--card2);border:1.5px solid var(--gold)}
+
+.tbl-cells-wrap{
+  max-height:185px;overflow:auto;border:1px solid var(--line);border-radius:6px;
+  padding:6px;background:var(--stage-bg);display:flex;flex-direction:column;gap:4px;
+}
+.tbl-row-edit{display:grid;gap:4px;align-items:center}
+.tbl-row-edit input{
+  width:100%;padding:3px 6px;border-radius:4px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:11px;
+}
+.tbl-row-edit.hdr input{
+  background:var(--node-on1);border-color:var(--gold);font-weight:700;color:var(--accent-text);
+}
+
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:6px}
+.rec{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:6px}
+.rec b{display:block;font-size:11px;color:var(--heading);margin-bottom:3px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--heading);border:1.5px solid var(--gold);padding:7px 15px;border-radius:8px;z-index:95;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:12.5px;font-weight:600}
+#printRoot{display:none}
+.sheet{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff}
+.sheet.land{width:297mm;height:210mm}
+.sheet img{width:100%;height:100%;display:block}
+
+@media (max-width:900px){
+  .ed-layout{grid-template-columns:minmax(0,55%) minmax(260px,45%);gap:7px}
+  .tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important}
+}
+
+/* ===== کینوا جیسی ڈیزائن گیلری، ٹیب اور AI ===== */
+body.gal .ed-only{display:none!important}
+body.gal .workspace-wrap{display:none}
+body:not(.gal) .gal-view{display:none}
+.gal-view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;max-width:1500px;margin:0 auto;padding:18px 20px 40px;direction:var(--d);text-align:var(--ta)}
+.gal-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.gal-head h1{font-size:22px;color:var(--heading);line-height:1.3}
+.gal-head p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.chip-lbl{font-size:11px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chip{padding:5px 13px;border-radius:99px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold);font-weight:700}
+.gal-sub{font-size:15px;font-weight:700;color:var(--heading);margin:14px 0 10px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:16px}
+.gcard{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column;text-align:var(--ta)}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.35);outline:0}
+.gcard.cur{border-color:var(--gold);box-shadow:0 0 0 2px var(--accent-soft)}
+.gcard .th{height:260px;background:var(--stage-bg);display:flex;align-items:center;justify-content:center;padding:10px}
+.gcard .th img{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.4);background:#fff}
+.gcard .sk{width:62%;height:86%;border-radius:4px;background:linear-gradient(90deg,var(--card2),var(--input-bg),var(--card2));background-size:200% 100%;animation:skl 1.1s linear infinite}
+@keyframes skl{to{background-position:-200% 0}}
+.gcard .meta{padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.gcard .meta b{font-size:12px;color:var(--heading);line-height:1.3}
+.gcard .meta small{font-size:10.5px;color:var(--muted)}
+.gcard .use{position:absolute;left:10px;right:10px;bottom:62px;opacity:0;transform:translateY(6px);transition:.18s;background:var(--gold);color:var(--gold-btn-text);text-align:center;padding:6px;border-radius:8px;font-size:12px;font-weight:700;pointer-events:none}
+.gcard:hover .use,.gcard:focus-visible .use{opacity:1;transform:none}
+.tabbar{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.tabbar button{flex:1 0 auto;padding:6px 10px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap}
+.tabbar button:hover{background:var(--accent-soft)}
+.tabbar button.on{background:var(--gold);color:var(--gold-btn-text)}
+.ed-right>details[data-tab]>summary{pointer-events:none}
+.ed-right>details[data-tab]>summary::after{content:""}
+.ai-note{font-size:10.5px;color:var(--muted);line-height:1.5}
+.ai-ok{color:var(--accent-text)}
+#ai_out{min-height:130px}
+@media (max-width:600px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gcard .th{height:200px}.gal-view{padding:12px 10px 30px}}
+</style>
+<style>/* اس فائل میں صرف اسی فیچر کے ڈاکومنٹ ہیں */#docTypeSelect,#galChipsL,#galChipsO,#galLblL,#galLblO,#galSearch,#galBlankBtn{display:none!important}</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+<style id="m-fix">
+/* موبائل لے آؤٹ (صرف چھوٹی سکرین؛ کمپیوٹر پر کوئی فرق نہیں) */
+@media (max-width:820px){
+  body:not(.gal) .topbar{flex-direction:column;align-items:stretch;gap:4px;padding:6px 8px}
+  .topbar .tl{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+  .topbar .tl::-webkit-scrollbar{display:none}
+  .topbar .tl>*{flex:none}
+  .topbar .brand-name{display:none}
+  .topbar .page-pill{max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .workspace-wrap{overflow-y:auto;overflow-x:hidden;padding:6px;-webkit-overflow-scrolling:touch}
+  .ed-layout{display:flex!important;flex-direction:column;height:auto;overflow:visible;gap:8px}
+  .ed-left{height:auto;overflow:visible;flex:none}
+  .ed-stage{flex:none!important;height:62dvh;min-height:320px}
+  .ed-right{height:auto;overflow:visible;padding-right:0;padding-bottom:24px;flex:none}
+  .ed-left-ctrl .row{justify-content:flex-start!important}
+  .ed-left-ctrl .btn{padding:5px 9px;font-size:12px}
+  .ed-right input,.ed-right select,.ed-right textarea{font-size:16px}
+}
+</style>
+</head>
+<body class="gal">
+<header class="topbar">
+  <div class="tl">
+    <button class="back-btn" id="backHomeBtn" type="button">← <span data-i18n="backHub">فائل انڈیکس (ہوم)</span></button>
+    <button class="back-btn ed-only" id="backGalBtn" type="button">◀ <span data-i18n="backGal">تمام ڈیزائن</span></button>
+    <div class="brand" id="brandHome">
+      <div class="logo"><img id="logoImg" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23a3e635%22%20stroke-width%3D%227%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2274%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%2338bdf8%22%2F%3E%3C%2Fsvg%3E" alt="Logo"></div>
+      <span class="brand-name" data-i18n="title">کمپیوٹر سینٹر</span>
+    </div>
+    <div class="page-pill">
+      📋 <span id="pagePersonalTitle">درخواست / ایپلیکیشن فارم</span>
+      <select id="docTypeSelect" class="doc-select ed-only" title="ڈاکومنٹ تبدیل کریں"></select>
+    </div>
+    <span class="tag ed-only" id="totalDsnBadge">Design 1 / 10</span>
+  </div>
+  <div class="tl">
+    <button class="btn gold ed-only" id="addFreeBtn" type="button">+ <span data-i18n="addFree">نئی تحریر</span></button>
+    <label class="btn ed-only">🖼 <span data-i18n="addImg">اضافی تصویر</span><input type="file" id="upExtraImg" accept="image/*" hidden></label>
+    <button class="btn ed-only" id="topAddTblBtn" type="button">📊 <span data-i18n="tblBtn">ٹیبل</span></button>
+    <button class="btn ed-only" id="blankDocBtn" type="button">✨ <span data-i18n="blankDoc">خالی صفحہ</span></button>
+    <button class="btn gold ed-only" id="topDlPdfBtn" type="button">📄 PDF</button>
+    <button class="btn ed-only" id="topPrintBtn" type="button">🖨️ <span data-i18n="print">پرنٹ</span></button>
+  </div>
+</header>
+
+<section class="gal-view" id="galView">
+  <div class="gal-head">
+    <div>
+      <h1 data-i18n="galTitle">اپنی پسند کا خط / ڈاکومنٹ ڈیزائن چنیں</h1>
+      <p data-i18n="galSub">پہلے خط کی قسم چنیں، پھر کسی بھی ڈیزائن پر کلک کریں — اس کے بعد وہیں ایڈٹ کریں</p>
+    </div>
+    <div class="row">
+      <input type="text" id="galSearch" class="in" style="min-width:220px" dir="auto" placeholder="🔍 خط کی قسم تلاش کریں...">
+      <button class="btn gold big" id="galBlankBtn" type="button">✨ <span data-i18n="blankDoc">خالی صفحہ</span></button>
+    </div>
+  </div>
+  <div class="chip-lbl" id="galLblL"></div>
+  <div class="chips" id="galChipsL"></div>
+  <div class="chip-lbl" id="galLblO"></div>
+  <div class="chips" id="galChipsO"></div>
+  <div class="gal-sub" id="galSubTitle"></div>
+  <div class="gal-grid" id="galGrid"></div>
+</section>
+
+<main class="workspace-wrap">
+  <div class="ed-layout">
+    <div class="ed-left">
+      <div class="ed-left-ctrl">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <button class="btn on" id="fitPageBtn" type="button">📄 <span data-i18n="fitPage">پورا صفحہ</span></button>
+            <button class="btn" id="fitWidthBtn" type="button">🔍 <span data-i18n="fitWidth">بڑا سائز</span></button>
+            <button class="btn" id="orientBtn" type="button">🔄 <span id="orientLbl">A4 Portrait</span></button>
+            <label class="btn gold">🏛 <span data-i18n="upLogo">لوگو</span><input type="file" id="upLogo" accept="image/*" hidden></label>
+            <label class="btn">👤 <span data-i18n="upPhoto">تصویر</span><input type="file" id="upPhoto" accept="image/*" hidden></label>
+          </div>
+          <div class="row">
+            <button class="btn gold" id="prevDsnBtn" type="button">◀</button>
+            <span class="ed-badge" id="tplBadge">1 / 10</span>
+            <button class="btn gold" id="nextDsnBtn" type="button">▶</button>
+            <button class="btn" id="undoBtn" type="button" title="واپس (Undo)">↶</button>
+            <button class="btn danger" id="delSelBtn" type="button" title="منتخب چیز ڈیلیٹ کریں (Delete)">🗑 <span data-i18n="delSel">ڈیلیٹ</span></button>
+            <span class="ed-badge" id="selTypeBadge">title</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-stage" id="edStage">
+        <canvas id="doc3Cv" width="990" height="1400"></canvas>
+      </div>
+    </div>
+
+    <div class="ed-right">
+      <div class="tabbar" id="edTabs"></div>
+      <details class="card edd" open id="secAdjustBox" data-tab="obj">
+        <summary data-i18n="secAdjust">1. منتخب چیز (تصویر / تحریر / ٹیبل) ایڈجسٹ یا ڈیلیٹ کریں</summary>
+        <div class="cbody">
+          <div class="sel-box">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:11.5px;font-weight:700;color:var(--accent-text)">🎯 <span id="selObjTitle">عنوان (Title)</span></span>
+              <div class="row">
+                <button class="btn" id="nudgeUpBtn" type="button" title="اوپر">▲</button>
+                <button class="btn" id="nudgeDownBtn" type="button" title="نیچے">▼</button>
+                <button class="btn" id="nudgeLeftBtn" type="button" title="بائیں">◀</button>
+                <button class="btn" id="nudgeRightBtn" type="button" title="دائیں">▶</button>
+                <button class="btn danger" id="delSelBtn2" type="button">🗑 <span data-i18n="delSel">ڈیلیٹ کریں</span></button>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="fld" id="selTextWrap" style="grid-column:1/-1">
+                <label data-i18n="selTxtLbl">منتخب تحریر (یہاں سے بدلیں)</label>
+                <input type="text" id="selQuickText" dir="auto">
+              </div>
+              <div class="fld">
+                <label><span data-i18n="objSize">سائز / چوڑائی (Size/Width)</span>: <span id="selSizeV">100</span>%</label>
+                <input type="range" id="selSizeRange" min="25" max="250" value="100">
+              </div>
+              <div class="fld" id="selHeightWrap">
+                <label><span data-i18n="objHeight">اونچائی (Height)</span>: <span id="selHeightV">100</span>%</label>
+                <input type="range" id="selHeightRange" min="25" max="250" value="100">
+              </div>
+              <div class="fld">
+                <label><span data-i18n="posX">دائیں بائیں پوزیشن (X)</span>: <span id="selPosXV">50</span>%</label>
+                <input type="range" id="selPosX" min="2" max="98" value="50">
+              </div>
+              <div class="fld">
+                <label><span data-i18n="posY">اوپر نیچے پوزیشن (Y)</span>: <span id="selPosYV">50</span>%</label>
+                <input type="range" id="selPosY" min="2" max="98" value="50">
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:4px" data-i18n="dragTip">
+              💡 ٹپ: کینوس پر کسی بھی تصویر، لوگو، مہر، تحریر یا ٹیبل پر کلک کر کے ماؤس سے کھینچ کر ادھر ادھر لے جائیں، کونے سے سائز چھوٹا بڑا کریں، یا Delete دبا کر ہٹا دیں۔
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card edd" open id="secTableDetails" data-tab="tbl">
+        <summary data-i18n="secTable">2. 📊 ٹیبل / جدول آپشن (ہیڈر، کالم اور رو سیٹ کریں)</summary>
+        <div class="cbody">
+          <div class="row" style="justify-content:space-between">
+            <label class="chk">
+              <input type="checkbox" id="d_showTbl">
+              <span data-i18n="showTbl">ڈاکومنٹ پر ٹیبل / جدول دکھائیں</span>
+            </label>
+            <button class="btn danger" id="removeTblBtn" type="button">✖ <span data-i18n="hideTbl">ٹیبل ہٹائیں</span></button>
+          </div>
+          <div class="grid3">
+            <div class="fld">
+              <label data-i18n="hdrCountLbl">ہیڈر لائنیں (Headers: 0-3)</label>
+              <input type="number" id="tblHeaders" min="0" max="3" value="1">
+            </div>
+            <div class="fld">
+              <label data-i18n="colCountLbl">کالم کی تعداد (Columns: 1-8)</label>
+              <input type="number" id="tblCols" min="1" max="8" value="4">
+            </div>
+            <div class="fld">
+              <label data-i18n="rowCountLbl">رو کی تعداد (Rows: 1-20)</label>
+              <input type="number" id="tblRows" min="1" max="20" value="4">
+            </div>
+          </div>
+          <div class="grid">
+            <div class="fld">
+              <label><span data-i18n="tblWidthLbl">ٹیبل چوڑائی</span>: <span id="tblWV">88</span>%</label>
+              <input type="range" id="tblWRange" min="35" max="96" value="88">
+            </div>
+            <div class="fld">
+              <label><span data-i18n="tblRowHLbl">قطار کی اونچائی</span>: <span id="tblRHV">44</span>px</label>
+              <input type="range" id="tblRHRange" min="24" max="85" value="44">
+            </div>
+          </div>
+          <div class="fld">
+            <label data-i18n="tblCellsLbl">ٹیبل کے خانے (ہیڈر اور رو میں لکھیں):</label>
+            <div class="tbl-cells-wrap" id="tblCellsWrap"></div>
+          </div>
+          <div class="fld">
+            <label data-i18n="tblTotal">کل میزان / ٹوٹل بار (Total / Summary Line)</label>
+            <input type="text" id="d_tblTotal" dir="auto">
+          </div>
+        </div>
+      </details>
+
+      <details class="card edd" open data-tab="dsn">
+        <summary><span id="dsnSecTitle">3. اس فائل کے 10 تیار کینوا ڈیزائن (ڈیزائن 1 تا 10)</span></summary>
+        <div class="cbody">
+          <div class="row" style="justify-content:space-between">
+            <label class="chk">
+              <input type="checkbox" id="keepDocTextChk">
+              <span data-i18n="keepDocText">اپنی لکھی ہوئی تحریر اور ٹیبل برقرار رکھیں</span>
+            </label>
+          </div>
+          <div class="tpl-grid" id="docDsnGrid"></div>
+        </div>
+      </details>
+
+      <details class="card edd" open id="secTextEditor" data-tab="txt">
+        <summary data-i18n="secContent">4. ڈاکومنٹ کی تحریر، ہیڈر اور باڈی ایڈٹ کریں</summary>
+        <div class="cbody">
+          <div class="grid">
+            <div class="fld"><label data-i18n="dOrg">ادارے / کمپنی / مخاطب کا نام</label><input type="text" id="d_org" dir="auto"></div>
+            <div class="fld"><label data-i18n="dTag">ذیلی نام / ٹیگ لائن (Subtitle)</label><input type="text" id="d_tag" dir="auto"></div>
+            <div class="fld"><label data-i18n="dContact">فون، پتہ یا تاریخ (ہیڈر لائن)</label><input type="text" id="d_contact" dir="auto"></div>
+            <div class="fld"><label data-i18n="dTitle">ڈاکومنٹ کا بڑا عنوان (Main Heading)</label><input type="text" id="d_title" dir="auto"></div>
+            <div class="fld"><label data-i18n="dRef">حوالہ نمبر / بل نمبر اور تاریخ</label><input type="text" id="d_ref" dir="auto"></div>
+            <div class="fld"><label data-i18n="dTo">بنام / کسٹمر / طالب علم کی تفصیل</label><input type="text" id="d_to" dir="auto"></div>
+            <div class="fld" style="grid-column:1/-1">
+              <label data-i18n="dBody">مرکزی عبارت / شرائط / تفصیل (Main Body Text)</label>
+              <textarea id="d_body" rows="4" dir="auto"></textarea>
+            </div>
+            <div class="fld"><label data-i18n="dFootL">بائیں دستخط / نوٹ</label><input type="text" id="d_sig1" dir="auto"></div>
+            <div class="fld"><label data-i18n="dFootR">دائیں دستخط / عہدہ</label><input type="text" id="d_sig2" dir="auto"></div>
+            <div class="fld"><label data-i18n="dStamp">مہر (Stamp) کی تحریر</label><input type="text" id="d_stamp" dir="auto"></div>
+            <div class="fld"><label data-i18n="dFree">منتخب فری باکس</label><input type="text" id="d_free" dir="auto"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card edd" open data-tab="sty">
+        <summary data-i18n="secStyle">5. کینوا ڈیزائن اسٹائل، رنگ اور تحریر کا سائز</summary>
+        <div class="cbody">
+          <div class="grid">
+            <div class="fld">
+              <label data-i18n="hdrStyle">ہیڈر اور بارڈر اسٹائل (10 ڈیزائن)</label>
+              <select id="d_style">
+                <option value="wave">1. Canva Wave Curve Header</option>
+                <option value="banner">2. Executive Top Banner</option>
+                <option value="frame">3. Official Double Frame</option>
+                <option value="ribbon">4. Corner Ribbon & Crest</option>
+                <option value="diagonal">5. Modern Diagonal Split</option>
+                <option value="royal">6. Royal Ornate Arch</option>
+                <option value="pillar">7. Left & Right Side Pillars</option>
+                <option value="modern_box">8. Floating Boxed Header</option>
+                <option value="card">9. ID / Visiting Card Layout</option>
+                <option value="minimal">10. Clean Minimal Letterhead</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label><span data-i18n="fScaleLbl">تحریر کا سائز (Font Scale)</span>: <span id="dScaleV">105</span>%</label>
+              <input type="range" id="d_scale" min="75" max="145" value="105">
+            </div>
+            <div class="fld"><label data-i18n="c1Lbl">مرکزی رنگ (Primary)</label><input type="color" id="d_c1" value="#0f2942"></div>
+            <div class="fld"><label data-i18n="c2Lbl">ہائی لائٹ رنگ (Accent)</label><input type="color" id="d_c2" value="#0284c7"></div>
+            <div class="fld" style="grid-column:1/-1"><label data-i18n="cBgLbl">کاغذ کا رنگ (Paper)</label><input type="color" id="d_bg" value="#ffffff"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card edd" open data-tab="ai" id="secAI">
+        <summary data-i18n="aiSummary">🤖 AI اسسٹنٹ — خط خود لکھوائیں یا بہتر بنوائیں</summary>
+        <div class="cbody">
+          <div class="fld">
+            <label data-i18n="aiPromptLbl">اپنی بات سادہ الفاظ میں لکھیں (اردو / English)</label>
+            <textarea id="ai_prompt" rows="3" dir="auto"></textarea>
+          </div>
+          <div class="grid">
+            <div class="fld"><label data-i18n="aiLangLbl">خط کی زبان</label>
+              <select id="ai_lang"><option value="auto">Auto / خودکار</option><option value="ur">اردو</option><option value="en">English</option></select></div>
+            <div class="fld"><label data-i18n="aiToneLbl">انداز</label>
+              <select id="ai_tone"><option value="formal">رسمی / Formal</option><option value="short">مختصر / Short</option><option value="detail">تفصیلی / Detailed</option><option value="friendly">نرم لہجہ / Polite</option></select></div>
+          </div>
+          <div class="row">
+            <button class="btn gold big" id="ai_write" type="button">✨ <span data-i18n="aiWrite">خط لکھیں</span></button>
+            <button class="btn" id="ai_improve" type="button">🪄 <span data-i18n="aiImprove">بہتر بنائیں</span></button>
+            <button class="btn" id="ai_short" type="button">✂️ <span data-i18n="aiShort">مختصر</span></button>
+            <button class="btn" id="ai_long" type="button">➕ <span data-i18n="aiLong">تفصیلی</span></button>
+            <button class="btn" id="ai_tr" type="button">🌐 <span data-i18n="aiTr">ترجمہ</span></button>
+            <button class="btn" id="ai_subject" type="button">🏷 <span data-i18n="aiSubj">عنوان تجویز</span></button>
+          </div>
+          <div class="fld">
+            <label data-i18n="aiOutLbl">AI کا نتیجہ (لگانے سے پہلے دیکھ اور ایڈٹ کر لیں)</label>
+            <textarea id="ai_out" rows="6" dir="auto"></textarea>
+            <div class="row" style="margin-top:5px">
+              <button class="btn gold" id="ai_apply" type="button">✅ <span data-i18n="aiApply">خط کی عبارت میں لگائیں</span></button>
+              <button class="btn" id="ai_copy" type="button">📋 <span data-i18n="aiCopy">کاپی</span></button>
+            </div>
+          </div>
+          <div class="fld" style="border-top:1px dashed var(--line);padding-top:7px">
+            <label data-i18n="aiKeyLbl">حقیقی AI (Claude) کے لیے اپنی API Key ڈالیں — اختیاری</label>
+            <div class="grid">
+              <input type="password" id="ai_key" placeholder="sk-ant-..." dir="ltr" autocomplete="off" class="in">
+              <input type="text" id="ai_model" dir="ltr" class="in" value="claude-sonnet-5-5">
+            </div>
+            <div class="ai-note" id="ai_status"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="card">
+        <div class="grid">
+          <div class="fld"><label data-i18n="fileName">فائل کا نام</label><input type="text" id="outName" value="document" dir="auto"></div>
+          <div class="fld"><label data-i18n="saveName">اسٹوریج کا نام</label><input type="text" id="saveTitle" placeholder="مثلاً: درخواست ریکارڈ" dir="auto"></div>
+        </div>
+        <div class="row" style="margin-top:7px">
+          <button class="btn gold big" id="dlPdfBtn" type="button">📄 <span data-i18n="dlPdf">A4 پی ڈی ایف</span></button>
+          <button class="btn big" id="dlPngBtn" type="button">🖼 <span data-i18n="dlPng">HD تصویر (PNG)</span></button>
+          <button class="btn big" id="printBtn" type="button">🖨️ <span data-i18n="print">پرنٹ کریں</span></button>
+          <button class="btn big" id="saveRecBtn" type="button">💾 <span data-i18n="saveRec">محفوظ کریں</span></button>
+        </div>
+        <div class="recs" id="savedList" style="margin-top:7px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const goPage=(p,q,rep)=>{
+  if(location.protocol==="blob:"||location.hostname.endsWith(".goog")||location.protocol==="about:")return false;
+  const u=p+".ht"+"ml"+(q||"");
+  if(rep)location.replace(u);else location.href=u;
+  return true;
+};
+
+const TXT={
+  ur:{
+    title:"کمپیوٹر سینٹر",backHub:"فائل انڈیکس",
+    addFree:"نئی تحریر",addImg:"اضافی تصویر",topAddTbl:"ٹیبل",blankDoc:"خالی صفحہ",
+    fitPage:"پورا صفحہ",fitWidth:"بڑا سائز",
+    upLogo:"لوگو",upPhoto:"تصویر",prevDsn:"پچھلا",nextDsn:"اگلا",delSel:"منتخب چیز ڈیلیٹ",
+    secAdjust:"🎯 منتخب چیز ایڈجسٹ، موو یا ڈیلیٹ کریں",
+    delThis:"یہ چیز ڈیلیٹ کریں",
+    selTextEdit:"منتخب تحریر ایڈٹ کریں",
+    selSizeLbl:"سائز / چوڑائی",selHeightLbl:"اونچائی (Height)",
+    posXLbl:"دائیں بائیں پوزیشن (X)",posYLbl:"اوپر نیچے پوزیشن (Y)",
+    adjustHint:"💡 کسی بھی تصویر، لوگو، تحریر، مہر یا ٹیبل پر کلک کر کے ماؤس سے کھینچیں، کونوں سے سائز چھوٹا بڑا کریں، یا Delete دبا کر ہٹائیں۔",
+    secTable:"📊 ٹیبل / جدول آپشن (ہیڈر، کالم اور رو کی تعداد سیٹ کریں)",
+    showTbl:"ڈاکومنٹ میں ٹیبل شامل کریں (ماؤس سے کہیں بھی سیٹ کریں)",
+    removeTbl:"ٹیبل ہٹائیں",
+    tblHeadersLbl:"ہیڈر لائنیں (Headers)",tblColsLbl:"کالم کی تعداد (Columns)",tblRowsLbl:"رو کی تعداد (Rows)",
+    tblWidthLbl:"ٹیبل چوڑائی",tblRowHLbl:"قطار اونچائی",
+    tblTotal:"کل میزان / ٹوٹل لائن (Total / Summary Bar)",
+    keepDocText:"اپنی لکھی ہوئی تحریر برقرار رکھیں (صرف ڈیزائن اور رنگ بدلیں)",
+    secContent:"2. ڈاکومنٹ کی تحریر، ہیڈر اور باڈی ایڈٹ کریں",
+    dOrg:"ادارے / کمپنی / مخاطب کا نام",dTag:"ذیلی نام / ٹیگ لائن (Subtitle)",
+    dContact:"فون، پتہ یا تاریخ (ہیڈر لائن)",dTitle:"ڈاکومنٹ کا بڑا عنوان (Main Heading)",
+    dRef:"حوالہ نمبر / بل نمبر اور تاریخ",dTo:"بنام / کسٹمر / طالب علم کی تفصیل",
+    dBody:"مرکزی عبارت / شرائط / تفصیل (Main Body Text)",
+    dFootL:"بائیں دستخط / نوٹ",dFootR:"دائیں دستخط / عہدہ",
+    dStamp:"مہر (Stamp) کی تحریر",dFree:"منتخب فری باکس",
+    secStyle:"4. کینوا ڈیزائن اسٹائل، رنگ اور تحریر کا سائز",
+    hdrStyle:"ہیڈر اور بارڈر اسٹائل (10 ڈیزائن)",
+    c1Lbl:"مرکزی رنگ (Primary)",c2Lbl:"ہائی لائٹ رنگ (Accent)",
+    cBgLbl:"کاغذ کا رنگ (Paper)",fScaleLbl:"تحریر کا سائز (Font Scale)",
+    fileName:"فائل کا نام",saveName:"اسٹوریج کا نام",
+    dlPdf:"A4 پی ڈی ایف",dlPng:"HD تصویر (PNG)",print:"پرنٹ کریں",saveRec:"محفوظ کریں",
+    savedMsg:"ڈاکومنٹ محفوظ ہو گیا!",doneMsg:"فائل تیار ہو گئی!",delMsg:"منتخب چیز ڈیلیٹ کر دی گئی!",btn:"English",
+    th0:"ڈارک گرین",th1:"سفید لائٹ",th2:"رائل بلیو",th3:"کریم گولڈ",
+    tblBtn:"ٹیبل",selTxtLbl:"منتخب تحریر (یہاں سے بدلیں)",objSize:"سائز / چوڑائی",objHeight:"اونچائی (Height)",posX:"دائیں بائیں پوزیشن (X)",posY:"اوپر نیچے پوزیشن (Y)",dragTip:"ماؤس سے کھینچیں",hideTbl:"ٹیبل ہٹائیں",hdrCountLbl:"ہیڈر لائنیں (Headers: 0-3)",colCountLbl:"کالم کی تعداد (Columns: 1-8)",rowCountLbl:"رو کی تعداد (Rows: 1-20)",tblCellsLbl:"ٹیبل کے خانے (ہیڈر اور رو میں لکھیں):",
+    backGal:"تمام ڈیزائن",galTitle:"اپنی پسند کا خط / ڈاکومنٹ ڈیزائن چنیں",galSub:"پہلے خط کی قسم چنیں، پھر کسی بھی ڈیزائن پر کلک کریں — اس کے بعد وہیں ایڈٹ کریں",
+    galSearch:"🔍 خط کی قسم تلاش کریں...",galUse:"✏️ یہ ڈیزائن استعمال کریں",galNone:"کوئی قسم نہیں ملی",grpLetters:"✉️ خطوط اور درخواستیں",grpOthers:"📄 دیگر ڈاکومنٹس (بل، کارڈ، رسید وغیرہ)",galDsnOf:"کے 10 ڈیزائن",
+    tabTxt:"📝 تحریر",tabSty:"🎨 رنگ و اسٹائل",tabDsn:"🖼 ڈیزائن",tabTbl:"📊 ٹیبل",tabObj:"🎯 منتخب چیز",tabAi:"🤖 AI",
+    aiSummary:"🤖 AI اسسٹنٹ — خط خود لکھوائیں یا بہتر بنوائیں",aiPromptLbl:"اپنی بات سادہ الفاظ میں لکھیں (اردو / English)",aiPromptPh:"مثلاً: مجھے کل سے تین دن بخار کی وجہ سے چھٹی چاہیے",
+    aiLangLbl:"خط کی زبان",aiToneLbl:"انداز",aiWrite:"خط لکھیں",aiImprove:"بہتر بنائیں",aiShort:"مختصر",aiLong:"تفصیلی",aiTr:"ترجمہ",aiSubj:"عنوان تجویز",
+    aiOutLbl:"AI کا نتیجہ (لگانے سے پہلے دیکھ اور ایڈٹ کر لیں)",aiApply:"خط کی عبارت میں لگائیں",aiCopy:"کاپی",aiKeyLbl:"حقیقی AI (Claude) کے لیے اپنی API Key ڈالیں — اختیاری",
+    aiOffline:"فی الحال آف لائن بنیادی موڈ ہے (سادہ ٹیمپلیٹ)۔ حقیقی AI کے لیے اپنی API Key ڈالیں۔",aiOnline:"حقیقی AI موڈ فعال ہے — آپ کی Key صرف اسی براؤزر میں محفوظ ہے۔",
+    aiEmpty:"پہلے اوپر اپنی بات لکھیں",aiNeedKey:"یہ کام صرف حقیقی AI سے ہوتا ہے — API Key ڈالیں",aiDone:"تیار ہو گیا",aiApplied:"خط میں لگا دیا گیا",aiCopied:"کاپی ہو گیا",aiErr:"AI سے رابطہ نہیں ہو سکا: "
+  },
+  en:{
+    title:"Computer Center",backHub:"File Index",
+    addFree:"Add Text",addImg:"Add Image",topAddTbl:"Table",blankDoc:"Blank Page",
+    fitPage:"Fit Page",fitWidth:"Fit Width",
+    upLogo:"Logo",upPhoto:"Photo",prevDsn:"Prev",nextDsn:"Next",delSel:"Delete Selected",
+    secAdjust:"🎯 Adjust, Move, Resize or Delete Selected Item",
+    delThis:"Delete Selected Item",
+    selTextEdit:"Edit Selected Text",
+    selSizeLbl:"Size / Width",selHeightLbl:"Height",
+    posXLbl:"Horizontal Pos (X)",posYLbl:"Vertical Pos (Y)",
+    adjustHint:"💡 Click any image, logo, text, stamp, or table to drag, resize from 4 green corners, or press Delete to remove.",
+    secTable:"📊 Table Builder (Set Headers, Columns & Rows Count)",
+    showTbl:"Show Table on Document (Drag & Resize on Page)",
+    removeTbl:"Remove Table",
+    tblHeadersLbl:"Header Rows Count",tblColsLbl:"Columns Count",tblRowsLbl:"Data Rows Count",
+    tblWidthLbl:"Table Width",tblRowHLbl:"Row Height",
+    tblTotal:"Total / Summary Bar Text",
+    keepDocText:"Keep my typed text & table when switching designs",
+    secContent:"2. Document Header, Recipient & Body Text",
+    dOrg:"Organization / Recipient Heading",dTag:"Tagline / Subtitle",
+    dContact:"Phone, Address & Date",dTitle:"Document Main Heading",
+    dRef:"Ref No / Invoice No & Date",dTo:"Recipient / Customer / Student Info",
+    dBody:"Main Body Paragraph / Terms & Notes",
+    dFootL:"Left Signature / Note",dFootR:"Right Signature Title",
+    dStamp:"Stamp Text",dFree:"Selected Free Box",
+    secStyle:"4. Canva Header Style, Colors & Font Scale",
+    hdrStyle:"Header & Layout Architecture (10 Styles)",
+    c1Lbl:"Primary Color",c2Lbl:"Accent Color",
+    cBgLbl:"Paper Background",fScaleLbl:"Text Size Scale",
+    fileName:"File Name",saveName:"Storage Title",
+    dlPdf:"Download PDF",dlPng:"HD PNG",print:"Print A4",saveRec:"Save Document",
+    savedMsg:"Document saved!",doneMsg:"File ready!",delMsg:"Selected item deleted!",btn:"اردو",
+    th0:"Dark Green",th1:"White Light",th2:"Royal Blue",th3:"Cream Gold",
+    tblBtn:"Table",selTxtLbl:"Selected text (edit here)",objSize:"Size / Width",objHeight:"Height",posX:"Horizontal Pos (X)",posY:"Vertical Pos (Y)",dragTip:"Drag with mouse",hideTbl:"Remove Table",hdrCountLbl:"Header Rows (0-3)",colCountLbl:"Columns (1-8)",rowCountLbl:"Rows (1-20)",tblCellsLbl:"Table cells (type in headers & rows):",
+    backGal:"All Designs",galTitle:"Choose your letter / document design",galSub:"Pick a letter type first, then click any design — then edit it right there",
+    galSearch:"🔍 Search letter type...",galUse:"✏️ Use this design",galNone:"No type found",grpLetters:"✉️ Letters & Applications",grpOthers:"📄 Other documents (bills, cards, receipts…)",galDsnOf:"— 10 designs",
+    tabTxt:"📝 Text",tabSty:"🎨 Colors & Style",tabDsn:"🖼 Designs",tabTbl:"📊 Table",tabObj:"🎯 Selected",tabAi:"🤖 AI",
+    aiSummary:"🤖 AI Assistant — write or improve your letter",aiPromptLbl:"Describe what you need in simple words (Urdu / English)",aiPromptPh:"e.g. I need 3 days leave from tomorrow because of fever",
+    aiLangLbl:"Letter language",aiToneLbl:"Tone",aiWrite:"Write Letter",aiImprove:"Improve",aiShort:"Shorter",aiLong:"Detailed",aiTr:"Translate",aiSubj:"Suggest Subject",
+    aiOutLbl:"AI result (review & edit before applying)",aiApply:"Apply to letter body",aiCopy:"Copy",aiKeyLbl:"For real AI (Claude) add your own API key — optional",
+    aiOffline:"Offline basic mode (simple template). Add your API key for real AI.",aiOnline:"Real AI mode is on — your key is stored only in this browser.",
+    aiEmpty:"Write your request above first",aiNeedKey:"This needs real AI — add your API key",aiDone:"Done",aiApplied:"Applied to the letter",aiCopied:"Copied",aiErr:"Could not reach AI: "
+  }
+};
+
+let lang="ur";
+try{lang=localStorage.getItem("lang")||"ur"}catch(e){}
+const t=k=>TXT[lang][k]||k;
+
+const DOC_ARCHS=[
+  {num:1,style:"wave",nameUr:"ڈیزائن 1: رائل ویو",nameEn:"Design 1: Royal Wave",c1:"#0f2942",c2:"#0284c7",bg:"#ffffff"},
+  {num:2,style:"banner",nameUr:"ڈیزائن 2: گولڈ بینر",nameEn:"Design 2: Gold Banner",c1:"#1e3a8a",c2:"#d97706",bg:"#ffffff"},
+  {num:3,style:"frame",nameUr:"ڈیزائن 3: ایمرالڈ فریم",nameEn:"Design 3: Emerald Frame",c1:"#064e3b",c2:"#ca8a04",bg:"#fffdf7"},
+  {num:4,style:"ribbon",nameUr:"ڈیزائن 4: کارنر ربن",nameEn:"Design 4: Corner Ribbon",c1:"#7f1d1d",c2:"#eab308",bg:"#fffbeb"},
+  {num:5,style:"diagonal",nameUr:"ڈیزائن 5: ماڈرن اسپلٹ",nameEn:"Design 5: Modern Split",c1:"#0f172a",c2:"#06b6d4",bg:"#f8fafc"},
+  {num:6,style:"royal",nameUr:"ڈیزائن 6: گولڈ محراب",nameEn:"Design 6: Royal Arch",c1:"#14532d",c2:"#b45309",bg:"#fefce8"},
+  {num:7,style:"pillar",nameUr:"ڈیزائن 7: سائیڈ پلرز",nameEn:"Design 7: Side Pillars",c1:"#1e1b4b",c2:"#db2777",bg:"#fdf4ff"},
+  {num:8,style:"modern_box",nameUr:"ڈیزائن 8: کینوا باکس",nameEn:"Design 8: Canva Box",c1:"#0f766e",c2:"#d97706",bg:"#f0fdfa"},
+  {num:9,style:"card",nameUr:"ڈیزائن 9: پریمیم کارڈ",nameEn:"Design 9: Premium Card",c1:"#31102f",c2:"#eab308",bg:"#fffdf9"},
+  {num:10,style:"minimal",nameUr:"ڈیزائن 10: کلین منیمل",nameEn:"Design 10: Clean Minimal",c1:"#1e293b",c2:"#2563eb",bg:"#ffffff"}
+];
+
+const DOC_TPLS=[
+  {
+    idx:17,id:"voucher",nameUr:"واؤچر / پیمنٹ سلپ",nameEn:"Debit / Credit Payment Voucher",land:true,showTbl:true,
+    org:"GLOBAL TRADERS & CONSTRUCTION CO.",tag:"Internal Cash / Bank Payment Voucher",
+    contact:"Accounts Department — Head Office Islamabad",
+    title:"CASH / BANK PAYMENT VOUCHER",ref:"Voucher No: PV-2026-771   |   Date: 20-10-2026",
+    to:"Paid To: M/S Allied Hardware & Electrical Store   |   Mode: Cash / Cheque # 44120",
+    body:"Being payment made against office renovation and electrical maintenance bills attached.",
+    tblHead:"Account Code | Particulars / Description | Debit (Rs) | Credit (Rs)",
+    tblRows:"AC-401 | Office Electrical & LED Fittings | 18,500 | -\nAC-408 | Technician Labor & Installation Charges | 6,500 | -\nAC-101 | Cash / Bank Account | - | 25,000",
+    tblTotal:"Total Voucher Amount: Rs. 25,000/- (Twenty-Five Thousand Only)",
+    sig1:"Prepared / Checked By",sig2:"Approved By & Receiver Sign",stamp:"APPROVED",
+    variants:["Cash Payment Voucher (CPV)","Bank Payment Voucher (BPV)","Cash Receipt Voucher (CRV)","Journal Adjustment Voucher (JV)","Petty Cash Daily Expense Slip","Employee Travel / TA-DA Voucher","Supplier Advance Payment Slip","Goods Delivery Challan / Gate Pass","Purchase Order (PO) Slip","Store Material Requisition Slip"]
+  }
+];
+
+/* ===== نئے خطوط کی اقسام (ہر قسم کے 10 ڈیزائن) ===== */
+const _L=o=>Object.assign({land:false,showTbl:false,tblHead:"",tblRows:"",tblTotal:"",vsub:true,grp:"letter"},o);
+const _DU="مورخہ: 25 اکتوبر 2026ء",_DE="Date: 25 October 2026";
+DOC_TPLS.push(
+
+);
+const LETTER_ORDER=["app","leave","school_ur","bank_ur","complaint","job","resign","noc","recommend","appoint","exp_letter","salary_cert","warning","demand","thanks","invitation","letterhead","affidavit"];
+DOC_TPLS.forEach(tp=>{if(!tp.grp)tp.grp=LETTER_ORDER.includes(tp.id)?"letter":"other"});
+
+const D={
+  id:"app",dsnIdx:0,style:"wave",land:false,c1:"#0f2942",c2:"#0284c7",bg:"#ffffff",scale:1.05,
+  org:"",tag:"",contact:"",title:"",ref:"",to:"",body:"",
+  sig1:"",sig2:"",stamp:"",
+  logoImg:null,logoPos:{x:.11,y:.08,r:.06},
+  photoImg:null,photoPos:{x:.88,y:.09,w:.12,h:.11},
+  stampOn:true,stampPos:{x:.5,y:.90,w:.20,h:.045},
+  extraImgs:[],
+  freeBoxes:[],
+  fieldOffsets:{},
+  hiddenFields:{},
+  table:{
+    on:false,
+    x:.5,y:.64,w:.87,rowH:44,
+    headers:1,cols:4,rows:4,
+    data:[
+      ["نمبر شمار","تفصیل / آئٹم","تعداد","رقم (روپے)"],
+      ["01","آئٹم نمبر 1","01","2,500"],
+      ["02","آئٹم نمبر 2","02","4,000"],
+      ["03","آئٹم نمبر 3","01","1,500"],
+      ["04","آئٹم نمبر 4","01","3,000"]
+    ],
+    total:"کل میزان: 11,000 روپے",
+    _bbox:null
+  },
+  selType:"field:d_title",
+  _secBoxes:[],
+  undo:[]
+};
+
+function populateDocTypeSelect(){
+  const sel=$("docTypeSelect");
+  if(!sel)return;
+  const L=DOC_TPLS.filter(x=>x.grp==="letter").sort((p,q)=>LETTER_ORDER.indexOf(p.id)-LETTER_ORDER.indexOf(q.id));
+  const O=DOC_TPLS.filter(x=>x.grp!=="letter");
+  const opt=tp=>`<option value="${tp.id}">${lang==="ur"?tp.nameUr:tp.nameEn}</option>`;
+  sel.innerHTML=`<optgroup label="${t("grpLetters")}">${L.map(opt).join("")}</optgroup><optgroup label="${t("grpOthers")}">${O.map(opt).join("")}</optgroup>`;
+  sel.value=D.id;
+}
+
+function parseTplTableToMatrix(tblHead,tblRows){
+  const hCells=String(tblHead||"").split("|").map(s=>s.trim()).filter(Boolean);
+  const rLines=String(tblRows||"").split("\n").map(s=>s.trim()).filter(Boolean).map(r=>r.split("|").map(s=>s.trim()));
+  if(!hCells.length&&!rLines.length){
+    return{
+      headers:1,cols:3,rows:3,
+      data:[
+        ["کالم 1","کالم 2","کالم 3"],
+        ["قطار 1","تفصیل","1,000"],
+        ["قطار 2","تفصیل","2,000"],
+        ["قطار 3","تفصیل","3,000"]
+      ]
+    };
+  }
+  const cols=Math.max(1,hCells.length,...rLines.map(r=>r.length));
+  const headers=hCells.length?1:0;
+  const rows=Math.max(1,rLines.length);
+  const data=[];
+  if(headers){
+    const hRow=[];
+    for(let c=0;c<cols;c++)hRow.push(hCells[c]||`Col ${c+1}`);
+    data.push(hRow);
+  }
+  for(let r=0;r<rows;r++){
+    const row=[];
+    for(let c=0;c<cols;c++)row.push((rLines[r]&&rLines[r][c]!==undefined)?rLines[r][c]:"");
+    data.push(row);
+  }
+  return{headers,cols,rows,data};
+}
+
+function ensureTableMatrix(){
+  const tb=D.table;
+  tb.headers=clamp(parseInt(tb.headers)||0,0,3);
+  tb.cols=clamp(parseInt(tb.cols)||3,1,8);
+  tb.rows=clamp(parseInt(tb.rows)||3,1,15);
+  const totalR=tb.headers+tb.rows;
+  while(tb.data.length<totalR){
+    const rIdx=tb.data.length;
+    const isH=rIdx<tb.headers;
+    tb.data.push(Array.from({length:tb.cols},(_,c)=>isH?`Header ${c+1}`:`Row ${rIdx-tb.headers+1}-${c+1}`));
+  }
+  tb.data.forEach((row,rIdx)=>{
+    while(row.length<tb.cols){
+      const c=row.length;
+      row.push(rIdx<tb.headers?`Header ${c+1}`:"");
+    }
+  });
+}
+
+function renderTableEditorGrid(){
+  ensureTableMatrix();
+  const tb=D.table;
+  $("d_showTbl").checked=!!tb.on;
+  $("tblHeaders").value=tb.headers;
+  $("tblCols").value=tb.cols;
+  $("tblRows").value=tb.rows;
+  $("tblWRange").value=Math.round(tb.w*100);
+  $("tblWV").textContent=Math.round(tb.w*100);
+  $("tblRHRange").value=tb.rowH;
+  $("tblRHV").textContent=tb.rowH;
+  $("d_tblTotal").value=tb.total||"";
+
+  const wrap=$("tblCellsWrap");
+  if(!wrap)return;
+  const totalR=tb.headers+tb.rows;
+  let html=`<div class="tbl-grid-ed" style="grid-template-columns:repeat(${tb.cols},minmax(72px,1fr))">`;
+  for(let r=0;r<totalR;r++){
+    const isH=r<tb.headers;
+    for(let c=0;c<tb.cols;c++){
+      const val=(tb.data[r]&&tb.data[r][c]!==undefined)?String(tb.data[r][c]).replace(/"/g,"&quot;"):"";
+      const ph=isH?`H${r+1}:C${c+1}`:`R${r-tb.headers+1}:C${c+1}`;
+      html+=`<input type="text" class="${isH?"hdr-in":""}" data-tr="${r}" data-tc="${c}" value="${val}" placeholder="${ph}" dir="auto">`;
+    }
+  }
+  html+=`</div>`;
+  wrap.innerHTML=html;
+}
+
+function pushUndo(){
+  D.undo.push(JSON.stringify({
+    id:D.id,dsnIdx:D.dsnIdx,style:D.style,land:D.land,c1:D.c1,c2:D.c2,bg:D.bg,scale:D.scale,
+    org:D.org,tag:D.tag,contact:D.contact,title:D.title,ref:D.ref,to:D.to,body:D.body,
+    sig1:D.sig1,sig2:D.sig2,stamp:D.stamp,stampOn:D.stampOn,stampPos:D.stampPos,
+    logoPos:D.logoPos,photoPos:D.photoPos,
+    freeBoxes:D.freeBoxes,fieldOffsets:D.fieldOffsets,hiddenFields:D.hiddenFields,
+    table:{...D.table,data:D.table.data.map(r=>[...r])}
+  }));
+  if(D.undo.length>15)D.undo.shift();
+}
+
+function renderDsnGrid(){
+  const tp=DOC_TPLS.find(x=>x.id===D.id)||DOC_TPLS[0];
+  const docName=lang==="ur"?tp.nameUr:tp.nameEn;
+  $("pagePersonalTitle").textContent=docName;
+  document.title=`Computer Center — ${docName}`;
+  if($("docTypeSelect"))$("docTypeSelect").value=D.id;
+  $("dsnSecTitle").textContent=lang==="ur"
+    ?`1. "${tp.nameUr}" کے 10 تیار کینوا ڈیزائن (ڈیزائن 1 تا 10)`
+    :`1. 10 Ready Canva Designs for "${tp.nameEn}"`;
+
+  $("docDsnGrid").innerHTML=DOC_ARCHS.map((a,idx)=>`
+    <button type="button" class="tpl-card ${idx===D.dsnIdx?"on":""}" data-dsn="${idx}">
+      <div class="tpl-top">
+        <span class="tpl-num">#${idx+1}</span>
+        <div class="tpl-sw"><span style="background:${a.c1}"></span><span style="background:${a.c2}"></span></div>
+      </div>
+      <b>${lang==="ur"?a.nameUr:a.nameEn}</b>
+      <small>${(tp.variants&&tp.variants[idx])||a.style}</small>
+    </button>
+  `).join("");
+  $("tplBadge").textContent=`Design ${D.dsnIdx+1} / 10`;
+  $("totalDsnBadge").textContent=`Design ${D.dsnIdx+1} / 10`;
+}
+
+function loadDocTpl(idOrIdx,dsnIdx=0,forceText=false){
+  const tp=DOC_TPLS.find(x=>x.id===idOrIdx||x.idx===idOrIdx)||DOC_TPLS.find(x=>x.id==="app")||DOC_TPLS[0];
+  const idx=Math.max(0,Math.min(9,dsnIdx||0));
+  const arch=DOC_ARCHS[idx];
+  const keep=$("keepDocTextChk")&&$("keepDocTextChk").checked&&!forceText&&D.org;
+
+  D.id=tp.id;
+  D.dsnIdx=idx;
+  D.style=arch.style;
+  D.c1=arch.c1;
+  D.c2=arch.c2;
+  D.bg=arch.bg;
+
+  if(!window._thumb)try{
+    localStorage.setItem("cc_selN","1");
+    localStorage.setItem("cc_selI",String(tp.idx));
+    localStorage.setItem("cc_docType",tp.id);
+  }catch(e){}
+
+  if(!keep){
+    D.land=!!tp.land;
+    D.org=tp.org;
+    const varTitle=(tp.variants&&tp.variants[idx])?tp.variants[idx]:"";
+    if(tp.id==="app"&&varTitle){
+      D.tag=tp.tag;
+      D.title=`عنوان: ${varTitle}`;
+    }else{
+      D.tag=varTitle?`${tp.tag} — (${varTitle})`:tp.tag;
+      D.title=tp.title;
+    }
+    D.contact=tp.contact;
+    D.ref=tp.ref;
+    D.to=tp.to;
+    D.body=tp.body;
+    D.sig1=tp.sig1;
+    D.sig2=tp.sig2;
+    D.stamp=tp.stamp;
+    D.stampOn=!!tp.stamp;
+    if(tp.vsub){D.tag=tp.tag;D.title=tp.title}
+    {const sv=s=>String(s==null?"":s).split("{v}").join(varTitle);D.org=sv(D.org);D.tag=sv(D.tag);D.title=sv(D.title);D.ref=sv(D.ref);D.to=sv(D.to);D.body=sv(D.body)}
+    D.fieldOffsets={};
+    D.hiddenFields={};
+    const parsed=parseTplTableToMatrix(tp.tblHead,tp.tblRows);
+    D.table.on=!!tp.showTbl;
+    D.table.headers=parsed.headers;
+    D.table.cols=parsed.cols;
+    D.table.rows=parsed.rows;
+    D.table.data=parsed.data;
+    D.table.total=tp.tblTotal||"";
+    D.table.x=.5;
+    D.table.y=tp.body&&tp.body.length>120?.66:.58;
+    D.table.w=.87;
+    if(!window._thumb)$("outName").value=tp.id;
+  }
+  if(window._thumb){drawDoc(true);return}
+  syncDocInputs();
+  renderTableEditorGrid();
+  renderDsnGrid();
+  syncSelectedInspector();
+  drawDoc();
+}
+
+function syncDocInputs(){
+  ["org","tag","contact","title","ref","to","body","sig1","sig2","stamp"].forEach(k=>{
+    if($("d_"+k))$("d_"+k).value=D[k]||"";
+  });
+  $("d_style").value=D.style;
+  $("d_c1").value=D.c1;$("d_c2").value=D.c2;$("d_bg").value=D.bg;
+  $("orientLbl").textContent=D.land?"A4 Landscape":"A4 Portrait";
+}
+
+function syncSelectedInspector(){
+  const tp=D.selType||"field:d_title";
+  $("selTypeBadge").textContent=tp.replace("field:","").replace("free:","Text #").replace("extraImg:","Img #");
+  const titleEl=$("selObjTitle");
+  const txtWrap=$("selTextWrap");
+  const hWrap=$("selHeightWrap");
+
+  if(tp==="logo"){
+    titleEl.textContent=lang==="ur"?"منتخب: ادارے کا لوگو (Logo)":"Selected: Logo Image";
+    txtWrap.style.display="none";
+    hWrap.style.display="none";
+    const sz=Math.round(D.logoPos.r*200);
+    $("selSizeRange").min=4; $("selSizeRange").max=45; $("selSizeRange").value=sz; $("selSizeV").textContent=sz+"%";
+    $("selPosX").value=Math.round(D.logoPos.x*100); $("selPosXV").textContent=Math.round(D.logoPos.x*100);
+    $("selPosY").value=Math.round(D.logoPos.y*100); $("selPosYV").textContent=Math.round(D.logoPos.y*100);
+  }else if(tp==="photo"){
+    titleEl.textContent=lang==="ur"?"منتخب: فوٹو (Photo)":"Selected: Photo";
+    txtWrap.style.display="none";
+    hWrap.style.display="block";
+    const wv=Math.round(D.photoPos.w*100),hv=Math.round(D.photoPos.h*100);
+    $("selSizeRange").min=5; $("selSizeRange").max=55; $("selSizeRange").value=wv; $("selSizeV").textContent=wv+"%";
+    $("selHeightRange").min=5; $("selHeightRange").max=55; $("selHeightRange").value=hv; $("selHeightV").textContent=hv+"%";
+    $("selPosX").value=Math.round(D.photoPos.x*100); $("selPosXV").textContent=Math.round(D.photoPos.x*100);
+    $("selPosY").value=Math.round(D.photoPos.y*100); $("selPosYV").textContent=Math.round(D.photoPos.y*100);
+  }else if(tp==="stamp"){
+    titleEl.textContent=lang==="ur"?"منتخب: مہر (Stamp)":"Selected: Stamp";
+    txtWrap.style.display="block";
+    hWrap.style.display="block";
+    $("selQuickText").value=D.stamp||"";
+    const wv=Math.round(D.stampPos.w*100),hv=Math.round(D.stampPos.h*100);
+    $("selSizeRange").min=8; $("selSizeRange").max=50; $("selSizeRange").value=wv; $("selSizeV").textContent=wv+"%";
+    $("selHeightRange").min=3; $("selHeightRange").max=25; $("selHeightRange").value=hv; $("selHeightV").textContent=hv+"%";
+    $("selPosX").value=Math.round(D.stampPos.x*100); $("selPosXV").textContent=Math.round(D.stampPos.x*100);
+    $("selPosY").value=Math.round(D.stampPos.y*100); $("selPosYV").textContent=Math.round(D.stampPos.y*100);
+  }else if(tp==="table"){
+    titleEl.textContent=lang==="ur"?"منتخب: ٹیبل / جدول (Table)":"Selected: Table";
+    txtWrap.style.display="none";
+    hWrap.style.display="block";
+    const wv=Math.round(D.table.w*100);
+    $("selSizeRange").min=35; $("selSizeRange").max=96; $("selSizeRange").value=wv; $("selSizeV").textContent=wv+"%";
+    $("selHeightRange").min=24; $("selHeightRange").max=80; $("selHeightRange").value=D.table.rowH; $("selHeightV").textContent=D.table.rowH+"px";
+    $("selPosX").value=Math.round(D.table.x*100); $("selPosXV").textContent=Math.round(D.table.x*100);
+    $("selPosY").value=Math.round(D.table.y*100); $("selPosYV").textContent=Math.round(D.table.y*100);
+  }else if(tp.startsWith("extraImg:")){
+    const idx=+tp.split(":")[1];
+    const im=D.extraImgs[idx];
+    if(im){
+      titleEl.textContent=lang==="ur"?`منتخب: اضافی تصویر #${idx+1}`:`Selected: Extra Image #${idx+1}`;
+      txtWrap.style.display="none";
+      hWrap.style.display="block";
+      const wv=Math.round(im.w*100),hv=Math.round(im.h*100);
+      $("selSizeRange").min=5; $("selSizeRange").max=70; $("selSizeRange").value=wv; $("selSizeV").textContent=wv+"%";
+      $("selHeightRange").min=5; $("selHeightRange").max=70; $("selHeightRange").value=hv; $("selHeightV").textContent=hv+"%";
+      $("selPosX").value=Math.round(im.x*100); $("selPosXV").textContent=Math.round(im.x*100);
+      $("selPosY").value=Math.round(im.y*100); $("selPosYV").textContent=Math.round(im.y*100);
+    }
+  }else if(tp.startsWith("free:")){
+    const idx=+tp.split(":")[1];
+    const b=D.freeBoxes[idx];
+    if(b){
+      titleEl.textContent=lang==="ur"?`منتخب: اضافی تحریر #${idx+1}`:`Selected: Free Text #${idx+1}`;
+      txtWrap.style.display="block";
+      hWrap.style.display="none";
+      $("selQuickText").value=b.text||"";
+      $("d_free").value=b.text||"";
+      const sz=b.size||22;
+      $("selSizeRange").min=12; $("selSizeRange").max=75; $("selSizeRange").value=sz; $("selSizeV").textContent=sz+"px";
+      $("selPosX").value=Math.round(b.x*100); $("selPosXV").textContent=Math.round(b.x*100);
+      $("selPosY").value=Math.round(b.y*100); $("selPosYV").textContent=Math.round(b.y*100);
+    }
+  }else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1];
+    const k=fk.replace("d_","");
+    titleEl.textContent=lang==="ur"?`منتخب سیکشن: ${k}`:`Selected Section: ${k}`;
+    txtWrap.style.display="block";
+    hWrap.style.display="none";
+    $("selQuickText").value=D[k]||"";
+    const off=D.fieldOffsets[fk]||{dx:0,dy:0,sc:100};
+    $("selSizeRange").min=60; $("selSizeRange").max=160; $("selSizeRange").value=off.sc||100; $("selSizeV").textContent=(off.sc||100)+"%";
+    $("selPosX").value=Math.round(50+off.dx*100); $("selPosXV").textContent=Math.round(50+off.dx*100);
+    $("selPosY").value=Math.round(50+off.dy*100); $("selPosYV").textContent=Math.round(50+off.dy*100);
+  }
+}
+
+function wrapLines(ctx,text,maxW){
+  const out=[];
+  for(const raw of String(text||"").split("\n")){
+    const words=raw.split(" ");let cur="";
+    for(const w of words){
+      const t0=cur?cur+" "+w:w;
+      if(ctx.measureText(t0).width>maxW&&cur){out.push(cur);cur=w}else cur=t0;
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+function drawSelectionHandles(ctx,bx,by,bw,bh){
+  ctx.save();
+  ctx.strokeStyle="#65a30d";
+  ctx.lineWidth=2.5;
+  ctx.setLineDash([7,4]);
+  ctx.strokeRect(bx,by,bw,bh);
+  ctx.setLineDash([]);
+  const hs=12;
+  ctx.fillStyle="#a3e635";
+  ctx.strokeStyle="#071202";
+  ctx.lineWidth=1.5;
+  [[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh]].forEach(([hx,hy])=>{
+    ctx.fillRect(hx-hs/2,hy-hs/2,hs,hs);
+    ctx.strokeRect(hx-hs/2,hy-hs/2,hs,hs);
+  });
+  ctx.restore();
+}
+
+function drawDoc(exportMode=false){
+  const cv=$("doc3Cv");
+  const W=D.land?1400:990,H=D.land?990:1400;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext("2d"),sc=D.scale||1.05;
+  const isUr=/[\u0600-\u06FF]/.test(D.title)||/[\u0600-\u06FF]/.test(D.org)||/[\u0600-\u06FF]/.test(D.body);
+  D._secBoxes=[];
+
+  ctx.fillStyle=D.bg;ctx.fillRect(0,0,W,H);
+
+  const st=D.style;
+  const hdrH=225;
+  if(st==="banner"||st==="card"){
+    ctx.fillStyle=D.c1;ctx.fillRect(0,0,W,hdrH);
+    ctx.fillStyle=D.c2;ctx.fillRect(0,hdrH,W,12);
+    ctx.fillStyle=D.c1;ctx.fillRect(0,H-44,W,44);
+    if(st==="card"){ctx.strokeStyle=D.c2;ctx.lineWidth=5;ctx.strokeRect(22,22,W-44,H-44)}
+  }else if(st==="wave"){
+    ctx.fillStyle=D.c1;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,hdrH-30);ctx.quadraticCurveTo(W*.5,hdrH+45,0,hdrH-20);ctx.closePath();ctx.fill();
+    ctx.fillStyle=D.c2;ctx.fillRect(0,H-38,W,38);
+  }else if(st==="frame"){
+    ctx.strokeStyle=D.c1;ctx.lineWidth=10;ctx.strokeRect(26,26,W-52,H-52);
+    ctx.strokeStyle=D.c2;ctx.lineWidth=3.5;ctx.strokeRect(40,40,W-80,H-80);
+    ctx.fillStyle=D.c1;ctx.fillRect(40,40,W-80,hdrH-35);
+  }else if(st==="ribbon"){
+    ctx.fillStyle=D.c1;ctx.fillRect(0,0,W,hdrH-5);
+    ctx.fillStyle=D.c2;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(200,0);ctx.lineTo(0,200);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(W,H);ctx.lineTo(W-200,H);ctx.lineTo(W,H-200);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=D.c1;ctx.lineWidth=3.5;ctx.strokeRect(32,32,W-64,H-64);
+  }else if(st==="diagonal"){
+    ctx.fillStyle=D.c1;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,hdrH-40);ctx.lineTo(0,hdrH+15);ctx.closePath();ctx.fill();
+    ctx.fillStyle=D.c2;
+    ctx.beginPath();ctx.moveTo(0,hdrH+5);ctx.lineTo(W,hdrH-50);ctx.lineTo(W,hdrH-34);ctx.lineTo(0,hdrH+21);ctx.closePath();ctx.fill();
+    ctx.fillStyle=D.c1;ctx.fillRect(0,H-38,W,38);
+  }else if(st==="royal"){
+    ctx.strokeStyle=D.c2;ctx.lineWidth=8;ctx.strokeRect(24,24,W-48,H-48);
+    ctx.strokeStyle=D.c1;ctx.lineWidth=3.5;ctx.strokeRect(38,38,W-76,H-76);
+    ctx.fillStyle=D.c1;
+    ctx.beginPath();ctx.moveTo(38,38);ctx.lineTo(W-38,38);ctx.lineTo(W-38,hdrH-15);ctx.quadraticCurveTo(W/2,hdrH+30,38,hdrH-15);ctx.closePath();ctx.fill();
+  }else if(st==="pillar"){
+    ctx.fillStyle=D.c1;ctx.fillRect(0,0,26,H);ctx.fillRect(W-26,0,26,H);
+    ctx.fillStyle=D.c2;ctx.fillRect(26,0,7,H);ctx.fillRect(W-33,0,7,H);
+    ctx.fillStyle=D.c1;ctx.fillRect(33,0,W-66,hdrH-5);
+  }else if(st==="modern_box"){
+    ctx.fillStyle=D.c2;ctx.fillRect(0,0,W,78);
+    ctx.fillStyle=D.c1;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(44,24,W-88,hdrH-15,16);ctx.fill()}else ctx.fillRect(44,24,W-88,hdrH-15);
+    ctx.fillStyle=D.c1;ctx.fillRect(0,H-36,W,36);
+  }else{
+    ctx.strokeStyle=D.c1;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(48,hdrH-10);ctx.lineTo(W-48,hdrH-10);ctx.stroke();
+    ctx.strokeStyle=D.c2;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(48,hdrH);ctx.lineTo(W-48,hdrH);ctx.stroke();
+  }
+
+  const getOff=fk=>D.fieldOffsets[fk]||{dx:0,dy:0,sc:100};
+
+  const darkHdr=st!=="minimal";
+  const hdrMaxW=W-140;
+  ctx.textAlign="center";
+
+  if(D.org&&!D.hiddenFields["d_org"]){
+    const off=getOff("d_org"),fsc=(off.sc||100)/100;
+    ctx.fillStyle=darkHdr?"#ffffff":D.c1;
+    let orgSz=Math.round(42*sc*fsc);
+    ctx.font=`700 ${orgSz}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    while(ctx.measureText(D.org).width>hdrMaxW&&orgSz>20){orgSz-=2;ctx.font=`700 ${orgSz}px 'Poppins','Noto Naskh Arabic',sans-serif`}
+    const ox=W/2+off.dx*W,oy=84+off.dy*H;
+    ctx.fillText(D.org,ox,oy);
+    D._secBoxes.push({field:"d_org",x:70+off.dx*W,y:38+off.dy*H,w:W-140,h:58});
+  }
+
+  if(D.tag&&!D.hiddenFields["d_tag"]){
+    const off=getOff("d_tag"),fsc=(off.sc||100)/100;
+    ctx.fillStyle=darkHdr?"#fde68a":D.c2;
+    let tagSz=Math.round(23*sc*fsc);
+    ctx.font=`600 ${tagSz}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    while(ctx.measureText(D.tag).width>hdrMaxW&&tagSz>14){tagSz-=1.5;ctx.font=`600 ${tagSz}px 'Poppins','Noto Naskh Arabic',sans-serif`}
+    ctx.fillText(D.tag,W/2+off.dx*W,134+off.dy*H);
+    D._secBoxes.push({field:"d_tag",x:70+off.dx*W,y:102+off.dy*H,w:W-140,h:44});
+  }
+
+  if(D.contact&&!D.hiddenFields["d_contact"]){
+    const off=getOff("d_contact"),fsc=(off.sc||100)/100;
+    ctx.fillStyle=darkHdr?"#f1f5f9":"#334155";
+    let cntSz=Math.round(19.5*sc*fsc);
+    ctx.font=`600 ${cntSz}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    while(ctx.measureText(D.contact).width>hdrMaxW&&cntSz>13){cntSz-=1.5;ctx.font=`600 ${cntSz}px 'Poppins','Noto Naskh Arabic',sans-serif`}
+    ctx.fillText(D.contact,W/2+off.dx*W,178+off.dy*H);
+    D._secBoxes.push({field:"d_contact",x:70+off.dx*W,y:148+off.dy*H,w:W-140,h:42});
+  }
+
+  let y=278;
+  const mx=62,mw=W-124;
+
+  if(D.title&&!D.hiddenFields["d_title"]){
+    const off=getOff("d_title"),fsc=(off.sc||100)/100;
+    let ttlSz=Math.round(27.5*sc*fsc);
+    ctx.font=`700 ${ttlSz}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    while(ctx.measureText(D.title).width>(mw-40)&&ttlSz>16){ttlSz-=1.5;ctx.font=`700 ${ttlSz}px 'Poppins','Noto Naskh Arabic',sans-serif`}
+    const ttlW=Math.min(mw,Math.max(520,ctx.measureText(D.title).width+64));
+    const ttlH=56*fsc;
+    const tx=W/2-ttlW/2+off.dx*W,ty=y-36+off.dy*H;
+    ctx.fillStyle=D.c2;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(tx,ty,ttlW,ttlH,12);ctx.fill()}else ctx.fillRect(tx,ty,ttlW,ttlH);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(D.title,tx+ttlW/2,ty+ttlH/2);
+    ctx.textBaseline="alphabetic";
+    D._secBoxes.push({field:"d_title",x:tx,y:ty,w:ttlW,h:ttlH});
+    y+=58;
+  }
+
+  ctx.textAlign=isUr?"right":"left";
+  const xStart=isUr?mx+mw:mx;
+
+  if(D.ref&&!D.hiddenFields["d_ref"]){
+    const off=getOff("d_ref"),fsc=(off.sc||100)/100;
+    const refY0=y-28+off.dy*H;
+    ctx.fillStyle="#334155";ctx.font=`700 ${Math.round(21.5*sc*fsc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    ctx.fillText(D.ref,xStart+off.dx*W,y+off.dy*H);
+    y+=44*sc;
+    D._secBoxes.push({field:"d_ref",x:mx+off.dx*W,y:refY0,w:mw,h:44*sc});
+  }
+
+  if(D.to&&!D.hiddenFields["d_to"]){
+    const off=getOff("d_to"),fsc=(off.sc||100)/100;
+    const toY0=y-28+off.dy*H;
+    let ty=y+off.dy*H;
+    ctx.fillStyle=D.c1;ctx.font=`700 ${Math.round(25.5*sc*fsc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    wrapLines(ctx,D.to,mw).forEach(ln=>{ctx.fillText(ln,xStart+off.dx*W,ty);ty+=39*sc*fsc});
+    D._secBoxes.push({field:"d_to",x:mx+off.dx*W,y:toY0,w:mw,h:ty-toY0});
+    y=ty-off.dy*H+14;
+  }
+
+  if(D.body&&!D.hiddenFields["d_body"]){
+    const off=getOff("d_body"),fsc=(off.sc||100)/100;
+    const bodyY0=y-28+off.dy*H;
+    let by=y+off.dy*H;
+    ctx.fillStyle="#0f172a";ctx.font=`600 ${Math.round(25*sc*fsc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    wrapLines(ctx,D.body,mw).forEach(ln=>{ctx.fillText(ln,xStart+off.dx*W,by);by+=43*sc*fsc});
+    D._secBoxes.push({field:"d_body",x:mx+off.dx*W,y:bodyY0,w:mw,h:by-bodyY0});
+    y=by-off.dy*H+20;
+  }
+
+  /* ڈائنامک ٹیبل / جدول رینڈرنگ */
+  if(D.table.on){
+    ensureTableMatrix();
+    const tb=D.table;
+    const totalR=tb.headers+tb.rows;
+    const hasTot=!!(tb.total&&tb.total.trim());
+    const tw=tb.w*W;
+    const rh=tb.rowH*sc;
+    const th=(totalR+(hasTot?1:0))*rh;
+    const tx=tb.x*W-tw/2;
+    const ty=tb.y*H-th/2;
+    const cw=tw/tb.cols;
+    tb._bbox={x:tx,y:ty,w:tw,h:th};
+
+    ctx.save();
+    for(let r=0;r<totalR;r++){
+      const isH=r<tb.headers;
+      const ry=ty+r*rh;
+      ctx.fillStyle=isH?D.c1:(r%2===0?"#f8fafc":"#eef2f6");
+      ctx.fillRect(tx,ry,tw,rh);
+      ctx.strokeStyle=isH?D.c2:"#94a3b8";
+      ctx.lineWidth=isH?2:1.2;
+      ctx.strokeRect(tx,ry,tw,rh);
+
+      for(let c=0;c<tb.cols;c++){
+        const cx=tx+c*cw;
+        if(c>0){
+          ctx.beginPath();ctx.moveTo(cx,ry);ctx.lineTo(cx,ry+rh);ctx.stroke();
+        }
+        const cellTxt=(tb.data[r]&&tb.data[r][c])?String(tb.data[r][c]):"";
+        ctx.fillStyle=isH?"#ffffff":"#0f172a";
+        ctx.font=`${isH?"700":"600"} ${Math.round((isH?20:19)*sc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText(cellTxt,cx+cw/2,ry+rh/2);
+      }
+    }
+    if(hasTot){
+      const ry=ty+totalR*rh;
+      ctx.fillStyle=D.c2;ctx.fillRect(tx,ry,tw,rh);
+      ctx.fillStyle="#ffffff";ctx.font=`700 ${Math.round(21*sc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(tb.total,tx+tw/2,ry+rh/2);
+    }
+    ctx.restore();
+    if(!exportMode&&D.selType==="table"){
+      drawSelectionHandles(ctx,tx-4,ty-4,tw+8,th+8);
+    }
+  }
+
+  /* فوٹر دستخط */
+  const fy=H-115;
+  ctx.strokeStyle=D.c1;ctx.lineWidth=2.8;
+  if(D.sig1&&!D.hiddenFields["d_sig1"]){
+    const off=getOff("d_sig1"),fsc=(off.sc||100)/100;
+    const sx=mx+off.dx*W,sy=fy+off.dy*H;
+    ctx.beginPath();ctx.moveTo(sx+10,sy-28);ctx.lineTo(sx+260,sy-28);ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle=D.c1;ctx.font=`700 ${Math.round(23*sc*fsc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    ctx.fillText(D.sig1,sx+135,sy+6);
+    D._secBoxes.push({field:"d_sig1",x:sx,y:sy-40,w:270,h:60});
+  }
+  if(D.sig2&&!D.hiddenFields["d_sig2"]){
+    const off=getOff("d_sig2"),fsc=(off.sc||100)/100;
+    const sx=W-mx-270+off.dx*W,sy=fy+off.dy*H;
+    ctx.beginPath();ctx.moveTo(sx+10,sy-28);ctx.lineTo(sx+260,sy-28);ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle=D.c1;ctx.font=`700 ${Math.round(23*sc*fsc)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    ctx.fillText(D.sig2,sx+135,sy+6);
+    D._secBoxes.push({field:"d_sig2",x:sx,y:sy-40,w:270,h:60});
+  }
+
+  /* مہر (Stamp) — مکمل سلیکٹ، موو، ری سائز اور ڈیلیٹ */
+  if(D.stamp&&D.stampOn){
+    const spw=D.stampPos.w*W,sph=D.stampPos.h*H,spx=D.stampPos.x*W,spy=D.stampPos.y*H;
+    ctx.save();ctx.translate(spx,spy);ctx.rotate(-0.10);
+    ctx.strokeStyle=D.c2;ctx.lineWidth=4;ctx.strokeRect(-spw/2,-sph/2,spw,sph);
+    ctx.fillStyle=D.c2;ctx.font=`700 ${Math.round(sph*.38)}px Poppins, sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(D.stamp,0,0);ctx.restore();
+    if(!exportMode&&D.selType==="stamp"){
+      drawSelectionHandles(ctx,spx-spw/2-6,spy-sph/2-6,spw+12,sph+12);
+    }
+  }
+
+  /* لوگو — مکمل سلیکٹ، موو، ری سائز اور ڈیلیٹ */
+  if(D.logoImg){
+    const r=D.logoPos.r*Math.min(W,H),lx=D.logoPos.x*W,ly=D.logoPos.y*H;
+    ctx.save();ctx.beginPath();ctx.arc(lx,ly,r,0,Math.PI*2);ctx.clip();
+    ctx.drawImage(D.logoImg,lx-r,ly-r,r*2,r*2);ctx.restore();
+    if(!exportMode&&D.selType==="logo"){
+      drawSelectionHandles(ctx,lx-r-4,ly-r-4,r*2+8,r*2+8);
+    }
+  }
+
+  /* فوٹو — مکمل سلیکٹ، موو، ری سائز اور ڈیلیٹ */
+  if(D.photoImg){
+    const pw=D.photoPos.w*W,ph=D.photoPos.h*H,px=D.photoPos.x*W-pw/2,py=D.photoPos.y*H-ph/2;
+    ctx.save();ctx.fillStyle="#fff";ctx.fillRect(px-3,py-3,pw+6,ph+6);
+    ctx.strokeStyle=D.c2;ctx.lineWidth=3.5;ctx.strokeRect(px-3,py-3,pw+6,ph+6);
+    ctx.drawImage(D.photoImg,px,py,pw,ph);ctx.restore();
+    if(!exportMode&&D.selType==="photo"){
+      drawSelectionHandles(ctx,px-6,py-6,pw+12,ph+12);
+    }
+  }
+
+  /* اضافی تصاویر (Extra Uploaded Images) */
+  D.extraImgs.forEach((im,idx)=>{
+    const iw=im.w*W,ih=im.h*H,ix=im.x*W-iw/2,iy=im.y*H-ih/2;
+    im._bbox={x:ix,y:iy,w:iw,h:ih};
+    ctx.drawImage(im.img,ix,iy,iw,ih);
+    if(!exportMode&&D.selType===`extraImg:${idx}`){
+      drawSelectionHandles(ctx,ix-4,iy-4,iw+8,ih+8);
+    }
+  });
+
+  /* فعال فیلڈ ہائی لائٹ */
+  if(!exportMode&&D.selType.startsWith("field:")){
+    const fk=D.selType.split(":")[1];
+    const sb=D._secBoxes.find(b=>b.field===fk);
+    if(sb){
+      drawSelectionHandles(ctx,sb.x-6,sb.y-4,sb.w+12,sb.h+8);
+    }
+  }
+
+  /* فری ٹیکسٹ باکسز */
+  D.freeBoxes.forEach((b,idx)=>{
+    ctx.save();
+    const fsz=Math.round((b.size||22)*sc);
+    ctx.font=`700 ${fsz}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+    const tw=ctx.measureText(b.text).width+34,th=fsz+20;
+    const bx=b.x*W-tw/2,by=b.y*H-th/2;
+    b._bbox={x:bx,y:by,w:tw,h:th};
+    ctx.fillStyle=D.c1;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx,by,tw,th,8);ctx.fill()}else ctx.fillRect(bx,by,tw,th);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(b.text,b.x*W,b.y*H);
+    ctx.restore();
+    if(!exportMode&&D.selType===`free:${idx}`){
+      drawSelectionHandles(ctx,bx-4,by-4,tw+8,th+8);
+    }
+  });
+}
+
+function hitCorner(px,py,bx,by,bw,bh){
+  const r=18;
+  const corners=[[bx,by,"nw"],[bx+bw,by,"ne"],[bx,by+bh,"sw"],[bx+bw,by+bh,"se"]];
+  for(const [cx,cy,name] of corners){
+    if(Math.hypot(px-cx,py-cy)<=r)return name;
+  }
+  return null;
+}
+
+/* کینوس پر کسی بھی چیز کو سلیکٹ، ڈریگ اور کونے سے ری سائز کرنا */
+(function(){
+  const cv=$("doc3Cv");let drag=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height,nx:(e.clientX-r.left)/r.width,ny:(e.clientY-r.top)/r.height}};
+
+  cv.addEventListener("pointerdown",e=>{
+    const p=pt(e),W=cv.width,H=cv.height;
+
+    /* 1. فری ٹیکسٹ باکسز */
+    for(let i=D.freeBoxes.length-1;i>=0;i--){
+      const b=D.freeBoxes[i],bb=b._bbox;
+      if(bb){
+        const hc=hitCorner(p.x,p.y,bb.x-4,bb.y-4,bb.w+8,bb.h+8);
+        if(hc||(p.x>=bb.x&&p.x<=bb.x+bb.w&&p.y>=bb.y&&p.y<=bb.y+bb.h)){
+          D.selType=`free:${i}`;
+          syncSelectedInspector();
+          drag=hc?{type:"freeResize",b,startSize:b.size||22,startY:p.y}:{type:"free",b,ox:p.nx-b.x,oy:p.ny-b.y};
+          cv.setPointerCapture(e.pointerId);drawDoc();return;
+        }
+      }
+    }
+
+    /* 2. اضافی تصاویر */
+    for(let i=D.extraImgs.length-1;i>=0;i--){
+      const im=D.extraImgs[i],bb=im._bbox;
+      if(bb){
+        const hc=hitCorner(p.x,p.y,bb.x-4,bb.y-4,bb.w+8,bb.h+8);
+        if(hc||(p.x>=bb.x&&p.x<=bb.x+bb.w&&p.y>=bb.y&&p.y<=bb.y+bb.h)){
+          D.selType=`extraImg:${i}`;
+          syncSelectedInspector();
+          drag=hc?{type:"extraImgResize",im}:{type:"extraImg",im,ox:p.nx-im.x,oy:p.ny-im.y};
+          cv.setPointerCapture(e.pointerId);drawDoc();return;
+        }
+      }
+    }
+
+    /* 3. فوٹو */
+    if(D.photoImg){
+      const pw=D.photoPos.w*W,ph=D.photoPos.h*H,px=D.photoPos.x*W-pw/2,py=D.photoPos.y*H-ph/2;
+      const hc=hitCorner(p.x,p.y,px-6,py-6,pw+12,ph+12);
+      if(hc||(p.x>=px&&p.x<=px+pw&&p.y>=py&&p.y<=py+ph)){
+        D.selType="photo";syncSelectedInspector();
+        drag=hc?{type:"photoResize"}:{type:"photo",ox:p.nx-D.photoPos.x,oy:p.ny-D.photoPos.y};
+        cv.setPointerCapture(e.pointerId);drawDoc();return;
+      }
+    }
+
+    /* 4. لوگو */
+    if(D.logoImg){
+      const r=D.logoPos.r*Math.min(W,H),lx=D.logoPos.x*W,ly=D.logoPos.y*H;
+      const hc=hitCorner(p.x,p.y,lx-r-4,ly-r-4,r*2+8,r*2+8);
+      if(hc||Math.hypot(p.x-lx,p.y-ly)<=r+6){
+        D.selType="logo";syncSelectedInspector();
+        drag=hc?{type:"logoResize"}:{type:"logo",ox:p.nx-D.logoPos.x,oy:p.ny-D.logoPos.y};
+        cv.setPointerCapture(e.pointerId);drawDoc();return;
+      }
+    }
+
+    /* 5. مہر (Stamp) */
+    if(D.stamp&&D.stampOn){
+      const spw=D.stampPos.w*W,sph=D.stampPos.h*H,spx=D.stampPos.x*W,spy=D.stampPos.y*H;
+      const hc=hitCorner(p.x,p.y,spx-spw/2-6,spy-sph/2-6,spw+12,sph+12);
+      if(hc||(Math.abs(p.x-spx)<=spw/2+8&&Math.abs(p.y-spy)<=sph/2+8)){
+        D.selType="stamp";syncSelectedInspector();
+        drag=hc?{type:"stampResize"}:{type:"stamp",ox:p.nx-D.stampPos.x,oy:p.ny-D.stampPos.y};
+        cv.setPointerCapture(e.pointerId);drawDoc();return;
+      }
+    }
+
+    /* 6. ٹیبل */
+    if(D.table.on&&D.table._bbox){
+      const bb=D.table._bbox;
+      const hc=hitCorner(p.x,p.y,bb.x-4,bb.y-4,bb.w+8,bb.h+8);
+      if(hc||(p.x>=bb.x&&p.x<=bb.x+bb.w&&p.y>=bb.y&&p.y<=bb.y+bb.h)){
+        D.selType="table";syncSelectedInspector();
+        drag=hc?{type:"tableResize"}:{type:"table",ox:p.nx-D.table.x,oy:p.ny-D.table.y};
+        cv.setPointerCapture(e.pointerId);drawDoc();return;
+      }
+    }
+
+    /* 7. ڈاکومنٹ فیلڈ سیکشنز */
+    for(let i=D._secBoxes.length-1;i>=0;i--){
+      const sb=D._secBoxes[i];
+      const hc=hitCorner(p.x,p.y,sb.x-6,sb.y-4,sb.w+12,sb.h+8);
+      if(hc||(p.x>=sb.x&&p.x<=sb.x+sb.w&&p.y>=sb.y&&p.y<=sb.y+sb.h)){
+        D.selType=`field:${sb.field}`;
+        if(!D.fieldOffsets[sb.field])D.fieldOffsets[sb.field]={dx:0,dy:0,sc:100};
+        syncSelectedInspector();
+        const off=D.fieldOffsets[sb.field];
+        drag=hc?{type:"fieldResize",fk:sb.field,startSc:off.sc||100,startY:p.y}:{type:"field",fk:sb.field,ox:p.nx-off.dx,oy:p.ny-off.dy};
+        cv.setPointerCapture(e.pointerId);
+        drawDoc();
+        const inp=$(sb.field);
+        if(inp){const det=inp.closest("details");if(det)det.open=true}
+        return;
+      }
+    }
+  });
+
+  cv.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const p=pt(e),W=cv.width,H=cv.height;
+    const cx=clamp(p.nx-(drag.ox||0),.04,.96);
+    const cy=clamp(p.ny-(drag.oy||0),.03,.97);
+
+    if(drag.type==="free"){drag.b.x=cx;drag.b.y=cy}
+    else if(drag.type==="freeResize"){
+      drag.b.size=clamp(Math.round(drag.startSize+(p.y-drag.startY)*0.22),12,75);
+    }else if(drag.type==="extraImg"){drag.im.x=cx;drag.im.y=cy}
+    else if(drag.type==="extraImgResize"){
+      drag.im.w=clamp(Math.abs(p.nx-drag.im.x)*2,.05,.75);
+      drag.im.h=clamp(Math.abs(p.ny-drag.im.y)*2,.05,.75);
+    }else if(drag.type==="photo"){D.photoPos.x=cx;D.photoPos.y=cy}
+    else if(drag.type==="photoResize"){
+      D.photoPos.w=clamp(Math.abs(p.nx-D.photoPos.x)*2,.05,.55);
+      D.photoPos.h=clamp(Math.abs(p.ny-D.photoPos.y)*2,.05,.55);
+    }else if(drag.type==="logo"){D.logoPos.x=cx;D.logoPos.y=cy}
+    else if(drag.type==="logoResize"){
+      const dist=Math.hypot(p.x-D.logoPos.x*W,p.y-D.logoPos.y*H)/Math.min(W,H);
+      D.logoPos.r=clamp(dist,.025,.22);
+    }else if(drag.type==="stamp"){D.stampPos.x=cx;D.stampPos.y=cy}
+    else if(drag.type==="stampResize"){
+      D.stampPos.w=clamp(Math.abs(p.nx-D.stampPos.x)*2,.08,.50);
+      D.stampPos.h=clamp(Math.abs(p.ny-D.stampPos.y)*2,.03,.22);
+    }else if(drag.type==="table"){D.table.x=cx;D.table.y=cy}
+    else if(drag.type==="tableResize"){
+      D.table.w=clamp(Math.abs(p.nx-D.table.x)*2,.35,.96);
+    }else if(drag.type==="field"){
+      D.fieldOffsets[drag.fk].dx=clamp(p.nx-drag.ox,-.45,.45);
+      D.fieldOffsets[drag.fk].dy=clamp(p.ny-drag.oy,-.45,.45);
+    }else if(drag.type==="fieldResize"){
+      D.fieldOffsets[drag.fk].sc=clamp(Math.round(drag.startSc+(p.y-drag.startY)*0.25),60,160);
+    }
+    syncSelectedInspector();
+    drawDoc();
+  });
+
+  ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=null}));
+})();
+
+/* منتخب چیز کو ڈیلیٹ کرنے کا فنکشن */
+function deleteSelectedObject(){
+  pushUndo();
+  const tp=D.selType||"";
+  if(tp==="logo"){D.logoImg=null}
+  else if(tp==="photo"){D.photoImg=null}
+  else if(tp==="stamp"){D.stampOn=false;D.stamp=""}
+  else if(tp==="table"){D.table.on=false;$("d_showTbl").checked=false}
+  else if(tp.startsWith("extraImg:")){
+    const idx=+tp.split(":")[1];
+    D.extraImgs.splice(idx,1);
+  }else if(tp.startsWith("free:")){
+    const idx=+tp.split(":")[1];
+    D.freeBoxes.splice(idx,1);
+  }else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1];
+    const k=fk.replace("d_","");
+    D.hiddenFields[fk]=true;
+    D[k]="";
+    if($(fk))$(fk).value="";
+  }
+  D.selType="field:d_title";
+  syncSelectedInspector();
+  drawDoc();
+  toast(t("delMsg"));
+}
+
+$("delSelBtn").onclick=deleteSelectedObject;
+$("delSelBtn2").onclick=deleteSelectedObject;
+
+document.addEventListener("keydown",e=>{
+  if((e.key==="Delete"||e.key==="Backspace")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){
+    e.preventDefault();
+    deleteSelectedObject();
+  }
+});
+
+/* انسپکٹر کنٹرولز */
+$("selQuickText").addEventListener("input",e=>{
+  const tp=D.selType||"";
+  if(tp==="stamp"){D.stamp=e.target.value;D.stampOn=true;$("d_stamp").value=D.stamp}
+  else if(tp.startsWith("free:")){
+    const idx=+tp.split(":")[1];
+    if(D.freeBoxes[idx]){D.freeBoxes[idx].text=e.target.value;$("d_free").value=e.target.value}
+  }else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1],k=fk.replace("d_","");
+    D[k]=e.target.value;D.hiddenFields[fk]=false;
+    if($(fk))$(fk).value=e.target.value;
+  }
+  drawDoc();
+});
+
+$("selSizeRange").addEventListener("input",e=>{
+  const v=+e.target.value,tp=D.selType||"";
+  if(tp==="logo"){D.logoPos.r=v/200;$("selSizeV").textContent=v+"%"}
+  else if(tp==="photo"){D.photoPos.w=v/100;$("selSizeV").textContent=v+"%"}
+  else if(tp==="stamp"){D.stampPos.w=v/100;$("selSizeV").textContent=v+"%"}
+  else if(tp==="table"){D.table.w=v/100;$("tblWRange").value=v;$("tblWV").textContent=v;$("selSizeV").textContent=v+"%"}
+  else if(tp.startsWith("extraImg:")){
+    const idx=+tp.split(":")[1];if(D.extraImgs[idx])D.extraImgs[idx].w=v/100;
+    $("selSizeV").textContent=v+"%";
+  }else if(tp.startsWith("free:")){
+    const idx=+tp.split(":")[1];if(D.freeBoxes[idx])D.freeBoxes[idx].size=v;
+    $("selSizeV").textContent=v+"px";
+  }else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1];
+    if(!D.fieldOffsets[fk])D.fieldOffsets[fk]={dx:0,dy:0,sc:100};
+    D.fieldOffsets[fk].sc=v;
+    $("selSizeV").textContent=v+"%";
+  }
+  drawDoc();
+});
+
+$("selHeightRange").addEventListener("input",e=>{
+  const v=+e.target.value,tp=D.selType||"";
+  if(tp==="photo"){D.photoPos.h=v/100;$("selHeightV").textContent=v+"%"}
+  else if(tp==="stamp"){D.stampPos.h=v/100;$("selHeightV").textContent=v+"%"}
+  else if(tp==="table"){D.table.rowH=v;$("tblRHRange").value=v;$("tblRHV").textContent=v;$("selHeightV").textContent=v+"px"}
+  else if(tp.startsWith("extraImg:")){
+    const idx=+tp.split(":")[1];if(D.extraImgs[idx])D.extraImgs[idx].h=v/100;
+    $("selHeightV").textContent=v+"%";
+  }
+  drawDoc();
+});
+
+$("selPosX").addEventListener("input",e=>{
+  const v=+e.target.value,tp=D.selType||"";
+  $("selPosXV").textContent=v;
+  if(tp==="logo")D.logoPos.x=v/100;
+  else if(tp==="photo")D.photoPos.x=v/100;
+  else if(tp==="stamp")D.stampPos.x=v/100;
+  else if(tp==="table")D.table.x=v/100;
+  else if(tp.startsWith("extraImg:")){const idx=+tp.split(":")[1];if(D.extraImgs[idx])D.extraImgs[idx].x=v/100}
+  else if(tp.startsWith("free:")){const idx=+tp.split(":")[1];if(D.freeBoxes[idx])D.freeBoxes[idx].x=v/100}
+  else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1];if(!D.fieldOffsets[fk])D.fieldOffsets[fk]={dx:0,dy:0,sc:100};
+    D.fieldOffsets[fk].dx=(v-50)/100;
+  }
+  drawDoc();
+});
+
+$("selPosY").addEventListener("input",e=>{
+  const v=+e.target.value,tp=D.selType||"";
+  $("selPosYV").textContent=v;
+  if(tp==="logo")D.logoPos.y=v/100;
+  else if(tp==="photo")D.photoPos.y=v/100;
+  else if(tp==="stamp")D.stampPos.y=v/100;
+  else if(tp==="table")D.table.y=v/100;
+  else if(tp.startsWith("extraImg:")){const idx=+tp.split(":")[1];if(D.extraImgs[idx])D.extraImgs[idx].y=v/100}
+  else if(tp.startsWith("free:")){const idx=+tp.split(":")[1];if(D.freeBoxes[idx])D.freeBoxes[idx].y=v/100}
+  else if(tp.startsWith("field:")){
+    const fk=tp.split(":")[1];if(!D.fieldOffsets[fk])D.fieldOffsets[fk]={dx:0,dy:0,sc:100};
+    D.fieldOffsets[fk].dy=(v-50)/100;
+  }
+  drawDoc();
+});
+
+function nudgeSelected(dx,dy){
+  const vx=clamp(+$("selPosX").value+dx,4,96);
+  const vy=clamp(+$("selPosY").value+dy,3,97);
+  $("selPosX").value=vx;$("selPosX").dispatchEvent(new Event("input"));
+  $("selPosY").value=vy;$("selPosY").dispatchEvent(new Event("input"));
+}
+$("nudgeUpBtn").onclick=()=>nudgeSelected(0,-2);
+$("nudgeDownBtn").onclick=()=>nudgeSelected(0,2);
+$("nudgeLeftBtn").onclick=()=>nudgeSelected(-2,0);
+$("nudgeRightBtn").onclick=()=>nudgeSelected(2,0);
+
+/* ڈائنامک ٹیبل بلڈر ایونٹس */
+$("d_showTbl").onchange=e=>{
+  D.table.on=e.target.checked;
+  if(D.table.on)D.selType="table";
+  renderTableEditorGrid();syncSelectedInspector();drawDoc();
+};
+$("topAddTblBtn").onclick=()=>{
+  D.table.on=true;$("d_showTbl").checked=true;D.selType="table";
+  $("secTableDetails").open=true;setTab("tbl");
+  renderTableEditorGrid();syncSelectedInspector();drawDoc();
+};
+$("removeTblBtn").onclick=()=>{
+  D.table.on=false;$("d_showTbl").checked=false;drawDoc();
+};
+["tblHeaders","tblCols","tblRows"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    D.table.on=true;
+    D.table.headers=clamp(parseInt($("tblHeaders").value)||0,0,3);
+    D.table.cols=clamp(parseInt($("tblCols").value)||1,1,8);
+    D.table.rows=clamp(parseInt($("tblRows").value)||1,1,15);
+    renderTableEditorGrid();drawDoc();
+  });
+});
+$("tblWRange").addEventListener("input",e=>{
+  $("tblWV").textContent=e.target.value;
+  D.table.w=+e.target.value/100;drawDoc();
+});
+$("tblRHRange").addEventListener("input",e=>{
+  $("tblRHV").textContent=e.target.value;
+  D.table.rowH=+e.target.value;drawDoc();
+});
+$("d_tblTotal").addEventListener("input",e=>{
+  D.table.total=e.target.value;drawDoc();
+});
+$("tblCellsWrap").addEventListener("input",e=>{
+  const inp=e.target.closest("[data-tr]");
+  if(!inp)return;
+  const r=+inp.dataset.tr,c=+inp.dataset.tc;
+  if(!D.table.data[r])D.table.data[r]=[];
+  D.table.data[r][c]=inp.value;
+  drawDoc();
+});
+
+/* پورا صفحہ بمقابلہ بڑا سائز (چوڑائی فٹ) */
+$("fitPageBtn").onclick=()=>{
+  $("edStage").classList.remove("fit-width");
+  $("fitPageBtn").classList.add("on");
+  $("fitWidthBtn").classList.remove("on");
+};
+$("fitWidthBtn").onclick=()=>{
+  $("edStage").classList.add("fit-width");
+  $("fitWidthBtn").classList.add("on");
+  $("fitPageBtn").classList.remove("on");
+};
+
+$("docTypeSelect").addEventListener("change",e=>{
+  loadDocTpl(e.target.value,0,true);
+});
+$("docDsnGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-dsn]");
+  if(b)loadDocTpl(D.id,+b.dataset.dsn,false);
+});
+$("prevDsnBtn").onclick=()=>loadDocTpl(D.id,(D.dsnIdx+9)%10,false);
+$("nextDsnBtn").onclick=()=>loadDocTpl(D.id,(D.dsnIdx+1)%10,false);
+
+["org","tag","contact","title","ref","to","body","sig1","sig2","stamp"].forEach(k=>{
+  const el=$("d_"+k);
+  if(!el)return;
+  el.addEventListener("focus",()=>{
+    D.selType=k==="stamp"?"stamp":`field:d_${k}`;
+    syncSelectedInspector();drawDoc();
+  });
+  el.addEventListener("input",e=>{
+    D[k]=e.target.value;
+    if(k==="stamp")D.stampOn=!!e.target.value;
+    else D.hiddenFields["d_"+k]=false;
+    if($("keepDocTextChk"))$("keepDocTextChk").checked=true;
+    syncSelectedInspector();drawDoc();
+  });
+});
+
+["d_style","d_c1","d_c2","d_bg"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    D.style=$("d_style").value;D.c1=$("d_c1").value;D.c2=$("d_c2").value;D.bg=$("d_bg").value;drawDoc();
+  });
+});
+$("d_scale").addEventListener("input",e=>{
+  $("dScaleV").textContent=e.target.value;D.scale=+e.target.value/100;drawDoc();
+});
+
+$("orientBtn").onclick=()=>{
+  D.land=!D.land;$("orientLbl").textContent=D.land?"A4 Landscape":"A4 Portrait";drawDoc();
+};
+$("addFreeBtn").onclick=()=>{
+  pushUndo();
+  D.freeBoxes.push({text:lang==="ur"?"خصوصی نوٹ / تحریر":"URGENT / VERIFIED",x:.5,y:.5,size:22});
+  const idx=D.freeBoxes.length-1;
+  D.selType=`free:${idx}`;
+  syncSelectedInspector();drawDoc();
+};
+$("d_free").addEventListener("input",e=>{
+  if(D.selType.startsWith("free:")){
+    const idx=+D.selType.split(":")[1];
+    if(D.freeBoxes[idx]){D.freeBoxes[idx].text=e.target.value;$("selQuickText").value=e.target.value;drawDoc()}
+  }
+});
+$("undoBtn").onclick=()=>{
+  if(!D.undo.length)return;
+  const s=JSON.parse(D.undo.pop());
+  Object.assign(D,s);
+  syncDocInputs();renderTableEditorGrid();renderDsnGrid();syncSelectedInspector();drawDoc();
+};
+$("blankDocBtn").onclick=()=>loadDocTpl("blank",0,true);
+
+function readImg(file,cb){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>cb(im);im.src=r.result};
+  r.readAsDataURL(file);
+}
+$("upLogo").onchange=e=>{readImg(e.target.files[0],im=>{D.logoImg=im;D.selType="logo";syncSelectedInspector();drawDoc()});e.target.value=""};
+$("upPhoto").onchange=e=>{readImg(e.target.files[0],im=>{D.photoImg=im;D.selType="photo";syncSelectedInspector();drawDoc()});e.target.value=""};
+$("upExtraImg").onchange=e=>{
+  readImg(e.target.files[0],im=>{
+    D.extraImgs.push({img:im,x:.5,y:.5,w:.22,h:.18});
+    D.selType=`extraImg:${D.extraImgs.length-1}`;
+    syncSelectedInspector();drawDoc();
+  });
+  e.target.value="";
+};
+
+async function makePdfBlob(cv,land){
+  const blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/jpeg",.95));
+  const b=new Uint8Array(await blob.arrayBuffer());
+  const Wm=land?297:210,Hm=land?210:297;
+  const W=(Wm/25.4*72).toFixed(2),H=(Hm/25.4*72).toFixed(2);
+  const enc=new TextEncoder(),parts=[],offs=[];let pos=0;
+  const add=x=>{if(typeof x==="string")x=enc.encode(x);parts.push(x);pos+=x.length};
+  const obj=(n,body)=>{offs[n]=pos;add(`${n} 0 obj\n${body}\nendobj\n`)};
+  add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Count 1 /Kids [3 0 R] >>");
+  const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`);
+  obj(4,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  offs[5]=pos;
+  add(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`);
+  add(b);add("\nendstream\nendobj\n");
+  const xr=pos;let x="xref\n0 6\n0000000000 65535 f \n";
+  for(let n=1;n<6;n++)x+=String(offs[n]).padStart(10,"0")+" 00000 n \n";
+  add(x+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+function saveBlob(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function toast(m){const x=$("toast");x.textContent=m;x.style.display="block";clearTimeout(x._t);x._t=setTimeout(()=>x.style.display="none",2400)}
+
+async function exportPdf(){
+  drawDoc(true);const pdf=await makePdfBlob($("doc3Cv"),D.land);drawDoc(false);
+  saveBlob(pdf,($("outName").value.trim()||D.id)+".pdf");toast(t("doneMsg"));
+}
+function printPage(){
+  drawDoc(true);const url=$("doc3Cv").toDataURL("image/jpeg",.96);drawDoc(false);
+  $("printRoot").innerHTML=`<div class="sheet ${D.land?"land":""}"><img src="${url}"></div>`;
+  setTimeout(()=>window.print(),120);
+}
+
+$("dlPdfBtn").onclick=exportPdf;
+$("topDlPdfBtn").onclick=exportPdf;
+$("dlPngBtn").onclick=()=>{
+  drawDoc(true);
+  $("doc3Cv").toBlob(b=>{drawDoc(false);saveBlob(b,($("outName").value.trim()||D.id)+".png");toast(t("doneMsg"))},"image/png");
+};
+$("printBtn").onclick=printPage;
+$("topPrintBtn").onclick=printPage;
+
+function loadSavedList(){
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_docs3")||"[]")}catch(e){}
+  const box=$("savedList");
+  if(!arr.length){box.innerHTML="";return}
+  box.innerHTML=arr.map((r,i)=>`<div class="rec"><b>${r.title}</b><div class="row"><button class="btn" data-open="${i}" type="button">📂 Open</button><button class="btn danger" data-del="${i}" type="button">🗑</button></div></div>`).join("");
+}
+$("saveRecBtn").onclick=()=>{
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_docs3")||"[]")}catch(e){}
+  const title=$("saveTitle").value.trim()||D.title||("Doc "+(arr.length+1));
+  const copy={...D,logoImg:null,photoImg:null,extraImgs:[],_secBoxes:[],undo:[]};
+  arr.unshift({title,state:copy});
+  try{localStorage.setItem("cc_docs3",JSON.stringify(arr.slice(0,20)))}catch(e){}
+  loadSavedList();toast(t("savedMsg"));
+};
+$("savedList").addEventListener("click",e=>{
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_docs3")||"[]")}catch(_){}
+  const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+  if(o&&arr[+o.dataset.open]){Object.assign(D,arr[+o.dataset.open].state);syncDocInputs();renderTableEditorGrid();renderDsnGrid();syncSelectedInspector();drawDoc()}
+  if(d){arr.splice(+d.dataset.del,1);try{localStorage.setItem("cc_docs3",JSON.stringify(arr))}catch(_){}loadSavedList()}
+});
+
+/* ===== ڈیزائن گیلری (کینوا جیسی) ===== */
+const GAL={q:"",type:null,cache:{},token:0};
+const tpName=tp=>lang==="ur"?tp.nameUr:tp.nameEn;
+function docSnap(){
+  return{
+    plain:JSON.parse(JSON.stringify({...D,logoImg:null,photoImg:null,extraImgs:[],undo:[],_secBoxes:[]})),
+    keep:{logoImg:D.logoImg,photoImg:D.photoImg,extraImgs:D.extraImgs,undo:D.undo}
+  };
+}
+function galThumb(tid,idx){
+  const key=tid+"|"+idx;
+  if(GAL.cache[key])return GAL.cache[key];
+  const s=docSnap(),kc=$("keepDocTextChk"),kv=kc?kc.checked:false;
+  let url="";
+  try{
+    window._thumb=true;if(kc)kc.checked=false;
+    D.logoImg=null;D.photoImg=null;D.extraImgs=[];D.freeBoxes=[];D.selType="";
+    loadDocTpl(tid,idx,true);
+    const src=$("doc3Cv"),c=document.createElement("canvas");
+    c.width=360;c.height=Math.round(360*src.height/src.width);
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+    url=c.toDataURL("image/jpeg",.84);
+  }finally{
+    window._thumb=false;if(kc)kc.checked=kv;
+    Object.assign(D,s.plain,s.keep);
+    syncDocInputs();renderTableEditorGrid();renderDsnGrid();syncSelectedInspector();drawDoc();
+  }
+  GAL.cache[key]=url;return url;
+}
+function renderGallery(){
+  const grid=$("galGrid");if(!grid)return;
+  $("galSearch").placeholder=t("galSearch");
+  const q=GAL.q.trim().toLowerCase();
+  const match=tp=>!q||(tp.nameUr+" "+tp.nameEn+" "+(tp.variants||[]).join(" ")).toLowerCase().includes(q);
+  const L=DOC_TPLS.filter(x=>x.grp==="letter"&&match(x)).sort((p,r)=>LETTER_ORDER.indexOf(p.id)-LETTER_ORDER.indexOf(r.id));
+  const O=DOC_TPLS.filter(x=>x.grp!=="letter"&&match(x));
+  if(!GAL.type)GAL.type=D.id;
+  const flat=[...L,...O];
+  if(flat.length&&!flat.some(x=>x.id===GAL.type))GAL.type=flat[0].id;
+  const chip=tp=>`<button type="button" class="chip ${GAL.type===tp.id?"on":""}" data-type="${tp.id}">${tpName(tp)}</button>`;
+  $("galLblL").textContent=L.length?t("grpLetters"):"";
+  $("galLblO").textContent=O.length?t("grpOthers"):"";
+  $("galChipsL").innerHTML=L.map(chip).join("");
+  $("galChipsO").innerHTML=O.map(chip).join("");
+  const tp=DOC_TPLS.find(x=>x.id===GAL.type);
+  if(!tp){$("galSubTitle").textContent=t("galNone");grid.innerHTML="";return}
+  $("galSubTitle").textContent=lang==="ur"?`${tp.nameUr} ${t("galDsnOf")}`:`${tp.nameEn} ${t("galDsnOf")}`;
+  grid.innerHTML=DOC_ARCHS.map((a,i)=>{
+    const key=tp.id+"|"+i;
+    return `<div class="gcard ${tp.id===D.id&&i===D.dsnIdx?"cur":""}" data-g="${i}" tabindex="0" role="button">
+      <div class="th" data-th="${i}">${GAL.cache[key]?`<img src="${GAL.cache[key]}" alt="">`:`<span class="sk"></span>`}</div>
+      <div class="meta"><b>${lang==="ur"?a.nameUr:a.nameEn}</b><small>${(tp.variants&&tp.variants[i])||a.style}</small></div>
+      <div class="use">${t("galUse")}</div>
+    </div>`}).join("");
+  const tok=++GAL.token,tid=tp.id,todo=DOC_ARCHS.map((_,i)=>i).filter(i=>!GAL.cache[tid+"|"+i]);
+  const step=()=>{
+    if(tok!==GAL.token||!document.body.classList.contains("gal"))return;
+    const i=todo.shift();if(i===undefined)return;
+    let url="";try{url=galThumb(tid,i)}catch(e){}
+    const th=grid.querySelector(`[data-th="${i}"]`);if(th&&url)th.innerHTML=`<img src="${url}" alt="">`;
+    setTimeout(step,0);
+  };
+  Promise.race([
+    Promise.all([document.fonts.load("700 20px Poppins"),document.fonts.load("600 20px 'Noto Naskh Arabic'")]).catch(()=>{}),
+    new Promise(r=>setTimeout(r,1500))
+  ]).then(step);
+}
+function openEditor(tid,i){
+  loadDocTpl(tid,i,tid!==D.id);
+  document.body.classList.remove("gal");
+  $("edStage").scrollTop=0;
+  requestAnimationFrame(()=>drawDoc());
+}
+function openGallery(){
+  GAL.type=D.id;
+  document.body.classList.add("gal");
+  renderGallery();$("galView").scrollTop=0;
+}
+$("galGrid").addEventListener("click",e=>{const c=e.target.closest("[data-g]");if(c)openEditor(GAL.type,+c.dataset.g)});
+$("galGrid").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest("[data-g]");if(c){e.preventDefault();openEditor(GAL.type,+c.dataset.g)}}});
+["galChipsL","galChipsO"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(b){GAL.type=b.dataset.type;renderGallery()}}));
+$("galSearch").addEventListener("input",e=>{GAL.q=e.target.value;renderGallery()});
+$("galBlankBtn").onclick=()=>openEditor("blank",0);
+$("backGalBtn").onclick=openGallery;
+
+/* ===== ایڈیٹر کے ٹیب ===== */
+let curTab="txt";
+function renderTabs(){
+  const T=[["txt","tabTxt"],["sty","tabSty"],["dsn","tabDsn"],["tbl","tabTbl"],["obj","tabObj"],["ai","tabAi"]];
+  $("edTabs").innerHTML=T.map(([k,l])=>`<button type="button" data-tabk="${k}" class="${curTab===k?"on":""}">${t(l)}</button>`).join("");
+  document.querySelectorAll(".ed-right>[data-tab]").forEach(e=>{e.classList.toggle("hide",e.dataset.tab!==curTab);if(e.dataset.tab===curTab)e.open=true});
+}
+function setTab(k){curTab=k;renderTabs()}
+$("edTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tabk]");if(b)setTab(b.dataset.tabk)});
+
+/* ===== AI اسسٹنٹ ===== */
+const aiIsUr=s=>/[؀-ۿ]/.test(s||"");
+const aiKey=()=>{try{return localStorage.getItem("cc_ai_key")||""}catch(e){return""}};
+const aiModel=()=>($("ai_model").value||"claude-sonnet-5-5").trim();
+function aiStatus(){
+  const on=!!aiKey();
+  $("ai_status").className="ai-note"+(on?" ai-ok":"");
+  $("ai_status").textContent=on?t("aiOnline"):t("aiOffline");
+}
+function aiLang(){const v=$("ai_lang").value;return v!=="auto"?v:(aiIsUr(D.body+D.title+D.org)?"ur":"en")}
+async function aiCall(system,user){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
+    headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:aiModel(),max_tokens:1500,system,messages:[{role:"user",content:user}]})});
+  if(!r.ok){const tx=await r.text();throw new Error(r.status+" "+tx.slice(0,160))}
+  const j=await r.json();
+  return(j.content||[]).map(c=>c.text||"").join("").trim();
+}
+const AI_SYS="You are an expert letter-writing assistant for users in Pakistan. Output ONLY the requested text — no explanations, no markdown, no quotation marks. Keep placeholders like ______ for unknown details.";
+function aiLocalWrite(raw,lg,tone){
+  const core=raw.replace(/[۔.\s]+$/,"");
+  if(lg==="ur"){
+    let p=(tone==="friendly"?"نہایت ادب کے ساتھ گزارش ہے کہ ":"مودبانہ گزارش ہے کہ ")+core+"۔";
+    if(tone==="short")return p+"\n\nآپ کی مہربانی ہوگی۔";
+    let b=p+"\n\nلہٰذا آپ سے استدعا ہے کہ اس معاملے پر ہمدردانہ غور فرما کر ضروری کارروائی عنایت فرمائی جائے۔";
+    if(tone==="detail")b+="\n\nمتعلقہ تمام کاغذات اور ثبوت درخواست کے ساتھ منسلک ہیں، اور مزید کسی بھی وضاحت کے لیے فدوی حاضر ہے۔";
+    return b+"\n\nآپ کی عین نوازش ہوگی۔";
+  }
+  let p=(tone==="friendly"?"I hope this letter finds you well. ":"")+"I am writing to you regarding the following matter: "+core.charAt(0).toUpperCase()+core.slice(1)+".";
+  if(tone==="short")return p+"\n\nThank you for your consideration.";
+  let b=p+"\n\nI kindly request you to look into this matter and take the necessary action at your earliest convenience.";
+  if(tone==="detail")b+="\n\nAll relevant documents and details are available and I would be happy to provide any further information you may require.";
+  return b+"\n\nThank you for your time and consideration.";
+}
+function aiLocalImprove(txt){
+  let s=txt.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").replace(/ +([،,.۔!?؟])/g,"$1").trim();
+  if(aiIsUr(s)){if(!/[۔!؟?]$/.test(s))s+="۔"}
+  else{s=s.replace(/(^|[.!?]\s+|\n)([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\bi\b/g,"I");if(!/[.!?]$/.test(s))s+="."}
+  return s;
+}
+function aiBusy(on){["ai_write","ai_improve","ai_short","ai_long","ai_tr","ai_subject"].forEach(id=>$(id).disabled=on);$("ai_out").style.opacity=on?.5:1}
+async function aiRun(kind){
+  const raw=$("ai_prompt").value.trim(),cur=($("ai_out").value.trim()||D.body||"").trim(),lg=aiLang(),tone=$("ai_tone").value;
+  const online=!!aiKey(),tp=DOC_TPLS.find(x=>x.id===D.id)||{};
+  const toneName={formal:"formal and respectful",short:"short and to the point",detail:"detailed and polite",friendly:"warm and polite"}[tone];
+  const langName=lg==="ur"?"Urdu (Urdu script)":"English";
+  try{
+    aiBusy(true);let out="";
+    if(kind==="write"){
+      if(!raw){toast(t("aiEmpty"));return}
+      out=online?await aiCall(AI_SYS,`Letter type: ${tp.nameEn||"Letter"}\nSubject line: ${D.title}\nRecipient line: ${D.to}\nLanguage: ${langName}\nTone: ${toneName}\nUser request (may be in Urdu, Hinglish or English): ${raw}\n\nWrite only the BODY paragraphs of the letter (no subject line, no greeting, no closing or signature).`):aiLocalWrite(raw,lg,tone);
+    }else if(kind==="subject"){
+      const base=(raw||cur);if(!base){toast(t("aiEmpty"));return}
+      let line=online?await aiCall(AI_SYS,`Suggest ONE short formal subject line for this letter, in ${langName}. Return only that line.\n\n${base}`):((lg==="ur"?"موضوع: ":"Subject: ")+base.split(/\s+/).slice(0,9).join(" "));
+      pushUndo();D.title=line.replace(/^["']|["']$/g,"");syncDocInputs();drawDoc();toast(t("aiApplied"));return;
+    }else{
+      if(!cur){toast(t("aiEmpty"));return}
+      if(kind==="tr"){
+        if(!online){toast(t("aiNeedKey"));return}
+        out=await aiCall(AI_SYS,`Translate this letter text ${aiIsUr(cur)?"into English":"into Urdu (Urdu script)"}, keeping the same meaning, tone and any ______ placeholders. Return only the translation.\n\n${cur}`);
+      }else if(kind==="improve"){
+        out=online?await aiCall(AI_SYS,`Improve the following letter text: fix grammar and spelling and make it more polite and professional, keeping the same language and meaning. Return only the improved text.\n\n${cur}`):aiLocalImprove(cur);
+      }else if(kind==="short"){
+        out=online?await aiCall(AI_SYS,`Rewrite the following letter text in a shorter form, keeping the key points and the same language. Return only the text.\n\n${cur}`):cur.split(/\n\s*\n/).slice(0,2).join("\n\n");
+      }else if(kind==="long"){
+        out=online?await aiCall(AI_SYS,`Expand the following letter text with a little more polite detail, keeping the same language. Return only the text.\n\n${cur}`):cur+"\n\n"+(aiIsUr(cur)?"مزید کسی بھی وضاحت یا کاغذات کے لیے فدوی ہر وقت حاضر ہے۔":"I would be glad to provide any further details or documents if required.");
+      }
+    }
+    $("ai_out").value=out;toast(t("aiDone"));
+  }catch(e){toast(t("aiErr")+(e.message||e));$("ai_status").className="ai-note";$("ai_status").textContent=t("aiErr")+(e.message||e)}
+  finally{aiBusy(false)}
+}
+["write","improve","short","long","tr","subject"].forEach(k=>$("ai_"+k).onclick=()=>aiRun(k));
+$("ai_apply").onclick=()=>{
+  const v=$("ai_out").value.trim();if(!v){toast(t("aiEmpty"));return}
+  pushUndo();D.body=v;syncDocInputs();drawDoc();toast(t("aiApplied"));
+};
+$("ai_copy").onclick=async()=>{try{await navigator.clipboard.writeText($("ai_out").value);toast(t("aiCopied"))}catch(e){$("ai_out").select();document.execCommand("copy");toast(t("aiCopied"))}};
+$("ai_key").addEventListener("input",e=>{try{localStorage.setItem("cc_ai_key",e.target.value.trim())}catch(_){}aiStatus()});
+$("ai_model").addEventListener("input",e=>{try{localStorage.setItem("cc_ai_model",e.target.value.trim())}catch(_){}});
+try{$("ai_key").value=localStorage.getItem("cc_ai_key")||"";$("ai_model").value=localStorage.getItem("cc_ai_model")||"claude-sonnet-5-5"}catch(e){}
+
+$("backHomeBtn").onclick=()=>goPage("../home");
+$("brandHome").onclick=()=>goPage("../home");
+
+const PAL=[
+  {bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",stage:"#0b1118",input:"#182433",btn:"#1a2636",nodeOn1:"#1e3a24",text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",gold:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",line:"rgba(255,255,255,.15)",sbTrack:"#0b1118",sbThumb:"#65a30d",sw:"#111923"},
+  {bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",stage:"#cbd5e1",input:"#f1f5f9",btn:"#e2e8f0",nodeOn1:"#dcfce7",text:"#0f172a",heading:"#020617",muted:"#475569",gold:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",line:"rgba(15,23,42,.18)",sbTrack:"#cbd5e1",sbThumb:"#334155",sw:"#ffffff"},
+  {bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",stage:"#091933",input:"#173564",btn:"#1b3d73",nodeOn1:"#0c4a6e",text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",gold:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",line:"rgba(147,197,253,.22)",sbTrack:"#071326",sbThumb:"#38bdf8",sw:"#1d4ed8"},
+  {bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",stage:"#dcd0be",input:"#f3ece0",btn:"#e8dfd1",nodeOn1:"#fef3c7",text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",gold:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",line:"rgba(120,53,15,.22)",sbTrack:"#dcd0be",sbThumb:"#78350f",sw:"#f59e0b"}
+];
+let pal=0;try{pal=+localStorage.getItem("pal")||0}catch(e){}
+function applyPal(){
+  const p=PAL[pal]||PAL[0],r=document.documentElement.style;
+  r.setProperty("--bg1",p.bg1);r.setProperty("--bg2",p.bg2);r.setProperty("--card",p.card);r.setProperty("--card2",p.card2);
+  r.setProperty("--topbar-bg",p.topbar);r.setProperty("--stage-bg",p.stage);r.setProperty("--input-bg",p.input);r.setProperty("--btn-bg",p.btn);
+  r.setProperty("--node-on1",p.nodeOn1);r.setProperty("--text",p.text);r.setProperty("--heading",p.heading);r.setProperty("--muted",p.muted);
+  r.setProperty("--gold",p.gold);r.setProperty("--accent-soft",p.accentSoft);r.setProperty("--accent-text",p.accentText);
+  r.setProperty("--gold-btn-text",p.goldBtnText);r.setProperty("--line",p.line);r.setProperty("--sb-track",p.sbTrack);r.setProperty("--sb-thumb",p.sbThumb);
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir="ltr";
+  document.documentElement.setAttribute("data-dir",lang==="ur"?"rtl":"ltr");
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  populateDocTypeSelect();renderDsnGrid();syncSelectedInspector();applyPal();
+  $("ai_prompt").placeholder=t("aiPromptPh");aiStatus();renderTabs();renderGallery();
+}
+
+/* ہوم پیج سے منتخب کردہ چھوٹی فائل کا درست راؤٹنگ ریڈ */
+const urlP=new URLSearchParams(location.search);
+let initTarget=DOC_TPLS[0].id;
+if(urlP.has("type")&&DOC_TPLS.some(x=>x.id===urlP.get("type"))){
+  initTarget=urlP.get("type");
+}else if(urlP.has("i")&&DOC_TPLS.some(x=>x.idx===+urlP.get("i"))){
+  initTarget=+urlP.get("i");
+}else{
+  try{
+    const savedType=localStorage.getItem("cc_docType");
+    const savedI=localStorage.getItem("cc_selI");
+    if(savedType&&DOC_TPLS.some(x=>x.id===savedType))initTarget=savedType;
+    else if(savedI!==null&&DOC_TPLS.some(x=>x.idx===+savedI))initTarget=+savedI;
+  }catch(e){}
+}
+
+/* भाषा और रंग सिर्फ होम से बदलते हैं — यहाँ सिर्फ पढ़कर लागू होते हैं */
+function syncFromHome(){
+  let nl="ur",np=0;
+  try{nl=localStorage.getItem("lang")||"ur";np=+localStorage.getItem("pal")||0}catch(e){}
+  if(np!==pal){pal=np;applyPal()}
+  if(nl!==lang){lang=nl;applyLang()}
+}
+window.addEventListener("storage",syncFromHome);
+window.addEventListener("pageshow",syncFromHome);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFromHome()});
+
+applyLang();
+loadDocTpl(initTarget,0,true);
+GAL.type=D.id;renderGallery();
+loadSavedList();
+(function(){const p=new URLSearchParams(location.search);if(p.has("d")){const n=parseInt(p.get("d"),10)-1;if(n>=0&&n<10)openEditor(D.id,n)}})();
+document.fonts&&document.fonts.ready.then(()=>drawDoc());
+</script>
+</body>
+</html>

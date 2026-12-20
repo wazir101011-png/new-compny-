@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="ur" dir="ltr" data-dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>CV Maker — Computer Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&family=Oswald:wght@400;600&family=Merriweather:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;--topbar-bg:rgba(11,16,24,.95);--stage-bg:#0b1118;--input-bg:#182433;--btn-bg:#1a2636;--lime:#a3e635;--gold:#a3e635;--accent-soft:rgba(163,230,53,.18);--accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15);--text:#f1f5f9;--heading:#ffffff;--muted:#94a3b8;
+--pu:var(--gold);--ink:var(--text);--mut:var(--muted);--ln:var(--line);--bg:var(--bg1);--z:1;--hs:12px}
+html[data-dir=rtl]{--d:rtl;--ta:right}html[data-dir=ltr]{--d:ltr;--ta:left}
+html[lang=ur] body,html[lang=ur] button,html[lang=ur] input,html[lang=ur] select{font-family:'Noto Naskh Arabic','Montserrat',sans-serif}
+html[data-dir=rtl] #fin,html[data-dir=rtl] #shb,html[data-dir=rtl] #pop,html[data-dir=rtl] .mi,html[data-dir=rtl] .sec,html[data-dir=rtl] .hm h2{direction:rtl;text-align:right}.tg{direction:ltr}
+.pb2{height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--input-bg);font-weight:700;font-size:13px;flex:none}.pb2:hover{border-color:var(--gold)}
+.rw input[type=number]{background:var(--input-bg)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Montserrat,'Noto Naskh Arabic',sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.view{position:fixed;inset:0;display:none}body[data-v=home] #vHome{display:flex}body[data-v=ed] #vEd{display:flex;flex-direction:column}
+#vHome .sb{width:78px;flex:none;background:var(--card);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+.sb button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 4px;border-radius:10px;width:66px;color:var(--mut)}
+.sb button b{font-size:20px;font-weight:400}.sb button.on{color:var(--ink);font-weight:700;background:var(--btn-bg)}
+.sb .cr{width:42px;height:42px;border-radius:50%;background:var(--pu);color:var(--gold-btn-text);font-size:24px;display:block;padding:0;margin-bottom:8px}
+.hm{flex:1;min-width:0;overflow-y:auto;padding:0 28px 60px}
+.srch{position:sticky;top:0;background:var(--bg);padding:16px 0 10px;z-index:5;display:flex;gap:10px}
+.srch input{flex:1;max-width:640px;height:44px;border-radius:999px;border:1px solid var(--ln);padding:0 20px;background:var(--card);outline:0;font-size:14px}
+.srch input:focus{border-color:var(--pu);box-shadow:0 0 0 3px var(--accent-soft)}
+.pb{background:var(--pu);color:var(--gold-btn-text);border-radius:8px;padding:10px 18px;font-weight:600;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{padding:7px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap}.chip.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 12px}.sec h2{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tc{text-align:left;display:block;min-width:0}.tc small{display:block;font-size:11.5px;color:var(--mut);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{position:relative;aspect-ratio:794/1123;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:box-shadow .15s}
+.tc:hover .mini{box-shadow:0 0 0 3px var(--pu)}
+.mpg{position:absolute;left:0;top:0;width:794px;height:1123px;transform-origin:0 0;overflow:hidden;pointer-events:none}
+#mod{position:fixed;inset:0;background:rgba(20,22,30,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}#mod.on{display:flex}
+.mc{background:var(--card);border-radius:16px;width:min(1120px,100%);max-height:100%;overflow-y:auto;padding:30px;position:relative}
+.mx{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--btn-bg);color:var(--text);font-size:16px;z-index:2}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px}.mbig{width:min(100%,400px);margin:0 auto}
+.mi h1{font-size:22px;line-height:1.3;margin-bottom:6px}.mi p{color:var(--mut);font-size:13px;margin-bottom:14px}
+.mi .row{display:flex;gap:8px;align-items:center;margin-top:12px}.ic{width:40px;height:40px;border-radius:8px;border:1px solid var(--ln);font-size:18px}.ic.on{color:#f5a623}
+.mc h3{font-size:18px;margin:26px 0 12px}.hs{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.hs .tc{flex:none;width:150px}
+#vEd{background:var(--stage-bg)}
+#hd{height:56px;flex:none;background:var(--topbar-bg);color:var(--heading);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 10px}
+#hd button{min-width:38px;height:38px;padding:0 12px;border-radius:8px;font-weight:600;font-size:14px}#hd button:hover{background:var(--btn-bg)}
+#hd .tt{margin-left:auto;background:transparent;border:0;color:var(--heading);font-weight:600;font-size:14px;text-align:right;width:min(300px,30vw);outline:0;padding:8px;border-radius:6px}#hd .tt:hover,#hd .tt:focus{background:var(--btn-bg)}
+#hd .share{background:var(--gold);color:var(--gold-btn-text)}#hd .share:hover{filter:brightness(1.1)}#saved{font-size:13px;opacity:.9;padding:0 8px}
+#ebody{flex:1;min-height:0;display:flex}
+#rail{width:74px;flex:none;background:var(--card);border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:2px;padding:8px 4px;overflow-y:auto}
+#rail button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:10px;font-size:11px;font-weight:500;color:var(--mut)}#rail button b{font-size:21px;font-weight:400;line-height:1.1}
+#rail button:hover,#rail button.on{color:var(--ink);background:var(--btn-bg)}
+#fly{width:0;flex:none;overflow:hidden;background:var(--card);border-right:1px solid var(--ln);transition:width .15s}#fly.on{width:340px}
+#fin{width:340px;height:100%;overflow-y:auto;padding:16px}#fin h4,#shb h4{font-size:14px;margin:16px 0 8px}#fin h4:first-child{margin-top:0}
+#stg{flex:1;min-width:0;display:flex;flex-direction:column}
+#tbw{height:56px;flex:none;display:flex;align-items:center;justify-content:center;padding:8px 12px}
+#tb{background:var(--card);border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.18);display:none;align-items:center;gap:2px;padding:4px 6px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+#scr{flex:1;min-height:0;overflow:auto;display:flex;padding:20px}
+#pgw{margin:auto;flex:none;position:relative}
+#pg{position:absolute;left:0;top:0;width:794px;height:1123px;transform-origin:0 0;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.22)}
+#cont{position:absolute;inset:0;overflow:hidden}
+.o{position:absolute;transform-origin:50% 50%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:move}
+.o.text{overflow-wrap:anywhere;min-height:8px}.o.img,.o.shape{overflow:hidden}.o.lk{cursor:default}
+.o.ed{user-select:text;-webkit-user-select:text;cursor:text;outline:0}
+#pg:not(.pr) .o:not(.ed):hover{outline:calc(2px/var(--z)) solid var(--gold)}
+.o td{vertical-align:top}.o.ed td[contenteditable=true]:focus{outline:calc(2px/var(--z)) solid var(--pu);outline-offset:-1px}
+#sb2{position:absolute;pointer-events:none;border:calc(2px/var(--z)) solid var(--pu);display:none}#sb2.on{display:block}
+#sb2 i{position:absolute;pointer-events:auto;width:calc(var(--hs)/var(--z));height:calc(var(--hs)/var(--z));background:var(--card);border:calc(1.5px/var(--z)) solid #8a909c;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
+#sb2 i::after{content:"";position:absolute;inset:calc(-9px/var(--z))}#sb2 i[data-h=rot]{border-color:var(--pu)}
+#sb2 b{position:absolute;display:none;pointer-events:auto;width:calc(28px/var(--z));height:calc(28px/var(--z));border-radius:50%;background:var(--pu);color:var(--gold-btn-text);font-size:calc(20px/var(--z));line-height:calc(27px/var(--z));text-align:center;transform:translate(-50%,-50%);cursor:pointer;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#sb2.edt i,#sb2.lkd i{display:none}
+#pill{position:absolute;display:none;background:var(--card);border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.28);padding:3px 6px;gap:2px;transform-origin:50% 0;transform:translateX(-50%) scale(calc(1/var(--z)));z-index:5;white-space:nowrap}
+#pill button{width:34px;height:34px;border-radius:50%;font-size:16px}#pill button:hover{background:var(--btn-bg)}
+#bot{height:92px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--card2);border-top:1px solid var(--ln)}
+.strip{display:flex;gap:10px;align-items:center;margin:0 auto}.strip .thumb{width:54px;border:2px solid var(--pu);border-radius:6px;overflow:hidden}.strip .thumb .mini{border-radius:0;box-shadow:none}
+.addp{width:64px;height:64px;border-radius:8px;background:var(--btn-bg);font-size:22px}
+.zm{display:flex;align-items:center;gap:8px;font-size:12px}.zm input{width:130px;accent-color:var(--pu)}.zm button{font-size:18px}
+#sheet{display:none;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.22);max-height:0;overflow:hidden;position:relative;z-index:10}
+#sheet.on{max-height:46vh;overflow-y:auto}.sh{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;z-index:2}#shb{padding:6px 16px 18px}
+#shx{width:32px;height:32px;border-radius:50%;background:var(--btn-bg)}
+#mbar{display:none}
+#pop{position:fixed;z-index:60;background:var(--card);border-radius:12px;box-shadow:0 6px 28px rgba(0,0,0,.3);padding:14px;display:none;max-width:330px;max-height:72vh;overflow:auto}
+.tb{height:34px;min-width:34px;padding:0 9px;border-radius:7px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;flex:none}.tb:hover{background:var(--btn-bg)}.tb.on{background:var(--accent-soft);color:var(--accent-text)}
+.sp{width:1px;height:22px;background:var(--ln);margin:0 5px;flex:none}.swi{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1.5px #b9bec8;display:inline-block}
+.tb select,.tb input[type=number]{height:30px;border:1px solid var(--ln);border-radius:6px;padding:0 6px;background:var(--card);outline:0}.tb input[type=number]{width:52px;text-align:center}
+.pn{display:flex;flex-direction:column;gap:12px;min-width:250px}.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:500}.rw input[type=range]{flex:1;accent-color:var(--pu)}.rw input[type=number]{width:70px;height:30px;border:1px solid var(--ln);border-radius:6px;padding:0 6px}
+.sws{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.swb{aspect-ratio:1;border-radius:7px;border:1px solid var(--line)}
+.bt{padding:9px 12px;border-radius:8px;border:1px solid var(--ln);font-size:13px;font-weight:600;text-align:center}.bt:hover{border-color:var(--pu)}.bt.on{border-color:var(--gold);background:var(--accent-soft);color:var(--accent-text)}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shp{aspect-ratio:1;background:var(--input-bg);border-radius:8px;display:flex;align-items:center;justify-content:center}.shp i{display:block;width:60%;height:60%;background:var(--text)}
+.tg{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}.tg span{aspect-ratio:1.4;background:var(--btn-bg);border-radius:2px}.tg span.h{background:var(--pu)}
+.txb{width:100%;text-align:left;padding:14px;border-radius:8px;background:var(--input-bg);margin-bottom:8px}
+.pr-i{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14181f;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;display:none;z-index:99}
+#printRoot{display:none}.pp{position:relative;width:794px;height:1122px;overflow:hidden}
+.msk{display:none}
+@media (max-width:820px){
+ .dsk{display:none!important}.msk{display:inline-flex!important}:root{--hs:20px}
+ #vHome .sb{display:none}.hm{padding:0 14px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.srch input{max-width:none}
+ .mc{padding:18px 16px}.mt{grid-template-columns:1fr;gap:18px}.mbig{width:70%}.mx{top:8px;right:8px}
+ #rail,#fly,#tbw,#bot{display:none}#scr{padding:10px}#sheet{display:block}
+ #mbar{display:flex;gap:2px;overflow-x:auto;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.12);scrollbar-width:none;align-items:center;margin:8px 8px 0;border-radius:14px 14px 0 0}
+ .mb{flex:none;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 4px;font-weight:500}.mb i{font-style:normal;font-size:20px;height:24px;display:flex;align-items:center}
+ .mb.done{position:sticky;right:0;min-width:46px;height:46px;border-radius:50%;background:var(--pu);color:var(--gold-btn-text);font-size:22px;justify-content:center;margin-left:6px}
+ #hd .share{min-width:40px;padding:0 10px}
+}
+@media print{@page{size:A4;margin:0}html,body{height:auto;overflow:visible;background:var(--card)}body>*:not(#printRoot){display:none!important}#printRoot{display:block!important}.pp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.bkb{display:inline-flex;align-items:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-weight:700;font-size:14px;flex:none;cursor:pointer;justify-content:center}.bkb:hover{border-color:var(--gold)}.bkb b{font-size:18px;font-weight:700}#mbk{position:absolute;left:14px;top:14px;z-index:2;height:36px;padding:0 12px}.mc{padding-top:62px}#hd #eBack{font-size:20px;font-weight:700}@media (max-width:820px){.mc{padding-top:56px}#mbk{left:8px;top:8px}}</style><style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+<style id="m-fix">
+/* موبائل لے آؤٹ (صرف چھوٹی سکرین؛ کمپیوٹر پر کوئی فرق نہیں) */
+@media (max-width:640px){
+  .g-top{max-width:100%;min-width:0;gap:6px!important;padding-left:8px!important;padding-right:8px!important}
+  .g-top .g-search{flex:1 1 0!important;min-width:0!important;max-width:100%!important;width:auto!important}
+  .g-top>*{flex-shrink:0}
+  .g-top>.g-search{flex-shrink:1}
+  .g-top .btn{padding:5px 10px!important}
+  .srch{gap:6px!important;flex-wrap:wrap!important;min-width:0}
+  .srch input{min-width:0!important;flex:1 1 100%!important;order:-1;padding:0 14px!important}
+  .srch>button,.srch>label{flex:none}
+}
+</style>
+</head><body data-v="home">
+<div id="vHome" class="view">
+ <nav class="sb"><button class="cr" id="hNew" title="Create blank CV">＋</button><button class="on" data-h="top"><b>⌂</b>Home</button><button data-h="d2"><b>▤</b>Projects</button><button data-h="hg"><b>▦</b>Templates</button><button id="hBack"><b>←</b>Index</button></nav>
+ <div class="hm" id="hm"><div class="srch"><button class="bkb" id="hBackTop" title="Back"><b>←</b><span>Back</span></button><input id="hq" placeholder="Search CV templates" autocomplete="off"><button class="pb msk" id="hNew2">＋ Blank</button><button class="pb2" id="hLang"></button><button class="pb2" id="hTheme" title="Theme">🎨</button></div>
+  <div class="chips" id="hc"></div><div class="sec"><h2>CV Templates</h2><span id="hcnt" style="color:var(--mut);font-size:13px"></span></div><div class="grid" id="hg"></div>
+  <div class="sec"><h2 id="d2t">Designs</h2></div><div class="grid" id="d2"></div></div>
+</div>
+<div id="mod"><div class="mc"><button class="bkb" id="mbk" title="Back"><b>←</b><span>Back</span></button><button class="mx" id="mx">✕</button><div class="mt"><div><div class="mbig" id="mbig"></div></div><div class="mi"><h1 id="mn"></h1><p>Resume (A4, Portrait) • 21 × 29.7 cm</p><p id="ms"></p><div class="row"><button class="pb" id="mgo" style="flex:1;padding:12px">Customize this template</button><button class="ic" id="mfav">☆</button></div></div></div><h3>More like this</h3><div class="hs" id="msim"></div></div></div>
+<div id="vEd" class="view">
+ <header id="hd"><button id="eBack" title="Back">←</button><button id="eHome" title="Home">⌂</button><button class="dsk" id="eFile">File</button><button class="dsk" id="eEdit">✎ Editing ▾</button><button id="eUn" title="Undo">↶</button><button id="eRe" title="Redo">↷</button><span id="saved" class="dsk" style="margin-right:auto">☁ Saved</span><button class="dsk" id="eLang"></button><button class="dsk" id="eTheme" title="Theme">🎨</button><input class="tt dsk" id="eTitle" style="margin-left:0"><button class="msk" id="eMore" style="margin-left:auto">⋯</button><button class="share" id="eShare">⬇<span class="dsk">&nbsp;Download</span></button></header>
+ <div id="ebody"><nav id="rail"><button data-p="tpl"><b>▦</b>Templates</button><button data-p="el"><b>◇</b>Elements</button><button data-p="tx"><b>T</b>Text</button><button data-p="br"><b>♔</b>Brand</button><button data-p="up"><b>⇪</b>Uploads</button><button data-p="pr"><b>▤</b>Projects</button></nav><aside id="fly"><div id="fin"></div></aside>
+  <main id="stg"><div id="tbw"><div id="tb"></div></div><div id="scr"><div id="pgw"><div id="pg"><div id="cont"></div><div id="sb2"></div><div id="pill"></div></div></div></div>
+  <footer id="bot"><span style="width:130px"></span><div class="strip"><div class="thumb" id="thm"></div><button class="addp" id="addp" title="Add page">＋</button></div><div class="zm"><input type="range" id="zr" min="15" max="300" value="66"><span id="zl" style="width:36px">66%</span><button id="zf" title="Fit page">⤢</button></div></footer></main></div>
+ <div id="sheet"><div class="sh"><b id="sht"></b><button id="shx">✕</button></div><div id="shb"></div></div><div id="mbar"></div>
+</div>
+<div id="pop"></div><div id="printRoot"></div><div id="toast"></div><input type="file" id="fi" accept="image/*" hidden>
+<script>
+const CV_DESIGNS=[
+  {num:1,layout:"sidebar_left",nameUr:"ڈیزائن 1: نیوی سائیڈ بار",nameEn:"Design 1: Navy Sidebar",subUr:"کمپیوٹر آپریٹر / IT",subEn:"IT & Computer Pro",c1:"#0f2942",c2:"#0284c7",bg:"#ffffff",ph:"circle",name:"MUHAMMAD USMAN KHAN",role:"Senior Computer Operator & IT Specialist",phone:"+92 300 1234567",email:"usman.khan@email.com",addr:"Main Boulevard, Islamabad",personal:"CNIC: 35202-1234567-1  •  DOB: 15-04-2001  •  Pakistani",summary:"Dedicated IT & Computer Professional with 4+ years of practical experience in MS Office Automation, Urdu/English composing, Canva & graphic design, database management, and client documentation.",exp:"Senior Computer Operator | Al-Madina Computer Center (2024 - Present) | Managing NADRA/online forms, Urdu/English composing, Canva document design, and daily accounts.\nData Entry & Office Assistant | Star Logistics Pvt Ltd (2022 - 2024) | Maintained Excel inventory sheets, billing records, and official correspondence.",edu:"Bachelor of Computer Science (BSCS) | Virtual University of Pakistan (2020 - 2024) | CGPA 3.45 / 4.00\nIntermediate (ICS) | Govt. Degree College (2018 - 2020) | Grade A (78%)\nMatriculation (Science) | BISE Board (2016 - 2018) | Grade A+",skills:"MS Word, Excel & PowerPoint\nInPage & Urdu/English Typing (55 WPM)\nCanva, Photoshop & CorelDraw\nOnline Forms & PDF Documentation\nHardware & Printer Setup",langs:"Urdu — Native\nEnglish — Professional\nPunjabi / Pashto — Fluent",certs:"6-Month Diploma in Information Technology (DIT)\nCertified Graphic & Office Automation Specialist"},
+  {num:2,layout:"exec_banner",nameUr:"ڈیزائن 2: گولڈ بینر",nameEn:"Design 2: Gold Banner",subUr:"استاد / لیکچرر",subEn:"Teacher / Educator",c1:"#1e293b",c2:"#d97706",bg:"#ffffff",ph:"round",name:"AYESHA NOOR",role:"Senior Subject Specialist & School Educator",phone:"+92 321 9876543",email:"ayesha.educator@email.com",addr:"Model Town, Lahore",personal:"CNIC: 35201-7654321-2  •  Qualification: M.Sc / B.Ed  •  Pakistani",summary:"Passionate and result-oriented Educator with 5+ years of teaching experience. Skilled in modern lesson planning, multimedia classroom management, board exam preparation, and student mentoring.",exp:"Senior Subject Teacher | Allied Grammar High School (2023 - Present) | Teaching secondary classes, preparing board exam prep material, and mentoring 120+ students.\nAcademic Wing Coordinator | The Educators Campus (2020 - 2023) | Supervised curriculum delivery, parent-teacher meetings, and annual academic events.",edu:"M.Ed / B.Ed (Professional Education) | Allama Iqbal Open University (2022) | 1st Division\nMaster of Science (M.Sc / BS Hons) | University of the Punjab (2020) | Grade A",skills:"Lesson & Curriculum Planning\nClassroom & Discipline Management\nMultimedia & Smart Board Teaching\nExam Paper Setting & Assessment\nFluent English & Urdu Communication",langs:"Urdu — Native\nEnglish — Fluent",certs:"Best Teacher Award 2025\nWorkshop on Modern Digital Classroom Management"},
+  {num:3,layout:"split_ribbon",nameUr:"ڈیزائن 3: ایمرالڈ ربن",nameEn:"Design 3: Emerald Ribbon",subUr:"اکاؤنٹنٹ / بینکنگ",subEn:"Accountant & Finance",c1:"#064e3b",c2:"#059669",bg:"#f8fafc",ph:"circle",name:"BILAL AHMED SHEIKH",role:"Senior Accountant & Financial Executive",phone:"+92 333 4455667",email:"bilal.accounts@email.com",addr:"Blue Area, Islamabad",personal:"CNIC: 42101-1122334-5  •  DOB: 10-08-1998  •  Pakistani",summary:"Detail-driven Finance & Accounting professional with expertise in full-cycle bookkeeping, FBR tax filing, payroll management, bank reconciliation, and advanced Excel/QuickBooks reporting.",exp:"Senior Accountant | Prime Traders & Distributors (2023 - Present) | Handling full-cycle accounting, GST/income tax returns, ledger auditing, and monthly payroll.\nAccounts Officer | Metro Cash & Carry (2021 - 2023) | Managed vendor invoices, daily cash flow statements, and inventory audits.",edu:"Master of Commerce (M.Com / MBA Finance) | Quaid-i-Azam University (2021) | 1st Division\nBachelor of Commerce (B.Com) | Govt. Commerce College (2019) | Grade A",skills:"QuickBooks, Tally & ERP\nAdvanced MS Excel (Pivot, VLOOKUP)\nFBR Tax Filing & Bank Reconciliation\nPayroll, Billing & Invoicing\nFinancial Reporting & Audit",langs:"Urdu — Native\nEnglish — Professional",certs:"Certified Tax & Accounting Practitioner\nMember — Corporate Finance Association"},
+  {num:4,layout:"royal_box",nameUr:"ڈیزائن 4: رائل فریم",nameEn:"Design 4: Royal Frame",subUr:"گلف جاب / ٹیکنیشن",subEn:"Gulf Job / Technician",c1:"#1e1b4b",c2:"#ca8a04",bg:"#fffdf9",ph:"round",name:"TARIQ MEHMOOD",role:"Senior Technician & GCC Fleet Supervisor",phone:"+92 345 5566778",email:"tariq.gulfjob@email.com",addr:"Rawalpindi, Pakistan",personal:"Passport #: AB1234567  •  License: LTV/HTV & GCC Valid  •  Fit for Overseas",summary:"Hardworking and punctual technical professional with 7+ years of UAE/GCC and local experience. Well-versed in international HSE safety standards, route navigation, and preventive maintenance.",exp:"Fleet Supervisor & Driver | Al-Futtaim Transport LLC, Dubai (2022 - 2026) | Safely operated vehicles across UAE with zero violations and 100% on-time delivery.\nTechnical Supervisor | National Logistics Corp (2019 - 2022) | Managed daily schedules, equipment inspection, and maintenance logs.",edu:"Technical Diploma (DAE Electrical / Mechanical) | Govt. Polytechnic Institute (2018) | 1st Division\nMatriculation (Science) | BISE Rawalpindi (2015) | Grade A",skills:"Valid LTV / HTV & GCC License\nHVAC & Electrical Maintenance\nGPS & Route Navigation\nHSE Safety & Time Compliance\nCustomer & Delivery Handling",langs:"Urdu — Native\nArabic — Working Knowledge\nEnglish & Hindi — Conversational",certs:"Defensive Driving & HSE Safety Certificate (RTA Dubai)\nGAMCA Medical Fitness: 100% Fit"},
+  {num:5,layout:"minimal_ats",nameUr:"ڈیزائن 5: کلین ATS",nameEn:"Design 5: Clean ATS",subUr:"گرافک ڈیزائنر",subEn:"Graphic Designer",c1:"#111827",c2:"#2563eb",bg:"#ffffff",ph:"square",name:"HAMZA ALI RAZA",role:"Senior Graphic Designer & Canva Specialist",phone:"+92 312 3344556",email:"hamza.creative@email.com",addr:"F-10 Markaz, Islamabad",personal:"Portfolio: behance.net/hamzaraza  •  CNIC: 37405-9988776-1",summary:"Creative Graphic Designer with 5+ years of experience in print media, Canva studio templates, panaflex/poster design, brand identity, and social media campaigns with 500+ satisfied clients.",exp:"Lead Graphic Designer | Pixel Print & Media Studio (2023 - Present) | Designing wedding cards, panaflex banners, certificates, corporate branding, and social media ads.\nGraphic & Pre-Press Operator | Al-Noor Printers (2021 - 2023) | Prepared print-ready CMYK layouts, brochures, and packaging dielines.",edu:"Bachelor in Graphic Design / Fine Arts | Virtual University (2022) | Distinction\nIntermediate (ICS) | Federal Board Islamabad (2018) | Grade A",skills:"Canva Pro & Adobe Photoshop\nCorelDRAW & Adobe Illustrator\nUrdu InPage & Calligraphy\nPrint Pre-Press & Color Separation\nSocial Media Ad Design",langs:"Urdu — Native\nEnglish — Fluent",certs:"Top Rated Freelancer — 200+ Completed Projects\nAdobe Certified Visual Design Specialist"},
+  {num:6,layout:"sidebar_right",nameUr:"ڈیزائن 6: دائیں پینل (اردو)",nameEn:"Design 6: Right Panel Urdu",subUr:"اردو سی وی فارمیٹ",subEn:"Complete Urdu CV",c1:"#14532d",c2:"#b45309",bg:"#fffdf7",ph:"circle",name:"محمد رضوان اشرف",role:"کمپیوٹر آپریٹر و آفس ایڈمنسٹریٹر",phone:"0300-9876543",email:"rizwan.office@email.com",addr:"مین بازار، اسلام آباد، پاکستان",personal:"شناختی کارڈ: 35202-0000000-1  •  تاریخ پیدائش: 12 مارچ 2000ء  •  پاکستانی",summary:"محنتی، ایماندار اور تجربہ کار پروفیشنل۔ اردو ان پیج، ایم ایس آفس، گرافک ڈیزائننگ، دفتری ریکارڈ اور عوامی معاملات کو خوش اسلوبی سے چلانے میں 4 سال کا عملی تجربہ۔",exp:"سینئر کمپیوٹر آپریٹر و ایڈمن | المدینہ کمپیوٹر سینٹر (2023 تا حال) | اردو انگلش کمپوزنگ، آن لائن فارم، سرٹیفیکیٹ ڈیزائننگ اور روزمرہ حساب کتاب۔\nآفس اسسٹنٹ و ریکارڈ کیپر | النور اکیڈمی و اسکول (2021 تا 2023) | طلباء کا ریکارڈ، فیس رسیدیں، امتحانی پرچہ جات اور دفتری خط و کتابت۔",edu:"بی اے / بی ایس سی | علامہ اقبال اوپن یونیورسٹی (2022) | فرسٹ ڈویژن\nایف اے / آئی سی ایس | گورنمنٹ ڈگری کالج (2020) | اے گریڈ\nمیٹرک (سائنس) | تعلیمی بورڈ (2018) | اے پلس گریڈ",skills:"اردو اور انگلش تیز ٹائپنگ\nایم ایس ورڈ، ایکسل اور پاورپوائنٹ\nکینوا، کورل ڈرا اور فوٹو شاپ\nآن لائن درخواستیں اور دفتری ریکارڈ\nخوش اخلاقی اور بہترین کسٹمر ڈیلنگ",langs:"اردو — مادری زبان\nانگریزی — بہترین\nپنجابی / پشتو — روانگی",certs:"چھ ماہ کمپیوٹر ڈپلومہ (DIT)\nکریکٹر سرٹیفیکیٹ و تجربہ سرٹیفیکیٹ موجود ہے"},
+  {num:7,layout:"floating_card",nameUr:"ڈیزائن 7: فلوٹنگ کارڈ",nameEn:"Design 7: Floating Card",subUr:"میڈیکل / نرسنگ",subEn:"Medical & Nursing",c1:"#7f1d1d",c2:"#d97706",bg:"#fffbeb",ph:"round",name:"DR. SANA FAROOQ",role:"Registered Clinical Officer & Healthcare Specialist",phone:"+92 334 7788990",email:"sana.medical@email.com",addr:"Peshawar Road, Rawalpindi",personal:"PMDC / PNC Reg #: 88412-P  •  Blood Group: O+  •  Pakistani",summary:"Compassionate and licensed Healthcare Professional with 4+ years of clinical hospital experience in patient care, emergency triage, medication administration, and diagnostic laboratory procedures.",exp:"Senior Clinical Officer / Nurse | Shifa International Hospital (2023 - Present) | Managing OPD/IPD patient care, vitals monitoring, IV cannulation, and emergency response.\nClinical Assistant | City Medical Center (2021 - 2023) | Assisted consultants in procedures, maintained patient EMR records, and supervised sterilization.",edu:"B.Sc Nursing / Pharm-D | Rawalpindi Medical University (2021) | 1st Division\nF.Sc (Pre-Medical) | BISE Board (2017) | Grade A+ (88%)",skills:"Patient Care & Vitals Monitoring\nEmergency Triage & First Aid (BLS)\nIV Cannulation & Medication Admin\nInfection Control & Sterilization\nElectronic Medical Records (EMR)",langs:"Urdu — Native\nEnglish — Professional",certs:"Basic Life Support (BLS) Certified — AHA\nLicensed by Medical & Nursing Council"},
+  {num:8,layout:"dark_split",nameUr:"ڈیزائن 8: مڈنائٹ ڈوئل",nameEn:"Design 8: Midnight Dual",subUr:"انجینئر / ڈپلومہ ہولڈر",subEn:"Engineer / DAE",c1:"#0f172a",c2:"#0284c7",bg:"#f8fafc",ph:"circle",name:"ENGR. KAMRAN JAVED",role:"Civil & Solar Project Engineer (PEC / DAE)",phone:"+92 301 5544332",email:"kamran.engr@email.com",addr:"DHA Phase 2, Islamabad",personal:"PEC Reg #: CIVIL/44512  •  CNIC: 35202-4433221-9",summary:"PEC-Registered Engineer & DAE Specialist with 5+ years of field experience in site execution, AutoCAD 2D/3D drafting, BOQ estimation, solar PV installation, and quality control.",exp:"Project Site Engineer | National Construction & Solar Works (2023 - Present) | Supervising site execution, preparing BOQs, client billing, and 100kW+ solar installations.\nJunior Engineer / Surveyor | Prime Builders Pvt Ltd (2020 - 2023) | Conducted land surveying, AutoCAD structural drawings, and material testing.",edu:"B.Sc Engineering / 3-Year DAE | UET / Technical Board (2020) | CGPA 3.5 / 84%\nMatriculation (Science) | BISE Board (2016) | Grade A+",skills:"AutoCAD 2D/3D & Revit\nSite Supervision & BOQ Costing\nSolar PV Hybrid System Design\nTotal Station & Leveling Survey\nNEBOSH / OSHA Safety Standards",langs:"Urdu — Native\nEnglish — Fluent",certs:"Registered Engineer — Pakistan Engineering Council\nNEBOSH IGC Health & Safety Certified"},
+  {num:9,layout:"infographic",nameUr:"ڈیزائن 9: انفوگرافک باکس",nameEn:"Design 9: Infographic Box",subUr:"سیلز و مارکیٹنگ",subEn:"Sales & Marketing",c1:"#3b0764",c2:"#db2777",bg:"#fdf4ff",ph:"round",name:"ZAIN UL ABIDEEN",role:"Sales & Marketing Manager / Customer Relations",phone:"+92 315 2233445",email:"zain.marketing@email.com",addr:"Blue Area, Islamabad",personal:"CNIC: 61101-8877665-3  •  Driving License: Valid Car/Bike",summary:"Energetic Sales & Customer Relations Specialist with a proven track record of exceeding monthly revenue targets, building dealer networks, managing showroom operations, and client care.",exp:"Territory Sales & Showroom Supervisor | Premier Electronics & Traders (2023 - Present) | Increased monthly branch sales by 35%, managed corporate clients, and led a team of 8 staff.\nCustomer Support & Sales Officer | Corporate Call Center (2021 - 2023) | Handled 80+ daily client inquiries, account onboarding, and CRM reporting.",edu:"BBA (Hons) Marketing & Management | COMSATS University (2021) | CGPA 3.32\nIntermediate (I.Com) | Federal Board (2017) | 1st Division",skills:"B2B & Retail Sales Closing\nCustomer Relationship Management (CRM)\nShowroom & Inventory Supervision\nSocial Media & WhatsApp Marketing\nNegotiation & Presentation Skills",langs:"Urdu — Native\nEnglish — Fluent",certs:"Best Sales Performer of the Year 2025\nCertified Digital Marketing & E-Commerce Executive"},
+  {num:10,layout:"classic_frame",nameUr:"ڈیزائن 10: آفیشل ڈبل فریم",nameEn:"Design 10: Official Frame",subUr:"فریش گریجویٹ",subEn:"Fresh Graduate CV",c1:"#134e4a",c2:"#d97706",bg:"#f0fdfa",ph:"square",name:"HAFSA MARYAM",role:"Fresh Graduate — Management & IT Trainee",phone:"+92 340 1122334",email:"hafsa.freshgrad@email.com",addr:"Satellite Town, Rawalpindi",personal:"CNIC: 37405-1122334-8  •  DOB: 20-09-2003  •  Pakistani",summary:"Motivated and quick-learning Fresh Graduate with a strong academic record (Grade A+), proficient computer skills, and excellent communication abilities. Eager to contribute to a dynamic team.",exp:"Summer Intern (6 Weeks) | Corporate Bank & Office (2025) | Assisted in customer account documentation, MS Excel data organization, and front-desk facilitation.\nFinal Year Academic Project | University Department (2025 - 2026) | Led a 3-member student team to design a digital management system.",edu:"BS / Bachelor Degree (4 Years) | Quaid-i-Azam / NUML University (2022 - 2026) | CGPA 3.68 / 4.00 (Silver Medal)\nF.Sc / ICS | Punjab Group of Colleges (2020 - 2022) | 91% Marks (A+)\nMatriculation | BISE Board (2018 - 2020) | 94% Marks (A+)",skills:"MS Word, Excel & PowerPoint\nFast English & Urdu Typing\nCanva & Presentation Design\nTeamwork & Time Management\nReport Writing & Research",langs:"Urdu — Native\nEnglish — Fluent",certs:"Merit Scholarship Holder (2022 - 2026)\n3-Month Spoken English & Office Automation Course"},
+  {num:11,layout:"timeline",nameUr:"ڈیزائن 11: ٹائم لائن",nameEn:"Design 11: Career Timeline",subUr:"ویب / سافٹ ویئر ڈیولپر",subEn:"Web & Software Developer",c1:"#0b3954",c2:"#f59e0b",bg:"#ffffff",ph:"circle",name:"DANISH IQBAL",role:"Full-Stack Web Developer",phone:"+92 302 1112233",email:"danish.dev@email.com",addr:"Gulberg, Lahore",personal:"Portfolio: danishdev.com  •  GitHub: /danish-iqbal",summary:"Results-driven Web Developer with 4+ years of experience building fast, responsive websites and web apps using HTML, CSS, JavaScript, React and Node.js for local and international clients.",exp:"Full-Stack Developer | Techno Solutions Pvt Ltd (2024 - Present) | Built e-commerce and school-management portals, REST APIs and admin dashboards used by 5,000+ users.\nFrontend Developer | Webify Studio (2022 - 2024) | Converted Figma designs into pixel-perfect responsive pages and improved page speed by 40%.\nFreelance Web Developer | Upwork / Fiverr (2021 - 2022) | Delivered 60+ small business websites with 5-star ratings.",edu:"BS Software Engineering | COMSATS University (2018 - 2022) | CGPA 3.40 / 4.00\nIntermediate (ICS) | Punjab College (2016 - 2018) | Grade A",skills:"HTML5 / CSS3 / JavaScript\nReact & Node.js\nMySQL & MongoDB\nGit & GitHub Deployment\nUI / UX Basics",langs:"Urdu — Native\nEnglish — Fluent",certs:"Meta Front-End Developer Certificate\nGoogle IT Support Certificate"},
+  {num:12,layout:"centered",nameUr:"ڈیزائن 12: سینٹرڈ ایلیگنٹ",nameEn:"Design 12: Centered Elegant",subUr:"ایچ آر / آفس ایڈمن",subEn:"HR & Office Admin",c1:"#3f3f46",c2:"#b76e79",bg:"#fff8f6",ph:"circle",name:"SOBIA KHALID",role:"HR Executive & Office Administrator",phone:"+92 311 4455660",email:"sobia.hr@email.com",addr:"Johar Town, Lahore",personal:"CNIC: 35202-3344556-8  •  Pakistani",summary:"Organised and people-focused HR professional with 5 years of experience in recruitment, attendance and payroll coordination, employee records, and office administration for growing companies.",exp:"HR Executive | Crescent Group of Companies (2023 - Present) | Screened 600+ CVs, conducted interviews, prepared offer letters and managed employee files.\nOffice Administrator | Zubair & Sons Traders (2020 - 2023) | Handled correspondence, meeting schedules, vendor records and monthly payroll sheets.",edu:"MBA (Human Resource Management) | University of Central Punjab (2020) | CGPA 3.5\nBBA (Hons) | Lahore College for Women University (2018) | 1st Division",skills:"Recruitment & Interviewing\nPayroll & Attendance Systems\nMS Office & Google Workspace\nEmployee Records Management\nCommunication & Teamwork",langs:"Urdu — Native\nEnglish — Fluent\nPunjabi — Native",certs:"Diploma in HR Management (SHRM Basics)\nAdvanced Excel Workshop"},
+  {num:13,layout:"diagonal",nameUr:"ڈیزائن 13: ڈائیگنل بینر",nameEn:"Design 13: Diagonal Banner",subUr:"سول انجینئر / آرکیٹیکٹ",subEn:"Civil Engineer / Architect",c1:"#0f766e",c2:"#fb7185",bg:"#ffffff",ph:"round",name:"ENGR. FARHAN SHAH",role:"Civil Engineer & Architectural Draftsman",phone:"+92 307 8899001",email:"farhan.civil@email.com",addr:"Hayatabad, Peshawar",personal:"PEC Reg #: CIVIL/55871  •  CNIC: 17301-5566778-3",summary:"Site-proven Civil Engineer with 6 years of experience in residential and commercial construction, structural drawings, estimation and supervision, delivering projects on time and within budget.",exp:"Site Engineer | Hilltop Builders & Developers (2022 - Present) | Supervising 3 residential projects, preparing BOQs, bar bending schedules and monthly progress reports.\nAutoCAD Draftsman | Design Point Consultants (2019 - 2022) | Produced architectural and structural drawings for 40+ houses and plazas.",edu:"B.Sc Civil Engineering | UET Peshawar (2019) | CGPA 3.2 / 4.0\nF.Sc Pre-Engineering | Islamia College (2014) | Grade A",skills:"AutoCAD / Revit / SketchUp\nEstimation & BOQ Preparation\nSite Supervision & QA / QC\nStructural Detailing\nMS Project & Primavera",langs:"Urdu — Native\nPashto — Native\nEnglish — Professional",certs:"Registered Engineer — PEC\nOSHA Construction Safety Certificate"},
+  {num:14,layout:"pastel",nameUr:"ڈیزائن 14: پیسٹل پلز",nameEn:"Design 14: Pastel Pills",subUr:"سوشل میڈیا / کانٹینٹ",subEn:"Social Media & Content",c1:"#5b21b6",c2:"#ec4899",bg:"#fff9ef",ph:"circle",name:"MARYAM ZAHID",role:"Social Media Manager & Content Creator",phone:"+92 322 6677889",email:"maryam.creates@email.com",addr:"Clifton, Karachi",personal:"Instagram: @maryam.creates  •  Pakistani",summary:"Creative digital marketer with 4 years of experience planning content calendars, shooting short videos, writing captions and growing brand pages from zero to 100K followers.",exp:"Social Media Manager | Glow & Co. Beauty (2023 - Present) | Grew Instagram from 12K to 110K followers and managed monthly ad budget of PKR 300,000.\nContent Creator | Freelance (2021 - 2023) | Created reels, posters and email campaigns for 25+ local brands.",edu:"BBA Marketing | IBA Karachi (2021) | CGPA 3.3\nIntermediate (Commerce) | Karachi Grammar College (2017) | Grade A",skills:"Content Planning\nCanva & CapCut\nMeta Ads Manager\nCopywriting\nBrand Strategy\nAnalytics Reports",langs:"Urdu — Native\nEnglish — Fluent",certs:"Meta Certified Digital Marketing Associate\nGoogle Analytics Certification"},
+  {num:15,layout:"dark_neon",nameUr:"ڈیزائن 15: ڈارک نیون",nameEn:"Design 15: Dark Neon",subUr:"آئی ٹی / سائبر سیکیورٹی",subEn:"IT & Cyber Security",c1:"#0f172a",c2:"#22d3ee",bg:"#0b1220",ph:"round",name:"SHAHZAIB MALIK",role:"Network & Cyber Security Engineer",phone:"+92 305 7788112",email:"shahzaib.sec@email.com",addr:"Bahria Town, Rawalpindi",personal:"CCNA  •  CEH  •  CNIC: 37405-2233114-7",summary:"Security-minded IT engineer with 5 years of experience in network design, firewall configuration, vulnerability assessment and incident response for banks and software houses.",exp:"Network Security Engineer | SecureNet Technologies (2023 - Present) | Managing firewalls and VPNs for 20+ branches and reducing security incidents by 45%.\nIT Support Engineer | Mega Software Park (2020 - 2023) | Maintained LAN / WAN, servers, CCTV and backups for 150+ users.",edu:"BS Computer Science (Information Security) | NUST (2020) | CGPA 3.45\nDAE Electronics | Govt. Polytechnic (2016) | 1st Division",skills:"Cisco Routing & Switching\nFirewall & VPN Setup\nPenetration Testing\nLinux & Windows Server\nPython Scripting",langs:"Urdu — Native\nEnglish — Fluent",certs:"Cisco CCNA\nCertified Ethical Hacker (CEH)"},
+  {num:16,layout:"serif",nameUr:"ڈیزائن 16: کلاسک سیریف",nameEn:"Design 16: Classic Serif",subUr:"وکیل / لیگل ایڈوائزر",subEn:"Lawyer / Legal Advisor",c1:"#7f1d1d",c2:"#b8860b",bg:"#fffefb",ph:"square",name:"ADV. IMRAN HAIDER",role:"Advocate High Court & Legal Consultant",phone:"+92 300 5566778",email:"imran.law@email.com",addr:"Mall Road, Lahore",personal:"Bar Council Reg #: LHC-14567  •  CNIC: 35202-9988771-5",summary:"Advocate High Court with 8 years of practice in civil, family and property law. Skilled in drafting petitions, agreements and court representation with a strong record of client success.",exp:"Advocate High Court | Haider & Associates Law Chambers (2019 - Present) | Handling civil, property and family cases and drafting plaints, written statements and appeals.\nLegal Associate | Ali Law Associates (2016 - 2019) | Assisted senior counsel in research, case files and court appearances.",edu:"LL.B (Hons) | University of the Punjab (2016) | 1st Division\nLL.M (Corporate Law) | Punjab University Law College (2018) | Grade A",skills:"Court Representation\nLegal Drafting & Agreements\nProperty & Family Law\nCase Research\nClient Counselling",langs:"Urdu — Native\nEnglish — Fluent\nPunjabi — Native",certs:"Licensed Advocate — Lahore High Court\nMediation & Arbitration Certificate"},
+  {num:17,layout:"split_hero",nameUr:"ڈیزائن 17: بولڈ ہیرو",nameEn:"Design 17: Bold Hero",subUr:"بزنس ڈیولپمنٹ / مینیجر",subEn:"Business Development",c1:"#111111",c2:"#facc15",bg:"#ffffff",ph:"square",name:"ABDUL REHMAN QURESHI",role:"Business Development Manager",phone:"+92 333 9900112",email:"rehman.biz@email.com",addr:"DHA Phase 5, Lahore",personal:"CNIC: 35202-7766554-1  •  Driving License: Valid",summary:"Target-driven business developer with 7 years of experience in B2B sales, client acquisition and partnerships, consistently exceeding quarterly revenue goals by 25%+.",exp:"Business Development Manager | Alpha Industries (2022 - Present) | Opened 3 new regional markets and grew annual revenue by PKR 80 million.\nSales Executive | Nova Distributors (2018 - 2022) | Managed 120+ retail accounts and maintained 95% client retention.",edu:"MBA (Marketing) | LUMS (2018) | CGPA 3.4\nBBA | Forman Christian College (2016) | 1st Division",skills:"B2B Sales & Negotiation\nClient Relationship Management\nMarket Research\nPresentations & Proposals\nTeam Leadership",langs:"Urdu — Native\nEnglish — Fluent",certs:"Top Performer Award 2024\nCertified Sales Professional (CSP)"},
+  {num:18,layout:"donut",nameUr:"ڈیزائن 18: ڈونٹ اسکل سائیڈ بار",nameEn:"Design 18: Donut Skills Sidebar",subUr:"فارماسسٹ / لیب ٹیکنیشن",subEn:"Pharmacist / Lab Technician",c1:"#166534",c2:"#0ea5e9",bg:"#ffffff",ph:"circle",name:"DR. HINA ASLAM",role:"Pharmacist & Clinical Lab Technologist",phone:"+92 336 2200334",email:"hina.pharma@email.com",addr:"G-9 Markaz, Islamabad",personal:"Pharmacy Council Reg #: PC-78123  •  Pakistani",summary:"Licensed Pharmacist with 5 years of hospital and retail pharmacy experience in dispensing, inventory control, patient counselling and basic laboratory testing.",exp:"Hospital Pharmacist | Capital Medical Complex (2023 - Present) | Dispensing prescriptions, verifying doses and managing a medicine store worth PKR 25 million.\nLab Technologist | City Diagnostic Center (2020 - 2023) | Performed blood, urine and culture tests and maintained quality records.",edu:"Doctor of Pharmacy (Pharm-D) | Islamabad Medical University (2020) | CGPA 3.6\nF.Sc Pre-Medical | Islamabad College (2015) | Grade A+",skills:"Prescription Dispensing\nInventory Control\nPatient Counselling\nLab Testing & Reports\nPharmacy Software",langs:"Urdu — Native\nEnglish — Fluent",certs:"Registered Pharmacist — Pharmacy Council\nBLS & Infection Control Certificate"},
+  {num:19,layout:"numbered",nameUr:"ڈیزائن 19: نمبرڈ سیکشنز",nameEn:"Design 19: Numbered Sections",subUr:"الیکٹریکل انجینئر / ٹیکنیشن",subEn:"Electrical Engineer",c1:"#1f2937",c2:"#ea580c",bg:"#fafafa",ph:"circle",name:"ENGR. WAQAS BUTT",role:"Electrical Engineer & Solar Specialist",phone:"+92 314 6655443",email:"waqas.electric@email.com",addr:"Satellite Town, Gujranwala",personal:"PEC Reg #: ELEC/33410  •  CNIC: 34101-1234567-9",summary:"Electrical engineer with 6 years of experience in power distribution, industrial wiring, panel design and on-grid / hybrid solar systems from 5 kW to 500 kW.",exp:"Senior Electrical Engineer | SunBright Energy (2023 - Present) | Designed and commissioned 40+ solar systems and led a team of 12 technicians.\nMaintenance Engineer | Gujranwala Steel Mills (2019 - 2023) | Maintained 11 kV substations, motors and PLC panels with 99% uptime.",edu:"B.Sc Electrical Engineering | UET Lahore (2019) | CGPA 3.3 / 4.0\nDAE Electrical | Govt. Technical College (2014) | 1st Division",skills:"Power Distribution & Panels\nSolar PV Design (PVsyst)\nAutoCAD Electrical\nPLC & Motor Control\nSafety & Compliance",langs:"Urdu — Native\nEnglish — Professional\nPunjabi — Native",certs:"Registered Engineer — PEC\nNEBOSH IGC Safety Certificate"},
+  {num:20,layout:"ribbon",nameUr:"ڈیزائن 20: ویو ہیڈر اور ربن",nameEn:"Design 20: Wave & Ribbons",subUr:"ہوٹل / ہاسپیٹلٹی",subEn:"Hotel & Hospitality",c1:"#1d4ed8",c2:"#f59e0b",bg:"#ffffff",ph:"circle",name:"NAVEED AKHTAR",role:"Hotel Operations & Front Office Manager",phone:"+92 345 1239876",email:"naveed.hotel@email.com",addr:"Murree Road, Rawalpindi",personal:"Passport #: AB7654321  •  Fit for Overseas",summary:"Guest-focused hospitality professional with 8 years of experience in 4 and 5 star hotels, managing front office, reservations, housekeeping coordination and guest satisfaction.",exp:"Front Office Manager | Pearl Continental Hotel (2021 - Present) | Leading a 14-member team and achieving a 4.7 / 5 guest rating.\nGuest Relations Officer | Serena Hotels (2017 - 2021) | Handled check-ins, VIP requests, complaints and daily occupancy reports.",edu:"BS Hotel & Tourism Management | NUML Islamabad (2017) | 1st Division\nDiploma in Hospitality | PTDC Institute (2015) | Grade A",skills:"Front Office Operations\nReservations (Opera / PMS)\nGuest Relations\nStaff Training & Scheduling\nComplaint Handling",langs:"Urdu — Native\nEnglish — Fluent\nArabic — Basic",certs:"Certified Hotel Administrator (CHA)\nFood Safety & Hygiene Certificate"}
+];
+"use strict";
+const PW=794,PH=1123;
+const FONTS=["Montserrat","Poppins","Playfair Display","Lato","Oswald","Merriweather","Noto Naskh Arabic","Georgia","Arial"];
+const SWC=["#000000","#545454","#a6a6a6","#ffffff","#ff3131","#ff914d","#ffde59","#00bf63","#00c2cb","#38b6ff","#5271ff","#8c52ff","#ff66c4","#5e17eb","#0f2942","#064e3b","#7f1d1d","#1e293b"];
+const PAL=[["#0f2942","#0284c7"],["#064e3b","#059669"],["#7f1d1d","#d97706"],["#3b0764","#db2777"],["#111111","#facc15"],["#1d4ed8","#f59e0b"],["#334155","#14b8a6"],["#5b21b6","#ec4899"]];
+const CP={tri:"polygon(50% 0,100% 100%,0 100%)",diamond:"polygon(50% 0,100% 50%,50% 100%,0 50%)",star:"polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)",hex:"polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)",arrow:"polygon(0 35%,60% 35%,60% 10%,100% 50%,60% 90%,60% 65%,0 65%)",pent:"polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)"};
+const FAM={sidebar_left:{f:"s",pill:1},split_ribbon:{f:"s"},donut:{f:"s",pill:1},timeline:{f:"s"},ribbon:{f:"s",pill:1},sidebar_right:{f:"s",r:1,pill:1},dark_split:{f:"s",pill:1},dark_neon:{f:"s"},
+ exec_banner:{f:"b"},royal_box:{f:"b",frame:1},floating_card:{f:"b",tint:1},diagonal:{f:"b",tint:1,pill:1},split_hero:{f:"b",tall:1},infographic:{f:"b",tint:1,pill:1},
+ minimal_ats:{f:"m",nophoto:1},serif:{f:"m",serif:1},centered:{f:"m",center:1},classic_frame:{f:"m",frame:1,serif:1},numbered:{f:"m",num:1},pastel:{f:"m",tint:1,pill:1}};
+const CATS={sidebar_left:"modern",sidebar_right:"modern",floating_card:"modern",donut:"modern",timeline:"modern",ribbon:"modern",exec_banner:"professional",royal_box:"professional",classic_frame:"professional",serif:"professional",numbered:"professional",split_ribbon:"creative",infographic:"creative",diagonal:"creative",pastel:"creative",split_hero:"creative",centered:"minimal",minimal_ats:"minimal",dark_split:"dark",dark_neon:"dark"};
+const TTL={summary:["PROFILE","پروفائل"],exp:["EXPERIENCE","تجربہ"],edu:["EDUCATION","تعلیم"],skills:["SKILLS","مہارتیں"],langs:["LANGUAGES","زبانیں"],certs:["CERTIFICATIONS","سرٹیفیکیٹس"],contact:["CONTACT","رابطہ"]};
+const $=id=>document.getElementById(id);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const isMob=()=>matchMedia("(max-width:820px)").matches;
+const goPage=p=>{if(location.protocol==="blob:"||location.protocol==="about:")return;location.href=p+".ht"+"ml"};
+const AV="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#cbd5e1'/><circle cx='50' cy='38' r='18' fill='#94a3b8'/><path d='M14 100c0-24 16-38 36-38s36 14 36 38z' fill='#94a3b8'/></svg>");
+let uid=1,doc={title:"My CV",bg:"#ffffff",c1:"#0f2942",c2:"#0284c7",objs:[]},sel=null,editing=null,Z=1,autoFit=true,UP={},upn=0,clip=null,drag=null,favs=false;
+const undo=[],redo=[];let lastSnap=0,saveT=0,thT=0;
+let LANG="ur";try{LANG=localStorage.getItem("lang")||"ur"}catch(e){}
+let PALI=0;try{PALI=+localStorage.getItem("pal")||0}catch(e){}
+const pg=$("pg"),cont=$("cont"),sb2=$("sb2"),pill=$("pill"),tb=$("tb"),scr=$("scr"),pgw=$("pgw"),mbar=$("mbar"),popEl=$("pop");
+const byId=id=>doc.objs.find(o=>o.id===id),getSel=()=>byId(sel);
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)};
+
+/* ---------- objects ---------- */
+const mkT=(x,y,w,html,p)=>({id:uid++,t:"text",x,y,w,h:20,html,ff:"Montserrat",fs:12,c:"#1f2937",b:0,i:0,u:0,s:0,up:0,al:"left",lh:1.4,ls:0,bg:"",rad:0,pad:"0",r:0,op:1,...p});
+const mkS=(x,y,w,h,fill,p)=>({id:uid++,t:"shape",shape:"rect",x,y,w,h,fill,stroke:"#ffffff",sw:0,rad:0,r:0,op:1,...p});
+const mkI=(x,y,w,h,p)=>({id:uid++,t:"img",x,y,w,h,src:AV,shape:"circle",stroke:"#ffffff",sw:0,flip:0,r:0,op:1,...p});
+const lum=h=>{const p=[1,3,5].map(k=>parseInt(h.substr(k,2),16)||0);return(p[0]*.299+p[1]*.587+p[2]*.114)/255};
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16)||0),A=p(a),B=p(b);return"#"+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t).toString(16).padStart(2,"0")).join("")};
+const tintOf=(bg,c1)=>lum(bg)<.4?"rgba(255,255,255,.07)":mix(bg,c1,.07);
+const TSTY=[["Classic",()=>({hr:1,hc:doc.c1,ht:"#ffffff",rc1:"#ffffff",rc2:"#f1f5f9",rt:"#0f172a",bd:"#cbd5e1",bw:1})],
+["Zebra",()=>({hr:1,hc:doc.c2,ht:"#ffffff",rc1:"#f8fafc",rc2:"#e2e8f0",rt:"#0f172a",bd:"#e2e8f0",bw:1})],
+["Minimal",()=>({hr:1,hc:"#ffffff",ht:doc.c1,rc1:"#ffffff",rc2:"#ffffff",rt:"#1f2937",bd:"#d1d5db",bw:1})],
+["Dark",()=>({hr:1,hc:"#000000",ht:"#ffffff",rc1:"#1f2937",rc2:"#111827",rt:"#e5e7eb",bd:"#374151",bw:1})],
+["Bold border",()=>({hr:1,hc:doc.c1,ht:"#ffffff",rc1:"#ffffff",rc2:"#ffffff",rt:"#111111",bd:doc.c1,bw:2})],
+["Soft",()=>({hr:1,hc:mix(doc.c2,"#ffffff",.75),ht:doc.c1,rc1:"#ffffff",rc2:mix(doc.c2,"#ffffff",.92),rt:"#1f2937",bd:mix(doc.c2,"#ffffff",.6),bw:1})],
+["Warm",()=>({hr:1,hc:"#b45309",ht:"#ffffff",rc1:"#fffbeb",rc2:"#fef3c7",rt:"#451a03",bd:"#fcd34d",bw:1})],
+["Plain grid",()=>({hr:0,hc:"#ffffff",ht:"#111111",rc1:"#ffffff",rc2:"#ffffff",rt:"#111111",bd:"#6b7280",bw:1})]];
+let curTS=0;
+const mkTbl=(rows,cols,si,hd,ft)=>{const w=Math.min(PW-80,cols*110),tot=rows+(hd?1:0)+(ft?1:0);return{id:uid++,t:"table",x:Math.round((PW-w)/2),y:300,w,h:100,hcol:0,pd:7,...TSTY[si||0][1](),hr:hd?1:0,fr:ft?1:0,fs:12,ff:"Montserrat",al:"left",r:0,op:1,
+ data:Array.from({length:tot},(_,r)=>Array.from({length:cols},(_,c)=>hd&&r===0?"Header "+(c+1):ft&&r===tot-1?"Footer "+(c+1):"Cell")),cc:Array.from({length:tot},()=>Array(cols).fill(""))}};
+const isRtl=s=>/[\u0600-\u06FF]/.test(s),esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ent=raw=>String(raw||"").split("\n").filter(Boolean).map(l=>{const p=l.split("|").map(x=>esc(x.trim()));return`<b>${p[0]}</b>`+(p[1]?`<br>${p[1]}`:"")+(p[2]?`<br><span style="opacity:.8">${p[2]}</span>`:"")}).join("<br><br>");
+const bl=raw=>String(raw||"").split("\n").filter(Boolean).map(l=>"• "+esc(l)).join("<br>");
+
+/* ---------- rendering ---------- */
+function applyStyle(n,o){const s=n.style;s.left=o.x+"px";s.top=o.y+"px";s.width=o.w+"px";s.transform=o.r?`rotate(${o.r}deg)`:"none";s.opacity=o.op;
+ s.height=(o.t==="text"||o.t==="table")?"auto":o.h+"px";n.classList.toggle("lk",!!o.lock);
+ if(o.t==="text")Object.assign(s,{fontFamily:`'${o.ff}','Noto Naskh Arabic',sans-serif`,fontSize:o.fs+"px",color:o.c,fontWeight:o.b?700:400,fontStyle:o.i?"italic":"normal",textDecoration:[o.u?"underline":"",o.s?"line-through":""].join(" ").trim()||"none",textTransform:o.up?"uppercase":"none",textAlign:o.al,letterSpacing:o.ls+"px",lineHeight:o.lh,background:o.bg||"transparent",borderRadius:o.rad+"px",padding:o.pad||"0"});
+ else if(o.t==="shape"){s.background=o.fill||"transparent";s.borderRadius=o.shape==="circle"?"50%":o.rad+"px";s.clipPath=CP[o.shape]||"none";s.border=o.sw?`${o.sw}px solid ${o.stroke}`:"0"}
+ else if(o.t==="img"){s.borderRadius=o.shape==="circle"?"50%":o.shape==="round"?"18px":"0";s.border=o.sw?`${o.sw}px solid ${o.stroke}`:"0"}}
+function fillNode(n,o){
+ if(o.t==="text"){n.innerHTML=o.html;n.setAttribute("dir","auto")}
+ else if(o.t==="img"){n.innerHTML="";const im=new Image();im.src=UP[o.src]||o.src;im.draggable=false;im.style.cssText="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none"+(o.flip?";transform:scaleX(-1)":"");n.appendChild(im)}
+ else if(o.t==="table"){const t=el("table");t.style.cssText=tblCss(o);o.data.forEach((row,r)=>{const tr=el("tr");row.forEach((v,c)=>{const td=el("td");td.dataset.r=r;td.dataset.c=c;td.textContent=v;td.setAttribute("dir","auto");td.style.cssText=tdCss(o,r,c);tr.appendChild(td)});t.appendChild(tr)});n.innerHTML="";n.appendChild(t)}}
+const tblCss=o=>`width:100%;border-collapse:collapse;table-layout:fixed;font-family:'${o.ff}','Noto Naskh Arabic',sans-serif;font-size:${o.fs}px;text-align:${o.al}`;
+function tdCss(o,r,c){const h=r<o.hr||(o.fr&&r>=o.data.length-o.fr),hc=!h&&o.hcol&&c===0,cc=o.cc&&o.cc[r]&&o.cc[r][c],hh=h||hc;return`border:${o.bw}px solid ${o.bd};padding:${o.pd==null?7:o.pd}px 8px;word-break:break-word;white-space:pre-wrap;background:${cc||(hh?o.hc:((r-o.hr)%2?o.rc2:o.rc1))};color:${hh&&!cc?o.ht:o.rt};font-weight:${hh?700:400}`}
+function restyleTbl(n,o){const t=n.querySelector("table");if(!t)return;t.style.cssText=tblCss(o);n.querySelectorAll("td").forEach(td=>td.style.cssText=tdCss(o,+td.dataset.r,+td.dataset.c))}
+function nodeFor(o){const n=el("div","o "+o.t);n.dataset.id=o.id;applyStyle(n,o);fillNode(n,o);return n}
+const MH=el("div");MH.style.cssText="position:fixed;left:-9999px;top:0;width:900px;visibility:hidden;pointer-events:none";document.body.appendChild(MH);
+function mT(o){const n=nodeFor(o);n.style.position="relative";n.style.left=n.style.top="0";n.style.transform="none";MH.innerHTML="";MH.appendChild(n);return n.offsetHeight}
+const nodeOf=o=>cont.querySelector(`[data-id="${o.id}"]`);
+function render(){cont.innerHTML="";doc.objs.forEach(o=>cont.appendChild(nodeFor(o)));pg.style.background=doc.bg;fixH();updateSel()}
+function fixH(){doc.objs.forEach(o=>{if(o.t==="text"||o.t==="table"){const n=nodeOf(o);if(n)o.h=n.offsetHeight}})}
+function draw(o){const n=nodeOf(o);if(!n)return render();applyStyle(n,o);if(editing!==o.id)fillNode(n,o);else if(o.t==="table")restyleTbl(n,o);if(o.t==="text"||o.t==="table")o.h=n.offsetHeight;updateSel()}
+const RO=new ResizeObserver(es=>es.forEach(x=>{const m=x.target;if(m.firstChild&&m.clientWidth)m.firstChild.style.transform=`scale(${m.clientWidth/PW})`}));
+function miniEl(objs,bg){const m=el("div","mini"),p=el("div","mpg");p.style.background=bg;objs.forEach(o=>p.appendChild(nodeFor(o)));m.appendChild(p);RO.observe(m);return m}
+
+/* ---------- templates ---------- */
+function build(d){
+ const u0=uid;uid=1;const F=FAM[d.layout]||FAM.sidebar_left,rtl=isRtl(d.name),L=rtl?1:0,tt=k=>TTL[k][L];
+ const dark=lum(d.bg)<.4,ink=dark?"#e5e7eb":"#1f2937",ff=rtl?"Noto Naskh Arabic":F.serif?"Playfair Display":"Montserrat",al=rtl?"right":"left",tint=tintOf(d.bg,d.c1),useT=F.tint||F.f==="s";
+ const O=[],add=o=>(O.push(o),o),txt=(x,y,w,html,p={})=>{const o=add(mkT(x,y,w,html,{ff,fs:rtl?13:11,c:ink,al,...p}));o.h=mT(o);return o};
+ const ph=d.ph==="circle"?"circle":d.ph==="round"?"round":"rect";
+ const secs={summary:esc(d.summary),exp:ent(d.exp),edu:ent(d.edu),skills:bl(d.skills),langs:bl(d.langs),certs:bl(d.certs),contact:`✆ ${esc(d.phone)}<br>✉ ${esc(d.email)}<br>⌖ ${esc(d.addr)}`+(d.personal?`<br>${esc(d.personal)}`:"")};
+ const sec=(k,x,y,w,o={})=>{if(F.pill){const h=txt(rtl?x+w-150:x,y,150,(o.num||"")+tt(k),{bg:d.c1,c:"#fff",rad:14,pad:"4px 8px",al:"center",b:1,fs:11,ls:1,ff:"Montserrat"});y+=h.h+8}
+  else{const h=txt(x,y,w,(o.num||"")+tt(k),{c:d.c2,b:1,fs:12,ls:2,ff:"Montserrat"});y+=h.h+3;add(mkS(x,y,w,2,F.f==="m"?"#d1d5db":d.c2));y+=9}
+  const b=txt(x,y,w,secs[k],{fs:rtl?13:11,bg:useT?tint:"",rad:8,pad:useT?"10px 12px":"0"});return y+b.h+18};
+ if(F.f==="s"){const sw=262,sx=F.r?PW-sw-22:22,mx=F.r?38:sw+58,mw=PW-sw-96;
+  add(mkS(sx,150,sw,PH-172,d.c1,{rad:28}));add(mkI(sx+(sw-140)/2,76,140,140,{shape:ph,stroke:dark?d.c2:"#ffffff",sw:5}));let y=232;
+  ["contact","skills","langs","certs"].forEach(k=>{const h=txt(sx+34,y,sw-68,tt(k),{bg:"#fff",c:d.c1,rad:14,pad:"4px 8px",al:"center",b:1,fs:11,ls:1,ff:"Montserrat"});y+=h.h+8;const b=txt(sx+24,y,sw-48,secs[k],{c:"#fff",fs:rtl?12:10.5});y+=b.h+16});
+  const ps=d.name.split(" "),f=ps.shift(),nm=rtl?`<b>${esc(d.name)}</b>`:`<span style="font-weight:300">${esc(f)}</span><br><b>${esc(ps.join(" "))}</b>`;
+  const n=txt(mx,70,mw,nm,{fs:rtl?34:32,lh:1.1,c:dark?"#fff":d.c1,ff:rtl?ff:"Poppins",ls:rtl?0:1}),r=txt(mx,n.y+n.h+8,mw,esc(d.role),{fs:rtl?15:13,c:d.c2,b:1,ls:rtl?0:1});
+  let my=r.y+r.h+26;["summary","exp","edu"].forEach(k=>{my=sec(k,mx,my,mw)})}
+ else if(F.f==="b"){const bh=F.tall?250:206;add(mkS(0,0,PW,bh,d.c1));if(F.frame)add(mkS(14,14,PW-28,PH-28,"transparent",{stroke:d.c2,sw:2}));
+  add(mkI(rtl?PW-200:50,(bh-150)/2,150,150,{shape:ph,stroke:d.c2,sw:4}));const nx=rtl?40:240,nw=PW-290;
+  const n=txt(nx,bh/2-62,nw,esc(d.name),{fs:rtl?32:28,b:1,c:"#fff",lh:1.15,ff:rtl?ff:"Poppins"}),r=txt(nx,n.y+n.h+6,nw,esc(d.role),{fs:rtl?15:13,c:mix(d.c2,"#ffffff",.35)});add(mkS(rtl?nx+nw-70:nx,r.y+r.h+10,70,4,d.c2));
+  const lx=rtl?PW-272:40,rx=rtl?40:300;let ly=bh+34,ry=bh+34;["contact","skills","langs","certs"].forEach(k=>{ly=sec(k,lx,ly,232)});["summary","exp","edu"].forEach(k=>{ry=sec(k,rx,ry,454)})}
+ else{const cw=PW-90,hp=!F.nophoto;if(F.frame)add(mkS(16,16,PW-32,PH-32,"transparent",{stroke:d.c2,sw:2}));let y=48;
+  if(F.center&&hp){add(mkI((PW-110)/2,36,110,110,{shape:ph,stroke:d.c2,sw:3}));y=162}else if(hp)add(mkI(rtl?45:PW-165,40,120,120,{shape:ph,stroke:d.c2,sw:3}));
+  const side=hp&&!F.center,xx=side&&rtl?195:45,ww=side?cw-150:cw,A=F.center?"center":al;
+  const n=txt(xx,y,ww,esc(d.name),{fs:rtl?32:30,b:1,c:d.c1,al:A,ff:rtl?ff:F.serif?"Playfair Display":"Montserrat",ls:rtl?0:1.5}),r=txt(xx,n.y+n.h+4,ww,esc(d.role),{fs:rtl?15:13,c:d.c2,al:A,b:1});
+  const c=txt(xx,r.y+r.h+8,ww,`${esc(d.phone)} &nbsp;•&nbsp; ${esc(d.email)} &nbsp;•&nbsp; ${esc(d.addr)}`,{fs:10.5,al:A});y=Math.max(c.y+c.h+14,side?180:0);add(mkS(45,y,cw,3,d.c2));y+=22;
+  ["summary","exp","edu","skills","langs","certs"].forEach((k,i)=>{y=sec(k,45,y,cw,{num:F.num?`0${i+1}  `:""})})}
+ uid=u0;return O}
+const CACHE={},getObjs=i=>CACHE[i]||(CACHE[i]=build(CV_DESIGNS[i]));
+const dn=d=>(LANG==="ur"?d.nameUr:d.nameEn).replace(/^[^:]{0,24}:\s*/,""),simOf=i=>{const a=CV_DESIGNS[i],cd=(p,q)=>[1,3,5].reduce((s,k)=>s+Math.abs(parseInt(p.substr(k,2),16)-parseInt(q.substr(k,2),16)),0);
+ const sc=j=>{const b=CV_DESIGNS[j];return(CATS[a.layout]===CATS[b.layout]?0:500)+cd(a.c1,b.c1)+cd(a.c2,b.c2)};return CV_DESIGNS.map((_,j)=>j).filter(j=>j!==i).sort((x,y)=>sc(x)-sc(y)).slice(0,12)};
+
+/* ---------- history / save ---------- */
+function snap(force){const n=Date.now();if(!force&&n-lastSnap<600&&undo.length)return;lastSnap=n;undo.push(JSON.stringify({o:doc.objs,bg:doc.bg}));if(undo.length>60)undo.shift();redo.length=0}
+function restore(s){const d=JSON.parse(s);doc.objs=d.o;doc.bg=d.bg;endEdit(true);if(sel&&!byId(sel))sel=null;render();buildTB();schedSave()}
+function doUndo(){if(!undo.length)return;redo.push(JSON.stringify({o:doc.objs,bg:doc.bg}));restore(undo.pop())}
+function doRedo(){if(!redo.length)return;undo.push(JSON.stringify({o:doc.objs,bg:doc.bg}));restore(redo.pop())}
+function usedUP(){const u={};doc.objs.forEach(o=>{if(o.t==="img"&&UP[o.src])u[o.src]=UP[o.src]});return u}
+function schedSave(){$("saved").textContent="☁ Saving…";clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("cc_cv2_cur",JSON.stringify({doc,UP:usedUP()}));$("saved").textContent="☁ Saved"}catch(e){$("saved").textContent="⚠ Not saved"}},500);clearTimeout(thT);thT=setTimeout(refThumb,900)}
+function refThumb(){const t=$("thm");t.innerHTML="";t.appendChild(miniEl(doc.objs,doc.bg))}
+const projs=()=>{try{return JSON.parse(localStorage.getItem("cc_cv2_p")||"[]")}catch(e){return[]}};
+function saveProj(){const a=projs();a.unshift({title:doc.title||"My CV",ts:Date.now(),doc:clone(doc),UP:usedUP()});try{localStorage.setItem("cc_cv2_p",JSON.stringify(a.slice(0,20)));toast("Saved to Projects")}catch(e){toast("Storage full — remove some projects")}}
+function loadDoc(d,u){Object.assign(UP,u||{});doc=clone(d);uid=Math.max(0,...doc.objs.map(o=>o.id))+1;undo.length=redo.length=0;sel=null;editing=null;$("eTitle").value=doc.title;go("ed");render();refThumb();buildTB()}
+function openTpl(i){const d=CV_DESIGNS[i];loadDoc({title:dn(d),bg:d.bg,c1:d.c1,c2:d.c2,objs:getObjs(i)});schedSave()}
+function newBlank(){loadDoc({title:T_("Untitled CV"),bg:"#ffffff",c1:"#0f2942",c2:"#0284c7",objs:[]});schedSave()}
+
+/* ---------- selection overlay ---------- */
+const HND=["nw","n","ne","e","se","s","sw","w","rot"],HP={nw:[0,0],n:[50,0],ne:[100,0],e:[100,50],se:[100,100],s:[50,100],sw:[0,100],w:[0,50],rot:[50,100]};
+HND.forEach(h=>{const i=el("i");i.dataset.h=h;i.style.left=HP[h][0]+"%";i.style.top=HP[h][1]+"%";if(h==="rot")i.style.top="calc(100% + 30px/var(--z))";sb2.appendChild(i)});
+[["re","50%","calc(100% + 16px/var(--z))"],["ce","calc(100% + 16px/var(--z))","50%"]].forEach(([k,l,t])=>{const b=el("b","","＋");b.dataset.k=k;b.style.left=l;b.style.top=t;b.title=k==="re"?"Add row":"Add column";sb2.appendChild(b)});
+function hv(o,h){if(o.t==="table")return h==="e"||h==="w";if(o.t==="text")return h!=="n"&&h!=="s";return true}
+function updateSel(){const o=getSel();if(!o){sb2.classList.remove("on");pill.style.display="none";return}
+ if(o.t==="text"||o.t==="table"){const n=nodeOf(o);if(n)o.h=n.offsetHeight}
+ Object.assign(sb2.style,{left:o.x+"px",top:o.y+"px",width:o.w+"px",height:o.h+"px",transform:o.r?`rotate(${o.r}deg)`:"none"});sb2.classList.add("on");
+ sb2.classList.toggle("edt",editing===o.id);sb2.classList.toggle("lkd",!!o.lock);sb2.querySelectorAll("b").forEach(b=>b.style.display=o.t==="table"&&!o.lock?"block":"none");sb2.querySelectorAll("i").forEach(i=>i.style.display=hv(o,i.dataset.h)?"":"none");
+ pill.style.display="flex";pill.style.left=(o.x+o.w/2)+"px";pill.style.top=(o.y>70/Z?o.y-56/Z:o.y+o.h+46/Z)+"px";
+ pill.innerHTML="";[[o.lock?"🔒":"🔓","Lock",()=>{snap(1);o.lock=!o.lock;draw(o);schedSave()}],["⧉","Duplicate",()=>dup(o)],["🗑","Delete",()=>del(o)],["⋯","More",e=>morePop(o,e.currentTarget)]].forEach(([t,ti,f])=>{const b=el("button","",t);b.title=ti;b.onclick=f;pill.appendChild(b)})}
+function select(id){if(sel!==id){endEdit();closeSheet();closePop()}sel=id;updateSel();buildTB()}
+function del(o){snap(1);doc.objs=doc.objs.filter(x=>x!==o);if(sel===o.id)sel=null;editing=null;render();buildTB();schedSave()}
+function dup(o){snap(1);const c=clone(o);c.id=uid++;c.x+=20;c.y+=20;doc.objs.push(c);render();select(c.id);schedSave()}
+function arrange(o,m){snap(1);const a=doc.objs,i=a.indexOf(o);a.splice(i,1);if(m==="front")a.push(o);else if(m==="back")a.unshift(o);else a.splice(Math.max(0,Math.min(a.length,i+(m==="fwd"?1:-1))),0,o);render();schedSave()}
+function alignTo(o,w){snap(1);const h=o.h||50;if(w==="l")o.x=0;if(w==="c")o.x=Math.round((PW-o.w)/2);if(w==="r")o.x=PW-o.w;if(w==="t")o.y=0;if(w==="m")o.y=Math.round((PH-h)/2);if(w==="b")o.y=PH-h;draw(o);schedSave()}
+function addObj(o){snap(1);o.id=uid++;doc.objs.push(o);render();select(o.id);schedSave();if(isMob())closeSheet()}
+
+/* ---------- editing ---------- */
+function startEdit(o,e){if(o.lock||(o.t!=="text"&&o.t!=="table"))return;snap(1);editing=o.id;const n=nodeOf(o);n.classList.add("ed");
+ if(o.t==="text"){n.contentEditable="true";n.focus();const s=getSelection(),r=document.createRange();let ok=0;
+  if(e){const rg=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null;if(rg&&n.contains(rg.startContainer)){s.removeAllRanges();s.addRange(rg);ok=1}}
+  if(!ok){r.selectNodeContents(n);r.collapse(false);s.removeAllRanges();s.addRange(r)}}
+ else{n.querySelectorAll("td").forEach(td=>td.contentEditable="true");const t=e&&document.elementFromPoint(e.clientX,e.clientY),td=(t&&t.closest&&t.closest("td"))||n.querySelector("td");td.focus()}
+ updateSel()}
+function endEdit(quiet){if(!editing)return;const o=byId(editing),n=o&&nodeOf(o);editing=null;if(!o||!n){return}
+ n.classList.remove("ed");if(o.t==="text"){n.contentEditable="false";o.html=n.innerHTML;if(!n.textContent.trim()&&!quiet){doc.objs=doc.objs.filter(x=>x!==o);sel=null;render();buildTB();return}}
+ else{n.querySelectorAll("td").forEach(td=>{td.contentEditable="false";o.data[+td.dataset.r][+td.dataset.c]=td.innerText.replace(/\n$/,"")})}
+ getSelection().removeAllRanges();updateSel();schedSave()}
+cont.addEventListener("input",e=>{const n=e.target.closest(".o");if(!n)return;const o=byId(+n.dataset.id);if(!o)return;
+ if(o.t==="text")o.html=n.innerHTML;else{const td=e.target.closest("td");if(td)o.data[+td.dataset.r][+td.dataset.c]=td.innerText.replace(/\n$/,"")}o.h=n.offsetHeight;updateSel();schedSave()});
+cont.addEventListener("paste",e=>{e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))});
+let tcell={id:0,r:0,c:0};
+cont.addEventListener("focusin",e=>{const td=e.target.closest&&e.target.closest("td");if(td){const n=td.closest(".o");tcell={id:+n.dataset.id,r:+td.dataset.r,c:+td.dataset.c}}});
+const partial=()=>{const s=getSelection();return editing&&s&&s.rangeCount&&!s.isCollapsed&&cont.contains(s.anchorNode)};
+
+/* ---------- pointer ---------- */
+const pt=e=>{const r=pg.getBoundingClientRect();return{x:(e.clientX-r.left)/Z,y:(e.clientY-r.top)/Z}};
+pg.addEventListener("pointerdown",e=>{if(e.button>0||pinch)return;closePop();
+ const ab=e.target.closest("#sb2 b");if(ab){const o=getSel();if(o){e.preventDefault();tOp(o,ab.dataset.k)}return}
+ const h=e.target.closest("#sb2 i");
+ if(h){const o=getSel();if(!o)return;snap(1);drag={k:h.dataset.h==="rot"?"rot":"rs",h:h.dataset.h,o,s:{...o},p:pt(e),sn:1};pg.setPointerCapture(e.pointerId);e.preventDefault();return}
+ if(e.target.closest("#pill"))return;const n=e.target.closest(".o");
+ if(editing&&n&&+n.dataset.id===editing)return;
+ if(!n){select(null);return}
+ const o=byId(+n.dataset.id),was=sel===o.id;select(o.id);if(o.lock)return;
+ drag={k:"mv",o,s:{x:o.x,y:o.y},p:pt(e),moved:0,was};pg.setPointerCapture(e.pointerId);e.preventDefault()});
+pg.addEventListener("pointermove",e=>{if(!drag)return;const p=pt(e),o=drag.o,s=drag.s,dx=p.x-drag.p.x,dy=p.y-drag.p.y;
+ if(drag.k==="mv"){if(!drag.moved&&Math.hypot(dx,dy)*Z<5)return;if(!drag.moved){snap(1);drag.moved=1}
+  o.x=Math.round(s.x+dx);o.y=Math.round(s.y+dy);const g=6/Z;if(Math.abs(o.x+o.w/2-PW/2)<g)o.x=Math.round(PW/2-o.w/2);if(Math.abs(o.y+o.h/2-PH/2)<g)o.y=Math.round(PH/2-o.h/2);draw(o)}
+ else if(drag.k==="rot"){const cx=s.x+s.w/2,cy=s.y+s.h/2;let a=Math.atan2(p.y-cy,p.x-cx)*180/Math.PI+90;a=Math.round(((a%360)+360)%360);for(const t of[0,45,90,135,180,225,270,315,360])if(Math.abs(a-t)<4)a=t%360;o.r=a;draw(o)}
+ else{const th=-(s.r||0)*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),lx=dx*c-dy*sn,ly=dx*sn+dy*c,H=drag.h;let x=s.x,y=s.y,w=s.w,h=s.h;
+  if(H.includes("e"))w=s.w+lx;if(H.includes("w")){w=s.w-lx;x=s.x+lx}if(H.includes("s"))h=s.h+ly;if(H.includes("n")){h=s.h-ly;y=s.y+ly}
+  if(o.t==="text"||o.t==="table"){w=Math.max(30,w);x=H.includes("w")?s.x+s.w-w:s.x;y=s.y;
+   if(o.t==="text"&&H.length===2){const k=w/s.w;o.fs=Math.max(6,Math.round(s.fs*k*10)/10);if(H.includes("n"))y=s.y+s.h-s.h*k}
+   Object.assign(o,{x:Math.round(x),y:Math.round(y),w:Math.round(w)})}
+  else{w=Math.max(12,w);h=Math.max(12,h);if(H.length===2&&o.t==="img"){h=w*s.h/s.w;if(H.includes("n"))y=s.y+s.h-h;if(H.includes("w"))x=s.x+s.w-w}Object.assign(o,{x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)})}
+  draw(o)}});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;if(d.k==="mv"&&!d.moved&&d.was&&(d.o.t==="text"||d.o.t==="table"))startEdit(d.o,e);schedSave();buildTB()};
+pg.addEventListener("pointerup",endDrag);pg.addEventListener("pointercancel",endDrag);
+
+/* zoom */
+function setZ(z){Z=Math.max(.15,Math.min(3,z));pg.style.transform=`scale(${Z})`;pg.style.setProperty("--z",Z);pgw.style.width=PW*Z+"px";pgw.style.height=PH*Z+"px";$("zr").value=Math.round(Z*100);$("zl").textContent=Math.round(Z*100)+"%";updateSel()}
+function fit(){const m=isMob()?20:40;setZ(Math.min((scr.clientWidth-2*m)/PW,(scr.clientHeight-2*m)/PH))}
+new ResizeObserver(()=>{if(autoFit&&document.body.dataset.v==="ed")fit()}).observe(scr);
+$("zr").oninput=e=>{autoFit=false;setZ(e.target.value/100)};$("zf").onclick=()=>{autoFit=true;fit()};
+scr.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();autoFit=false;setZ(Z*(e.deltaY<0?1.08:.92))}},{passive:false});
+let pinch=null;scr.addEventListener("touchstart",e=>{if(e.touches.length===2){drag=null;const a=e.touches[0],b=e.touches[1];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:Z}}},{passive:true});
+scr.addEventListener("touchmove",e=>{if(pinch&&e.touches.length===2){e.preventDefault();const a=e.touches[0],b=e.touches[1];autoFit=false;setZ(pinch.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch.d)}},{passive:false});
+scr.addEventListener("touchend",e=>{if(e.touches.length<2)pinch=null});
+
+/* keys */
+document.addEventListener("keydown",e=>{if(document.body.dataset.v!=="ed")return;const t=e.target,typing=t.isContentEditable||/INPUT|SELECT|TEXTAREA/.test(t.tagName),o=getSel(),k=e.key,ctl=e.ctrlKey||e.metaKey;
+ if(k==="Escape"){if(editing)endEdit();else select(null);closePop();return}if(typing)return;
+ if(ctl&&k==="z"){e.preventDefault();e.shiftKey?doRedo():doUndo();return}if(ctl&&k==="y"){e.preventDefault();doRedo();return}
+ if(!o)return;if(ctl&&k==="d"){e.preventDefault();dup(o);return}if(ctl&&k==="c"){clip=clone(o);return}
+ if(k==="Delete"||k==="Backspace"){e.preventDefault();del(o)}
+ else if(k.startsWith("Arrow")){e.preventDefault();snap();const s=e.shiftKey?10:1;if(k==="ArrowLeft")o.x-=s;if(k==="ArrowRight")o.x+=s;if(k==="ArrowUp")o.y-=s;if(k==="ArrowDown")o.y+=s;draw(o);schedSave()}
+ else if(k==="Enter"&&(o.t==="text"||o.t==="table")){e.preventDefault();startEdit(o)}});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="v"&&clip&&!e.target.isContentEditable&&!/INPUT/.test(e.target.tagName)&&document.body.dataset.v==="ed"){const c=clone(clip);c.x+=24;c.y+=24;clip=c;addObj(clone(c))}});
+
+/* ---------- popover / sheet ---------- */
+function closePop(){popEl.style.display="none";popEl._a=null}
+function closeSheet(){$("sheet").classList.remove("on")}
+function openPanel(anchor,title,dom,fp){if(isMob()&&!fp){$("sht").textContent=title;$("shb").replaceChildren(dom);$("sheet").classList.add("on");return}
+ if(popEl._a===anchor&&popEl.style.display==="block"){closePop();return}popEl.replaceChildren(dom);popEl.style.display="block";popEl._a=anchor;
+ const r=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(r.left,innerWidth-popEl.offsetWidth-8))+"px";popEl.style.top=(r.bottom+6)+"px"}
+document.addEventListener("pointerdown",e=>{if(popEl.style.display==="block"&&!popEl.contains(e.target)&&!e.target.closest(".tb,#pill"))closePop()},true);
+const noFocus=b=>{b.onmousedown=e=>e.preventDefault();return b};
+
+/* ---------- controls ---------- */
+function set(o,k,v){snap();o[k]=v;draw(o);schedSave();softTB()}
+const rng=(label,min,max,step,get,fn)=>{const w=el("div","rw");const l=el("span","",label),i=el("input");i.type="range";i.min=min;i.max=max;i.step=step;i.value=get();const v=el("span","",String(get()));v.style.width="34px";i.oninput=()=>{v.textContent=i.value;fn(+i.value)};w.append(l,i,v);return w};
+const numF=(label,get,fn,dis)=>{const w=el("div","rw");w.append(el("span","",label));const i=el("input");i.type="number";i.value=Math.round(get()*10)/10;i.disabled=!!dis;i.onchange=()=>fn(+i.value);w.append(i);return w};
+function swIcon(c){return`<span class="swi" style="background:${c||"#fff"}"></span>`}
+function docColors(){const s=new Set([doc.bg]);doc.objs.forEach(o=>["fill","c","bg","hc"].forEach(k=>{if(o[k]&&/^#[0-9a-f]{6}$/i.test(o[k]))s.add(o[k])}));return[...s].slice(0,12)}
+function applyCol(o,k,c){if(k==="c"&&partial())document.execCommand("foreColor",false,c);else set(o,k,c)}
+function colPanel(o,k,none){const w=el("div","pn"),row=el("div","sws");
+ if(none){const b=noFocus(el("button","swb","⊘"));b.onclick=()=>set(o,k,"");row.append(b)}
+ [...docColors(),...SWC].forEach(c=>{const b=noFocus(el("button","swb"));b.style.background=c;b.onclick=()=>applyCol(o,k,c);row.append(b)});
+ const i=el("input");i.type="color";i.value=/^#[0-9a-f]{6}$/i.test(o[k])?o[k]:"#000000";i.oninput=()=>applyCol(o,k,i.value);const r=el("div","rw");r.append(el("span","","Custom color"),i);w.append(row,r);return w}
+const colBtn=(o,k,ch)=>{const b=noFocus(el("button","tb",ch?`<b style="border-bottom:3px solid ${o[k]||"#000"}">${ch}</b>`:swIcon(o[k])));b.title="Color";b.onclick=()=>openPanel(b,"Color",colPanel(o,k));return b};
+const fontSel=o=>{const s=el("select");FONTS.forEach(f=>{const p=el("option","",f);p.value=f;s.append(p)});s.value=o.ff;s.style.width="140px";s.onchange=()=>set(o,"ff",s.value);const w=el("span","tb");w.style.padding="0";w.append(s);return w};
+const fontList=o=>{const w=el("div","pn");FONTS.forEach(f=>{const b=el("button","bt"+(o.ff===f?" on":""),f);b.style.fontFamily=f;b.onclick=()=>{set(o,"ff",f);w.querySelectorAll(".bt").forEach(x=>x.classList.toggle("on",x===b))};w.append(b)});return w};
+function stepper(o){const w=el("span","tb");w.style.padding="0 2px";const m=el("button","tb","−"),p=el("button","tb","+"),i=el("input");i.type="number";i.min=4;i.max=300;i.value=Math.round(o.fs*10)/10;
+ const go=v=>{v=Math.max(4,Math.min(300,v));i.value=v;set(o,"fs",v)};m.onclick=()=>go(+i.value-1);p.onclick=()=>go(+i.value+1);i.onchange=()=>go(+i.value);w.append(m,i,p);return w}
+const sizePanel=o=>{const w=el("div","pn");w.append(stepper(o),rng("Size",6,120,1,()=>Math.round(o.fs),v=>set(o,"fs",v)));return w};
+function fmt(o,k,cmd){if(partial()&&cmd)document.execCommand(cmd);else set(o,k,o[k]?0:1)}
+function styBtns(o){const w=el("span");w.style.display="inline-flex";[["b","B","bold"],["i","I","italic"],["u","U","underline"],["s","S","strikeThrough"],["up","aA",0]].forEach(([k,t,c])=>{const b=noFocus(el("button","tb"+(o[k]?" on":""),t));if(k==="b")b.style.fontWeight=800;if(k==="i")b.style.fontStyle="italic";if(k==="u")b.style.textDecoration="underline";if(k==="s")b.style.textDecoration="line-through";b.onclick=()=>{fmt(o,k,c);b.classList.toggle("on",!!o[k])};w.append(b)});return w}
+const styPanel=o=>{const w=el("div","pn g4");w.style.display="grid";styBtns(o).childNodes.forEach(b=>w.append(b.cloneNode(true)));w.innerHTML="";[["b","B"],["i","I"],["u","U"],["s","S"],["up","aA"]].forEach(([k,t])=>{const b=el("button","bt"+(o[k]?" on":""),t);b.onclick=()=>{set(o,k,o[k]?0:1);b.classList.toggle("on",!!o[k])};w.append(b)});return w};
+const ALS=["left","center","right","justify"],ALI={left:"☰",center:"≡",right:"☷",justify:"▤"};
+function listTog(o){snap(1);const ls=(o.html||"").split(/<br\s*\/?>/i),on=ls.every(l=>/^\s*•/.test(l.replace(/<[^>]+>/g,"")));o.html=ls.map(l=>on?l.replace("• ",""):(/•/.test(l)?l:"• "+l)).join("<br>");draw(o);schedSave()}
+function alBtns(o){const w=el("span");w.style.display="inline-flex";const a=noFocus(el("button","tb",ALI[o.al]||"☰"));a.title="Align";a.onclick=()=>{set(o,"al",ALS[(ALS.indexOf(o.al)+1)%(o.t==="table"?3:4)]);a.textContent=ALI[o.al]};w.append(a);
+ if(o.t==="text"){const l=noFocus(el("button","tb","• ≡"));l.title="List";l.onclick=()=>listTog(o);w.append(l)}return w}
+const alPanel=o=>{const w=el("div","pn g2");w.style.display="grid";ALS.forEach(a=>{const b=el("button","bt"+(o.al===a?" on":""),a);b.onclick=()=>{set(o,"al",a);w.querySelectorAll(".bt").forEach(x=>x.classList.toggle("on",x===b))};w.append(b)});if(o.t==="text"){const l=el("button","bt","• List");l.onclick=()=>listTog(o);w.append(l)}return w};
+const spPanel=o=>{const w=el("div","pn");w.append(rng("Letter",-5,30,.5,()=>o.ls,v=>set(o,"ls",v)),rng("Line",.8,3,.05,()=>o.lh,v=>set(o,"lh",v)));return w};
+const strokePanel=o=>{const w=el("div","pn");w.append(rng("Width",0,24,1,()=>o.sw,v=>set(o,"sw",v)),colPanel(o,"stroke"));return w};
+const cornerPanel=o=>{const w=el("div","pn");if(o.t==="img"){const g=el("div","g3");[["rect","Square"],["round","Rounded"],["circle","Circle"]].forEach(([v,t])=>{const b=el("button","bt"+(o.shape===v?" on":""),t);b.onclick=()=>{set(o,"shape",v);g.querySelectorAll(".bt").forEach(x=>x.classList.toggle("on",x===b))};g.append(b)});w.append(g)}else w.append(rng("Radius",0,200,1,()=>o.rad,v=>set(o,"rad",v)));return w};
+const opPanel=o=>{const w=el("div","pn");w.append(rng("Opacity",0,100,1,()=>Math.round(o.op*100),v=>set(o,"op",v/100)));return w};
+const layPanel=o=>{const w=el("div","pn g2");w.style.display="grid";[["fwd","Forward"],["bwd","Backward"],["front","To front"],["back","To back"]].forEach(([m,t])=>{const b=el("button","bt",t);b.onclick=()=>arrange(o,m);w.append(b)});return w};
+const nudPanel=o=>{const w=el("div","pn");w.style.alignItems="center";const g=el("div","g3");g.style.width="170px";[["","",0,0],["▲","",0,-1],["","",0,0],["◀","",-1,0],["","",0,0],["▶","",1,0],["","",0,0],["▼","",0,1],["","",0,0]].forEach(([t,,dx,dy])=>{const b=el("button",t?"bt":"",t);if(t)b.onclick=()=>{snap();o.x+=dx*2;o.y+=dy*2;draw(o);schedSave()};g.append(b)});w.append(g);return w};
+const posPanel=o=>{const w=el("div","pn");w.append(layPanel(o));const a=el("div","g3");[["l","⇤ Left"],["c","↔ Center"],["r","⇥ Right"],["t","⤒ Top"],["m","↕ Middle"],["b","⤓ Bottom"]].forEach(([k,t])=>{const b=el("button","bt",t);b.style.fontSize="11px";b.onclick=()=>alignTo(o,k);a.append(b)});w.append(a,
+ numF("X",()=>o.x,v=>{set(o,"x",v)}),numF("Y",()=>o.y,v=>{set(o,"y",v)}),numF("Width",()=>o.w,v=>set(o,"w",Math.max(10,v))),numF("Height",()=>o.h,v=>set(o,"h",Math.max(10,v)),o.t==="text"||o.t==="table"),numF("Rotate",()=>o.r||0,v=>set(o,"r",v)));return w};
+const TOPS=[["ra","↑ Row above"],["rb","↓ Row below"],["ca","← Column left"],["cb","→ Column right"],["rd","✕ Delete row"],["cd","✕ Delete column"],["re","＋ Add row at end"],["ce","＋ Add column at end"]];
+function tOp(o,k){endEdit();const n=o.data[0].length,m=o.data.length;let r=Math.min(tcell.id===o.id?tcell.r:m-1,m-1),c=Math.min(tcell.id===o.id?tcell.c:n-1,n-1);
+ if(k==="rd"&&m<2||k==="cd"&&n<2)return toast("A table needs at least one row and column");snap(1);
+ o.cc=o.data.map((row,i)=>row.map((_,j)=>(o.cc&&o.cc[i]&&o.cc[i][j])||""));
+ if(k==="re"){const i=m-(o.fr||0);o.data.splice(i,0,Array(n).fill("Cell"));o.cc.splice(i,0,Array(n).fill(""))}
+ else if(k==="ce"){o.data.forEach(x=>x.push("Cell"));o.cc.forEach(x=>x.push(""))}
+ else if(k==="ra"||k==="rb"){const i=k==="ra"?r:r+1;o.data.splice(i,0,Array(n).fill("Cell"));o.cc.splice(i,0,Array(n).fill(""))}
+ else if(k==="rd"){o.data.splice(r,1);o.cc.splice(r,1)}
+ else if(k==="ca"||k==="cb"){const j=k==="ca"?c:c+1;o.data.forEach(x=>x.splice(j,0,"Cell"));o.cc.forEach(x=>x.splice(j,0,""))}
+ else{o.data.forEach(x=>x.splice(c,1));o.cc.forEach(x=>x.splice(c,1))}
+ tcell={id:o.id,r:Math.min(r,o.data.length-1),c:Math.min(c,o.data[0].length-1)};draw(o);schedSave()}
+const tblBtns=o=>{const w=el("span");w.style.display="inline-flex";[["ra","↑Row"],["rb","↓Row"],["ca","←Col"],["cb","→Col"],["rd","✕Row"],["cd","✕Col"]].forEach(([k,t])=>{const b=noFocus(el("button","tb",t));b.title=TOPS.find(x=>x[0]===k)[1];b.onclick=()=>tOp(o,k);w.append(b)});
+ w.append(el("span","sp"));[["hr","Header"],["fr","Footer"]].forEach(([k,t])=>{const b=noFocus(el("button","tb"+(o[k]?" on":""),t));b.onclick=()=>{set(o,k,o[k]?0:1);b.classList.toggle("on",!!o[k])};w.append(b)});
+ const m=noFocus(el("button","tb","⋯"));m.title="More table options";m.onclick=()=>openPanel(m,"Table",tblPanel(o));w.append(m);return w};
+const tstyPrev=st=>{const x=st(),t=el("table");t.style.cssText="width:100%;border-collapse:collapse";for(let r=0;r<3;r++){const tr=el("tr");for(let c=0;c<3;c++){const td=el("td","","&nbsp;"),h=r<x.hr;td.style.cssText=`height:11px;font-size:6px;border:${Math.max(x.bw,.6)}px solid ${x.bd};background:${h?x.hc:(r%2?x.rc2:x.rc1)}`;tr.append(td)}t.append(tr)}return t};
+const tstyGrid=(onPick,cur)=>{const g=el("div","g2");TSTY.forEach(([n,st],i)=>{const b=el("button","bt"+(i===cur?" on":""));b.style.padding="8px";const l=el("div","",n);l.style.cssText="font-size:11px;margin-top:5px";b.append(tstyPrev(st),l);b.onclick=()=>{onPick(i);g.querySelectorAll(".bt").forEach(x=>x.classList.toggle("on",x===b))};g.append(b)});return g};
+const restyle=(o,i)=>{snap(1);const hr=o.hr;Object.assign(o,TSTY[i][1]());o.hr=hr;o.cc=o.data.map(r=>r.map(()=>""));draw(o);schedSave();softTB()};
+const tstyPanel=o=>{const w=el("div","pn");w.append(tstyGrid(i=>restyle(o,i),-1));return w};
+const tblPanel=o=>{const w=el("div","pn"),g=el("div","g2");TOPS.forEach(([k,t])=>{const b=el("button","bt",t);b.onclick=()=>tOp(o,k);g.append(b)});
+ const h=el("button","bt"+(o.hr?" on":""),"Header row"),hc=el("button","bt"+(o.hcol?" on":""),"Header column");
+ h.onclick=()=>{set(o,"hr",o.hr?0:1);h.classList.toggle("on",!!o.hr)};hc.onclick=()=>{set(o,"hcol",o.hcol?0:1);hc.classList.toggle("on",!!o.hcol)};
+ const f=el("button","bt"+(o.fr?" on":""),"Footer row");f.onclick=()=>{set(o,"fr",o.fr?0:1);f.classList.toggle("on",!!o.fr)};const g2=el("div","g2");g2.append(h,hc,f);const info=el("div","");info.style.cssText="font-size:12px;color:var(--mut)";info.textContent=tcell.id===o.id?`Active cell: row ${tcell.r+1}, column ${tcell.c+1}`:"Tap a cell (double-click) to choose where rows/columns are added";
+ w.append(info,g,g2,rng("Border",0,6,.5,()=>o.bw,v=>set(o,"bw",v)),rng("Cell padding",0,24,1,()=>o.pd==null?7:o.pd,v=>set(o,"pd",v)));return w};
+const tblCols=o=>{const w=el("div","pn");[["hc","Header"],["ht","Header text"],["rc1","Row 1"],["rc2","Row 2"],["rt","Row text"],["bd","Border"]].forEach(([k,t])=>{const r=el("div","rw");r.append(el("span","",t));const i=el("input");i.type="color";i.value=o[k];i.oninput=()=>set(o,k,i.value);r.append(i);w.append(r)});return w};
+const cellPanel=o=>{const w=el("div","pn");let sc="cell";const g=el("div","g3");[["cell","Cell"],["row","Row"],["col","Column"]].forEach(([k,t])=>{const b=el("button","bt"+(k===sc?" on":""),t);b.onclick=()=>{sc=k;g.querySelectorAll(".bt").forEach(x=>x.classList.toggle("on",x===b))};g.append(b)});
+ const ap=c=>{snap();const m=o.data.length,n=o.data[0].length,r=tcell.id===o.id?Math.min(tcell.r,m-1):0,cc=tcell.id===o.id?Math.min(tcell.c,n-1):0;o.cc=o.data.map((row,i)=>row.map((_,j)=>(o.cc&&o.cc[i]&&o.cc[i][j])||""));
+  for(let i=0;i<m;i++)for(let j=0;j<n;j++)if((sc==="cell"&&i===r&&j===cc)||(sc==="row"&&i===r)||(sc==="col"&&j===cc))o.cc[i][j]=c;draw(o);schedSave()};
+ const row=el("div","sws");["",...docColors(),...SWC].forEach(c=>{const b=noFocus(el("button","swb",c?"":"⊘"));if(c)b.style.background=c;b.onclick=()=>ap(c);row.append(b)});
+ const i=el("input");i.type="color";i.oninput=()=>ap(i.value);const r2=el("div","rw");r2.append(el("span","","Custom color"),i);
+ const info=el("div","");info.style.cssText="font-size:12px;color:var(--mut)";info.textContent=tcell.id===o.id?`Active cell: row ${tcell.r+1}, column ${tcell.c+1}`:"Double-click a cell first; otherwise the first cell is used";w.append(info,g,row,r2);return w};
+function pickImg(cb){const fi=$("fi");fi.onchange=()=>{const f=fi.files[0];fi.value="";if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const key="u"+(++upn);UP[key]=c.toDataURL(f.type==="image/png"?"image/png":"image/jpeg",.9);cb(key,im.width/im.height)};im.src=r.result};r.readAsDataURL(f)};fi.click()}
+function tools(o){const pos={id:"pos",label:"Position",icon:"⊞",panel:()=>posPanel(o)},lay={id:"lay",label:"Layers",icon:"◫",m:1,panel:()=>layPanel(o)},nud={id:"nud",label:"Nudge",icon:"✥",m:1,panel:()=>nudPanel(o)};
+ if(o.t==="text")return[{label:"Edit",icon:"⌨",m:1,act:()=>startEdit(o)},{label:"Font",icon:"<i style='font-style:italic;font-family:serif'>Ff</i>",inl:()=>fontSel(o),panel:()=>fontList(o)},{label:"Font size",icon:"aA",inl:()=>stepper(o),panel:()=>sizePanel(o)},{label:"Color",icon:`<b style="border-bottom:3px solid ${o.c}">A</b>`,inl:()=>colBtn(o,"c","A"),panel:()=>colPanel(o,"c")},{label:"Text styles",icon:"H",inl:()=>styBtns(o),panel:()=>styPanel(o)},{label:"Align",icon:"≡",inl:()=>alBtns(o),panel:()=>alPanel(o)},{label:"Spacing",icon:"↕",panel:()=>spPanel(o)},{label:"Highlight",icon:swIcon(o.bg),panel:()=>colPanel(o,"bg",1)},lay,pos,nud];
+ if(o.t==="shape")return[{label:"Color",icon:swIcon(o.fill),inl:()=>colBtn(o,"fill"),panel:()=>colPanel(o,"fill",1)},{label:"Border",icon:"☰",panel:()=>strokePanel(o)},{label:"Corners",icon:"◜",panel:()=>cornerPanel(o)},{label:"Transparency",icon:"▦",panel:()=>opPanel(o)},lay,pos,nud];
+ if(o.t==="img")return[{label:"Replace",icon:"🔄",act:()=>pickImg(k=>{snap(1);o.src=k;draw(o);schedSave()})},{label:"Corners",icon:"◜",panel:()=>cornerPanel(o)},{label:"Flip",icon:"⇋",act:()=>set(o,"flip",o.flip?0:1)},{label:"Border",icon:"☰",panel:()=>strokePanel(o)},{label:"Transparency",icon:"▦",panel:()=>opPanel(o)},lay,pos,nud];
+ return[{label:"Edit",icon:"⌨",m:1,act:()=>startEdit(o)},{label:"Rows & columns",icon:"▦",inl:()=>tblBtns(o),panel:()=>tblPanel(o)},{label:"Table style",icon:"▤",panel:()=>tstyPanel(o)},{label:"Cell color",icon:"▰",panel:()=>cellPanel(o)},{label:"Colors",icon:swIcon(o.hc),panel:()=>tblCols(o)},{label:"Font size",icon:"aA",inl:()=>stepper(o),panel:()=>sizePanel(o)},{label:"Align",icon:"≡",inl:()=>alBtns(o),panel:()=>alPanel(o)},{label:"Font",icon:"Ff",inl:()=>fontSel(o),panel:()=>fontList(o)},lay,pos,nud]}
+function tbBtn(it,mob){const b=noFocus(el("button",mob?"mb":"tb",mob?`<i>${it.icon}</i>${it.label}`:it.label));b.onclick=()=>{if(it.act){it.act();return}openPanel(b,it.label,it.panel())};return b}
+const NAV=[["tpl","▦","Design"],["el","◇","Elements"],["tx","T","Text"],["br","♔","Brand"],["up","⇪","Uploads"],["pr","▤","Projects"]];
+function buildTB(){tb.innerHTML="";mbar.innerHTML="";const o=getSel();
+ if(!o){if(isMob())NAV.forEach(([p,i,l])=>{const b=el("button","mb",`<i>${i}</i>${l}`);b.onclick=()=>tab(p);mbar.append(b)});
+  else{const b=el("button","tb",`${swIcon(doc.bg)} Page color`);b.onclick=()=>{const w=el("div","pn");const fake={bg:doc.bg};w.append(colPanel(fake,"bg"));w.querySelectorAll(".swb,input").forEach(x=>{const h=x.onclick,i=x.oninput;x.onclick=()=>{h&&h();setBg(fake.bg)};x.oninput=()=>{i&&i();setBg(fake.bg)}});openPanel(b,"Page color",w)};tb.append(b)}}
+ else{const T=tools(o);if(isMob()){T.forEach(it=>mbar.append(tbBtn(it,1)));const d=el("button","mb done","✓");d.onclick=()=>select(null);mbar.append(d)}
+  else T.filter(i=>!i.m).forEach((it,k)=>{if(k&&!it.inl&&!T[k-1].inl===false)tb.append(el("span","sp"));tb.append(it.inl?it.inl():tbBtn(it));if(it.inl)tb.append(el("span","sp"))})}
+ tb.style.display=tb.children.length?"flex":"none"}
+const softTB=()=>{if(!tb.contains(document.activeElement)||document.activeElement.tagName==="BUTTON")buildTB()};
+function setBg(c){snap();doc.bg=c;pg.style.background=c;schedSave()}
+
+/* ---------- flyout panels ---------- */
+const tabs={
+ tpl(){const w=el("div");w.append(el("h4","","CV templates"));const g=el("div","g2");CV_DESIGNS.forEach((d,i)=>{const b=el("button","tc");b.append(miniEl(getObjs(i),d.bg));b.append(el("small","",dn(d)));b.onclick=()=>{if(!confirm(T_("Replace the current design with this template?")))return;openTpl(i);closeSheet()};g.append(b)});w.append(g);return w},
+ el(){const w=el("div");w.append(el("h4","","Basic shapes"));const g=el("div","g4");[["rect","","▬"],["round","","▢"],["circle","","●"],["tri","","▲"],["diamond","","◆"],["star","","★"],["hex","","⬢"],["arrow","","➤"],["pent","","⬟"]].forEach(([s,,ch])=>{const b=el("button","shp");const i=el("i");if(s==="circle")i.style.borderRadius="50%";if(s==="round")i.style.borderRadius="22%";if(CP[s])i.style.clipPath=CP[s];b.append(i);b.onclick=()=>addObj(mkS(PW/2-80,PH/2-80,160,160,doc.c2,{shape:s==="round"?"rect":s,rad:s==="round"?30:0}));g.append(b)});w.append(g);
+  w.append(el("h4","","Lines"));const l=el("div","g2");[[3,"Thin line"],[8,"Thick line"]].forEach(([h,t])=>{const b=el("button","bt",t);b.onclick=()=>addObj(mkS(PW/2-150,PH/2,300,h,doc.c1));l.append(b)});w.append(l);
+  w.append(el("h4","","Photo frames"));const f=el("div","g3");[["circle","Circle"],["round","Rounded"],["rect","Square"]].forEach(([s,t])=>{const b=el("button","bt",t);b.onclick=()=>addObj(mkI(PW/2-80,PH/2-80,160,160,{shape:s}));f.append(b)});w.append(f);
+  w.append(el("h4","","Table"));const cfg={r:3,c:4,h:1,f:0},box=el("div","pn");
+ const mkRow=(lab,key,min,max)=>{const r=el("div","rw"),m=el("button","tb","−"),p=el("button","tb","+"),v=el("b","",String(cfg[key])),s2=el("span");v.style.cssText="width:28px;text-align:center";s2.style.cssText="display:inline-flex;align-items:center;gap:4px";
+  m.onclick=()=>{cfg[key]=Math.max(min,cfg[key]-1);v.textContent=cfg[key]};p.onclick=()=>{cfg[key]=Math.min(max,cfg[key]+1);v.textContent=cfg[key]};s2.append(m,v,p);r.append(el("span","",lab),s2);return r};
+ const chk=(lab,key)=>{const b=el("button","bt"+(cfg[key]?" on":""),lab);b.onclick=()=>{cfg[key]=cfg[key]?0:1;b.classList.toggle("on",!!cfg[key])};return b};
+ const gh=el("div","g2");gh.append(chk("Header row","h"),chk("Footer row","f"));const add=el("button","pb","＋ Add table");add.style.width="100%";
+ add.onclick=()=>{addObj(mkTbl(cfg.r,cfg.c,curTS,cfg.h,cfg.f));toast("Table added — drag it anywhere. Use the ＋ on its edges to add rows/columns")};
+ box.append(mkRow("Rows","r",1,30),mkRow("Columns","c",1,10),gh,add);w.append(box);return w},
+ tx(){const w=el("div");w.append(el("h4","","Add text"));[["Add a heading",30,1],["Add a subheading",20,1],["Add a little bit of body text",13,0]].forEach(([t,fs,b])=>{const k=el("button","txb",t);k.style.cssText+=`;font-size:${Math.min(fs,22)}px;font-weight:${b?700:400}`;k.onclick=()=>{const o=mkT(80,PH/2-40,360,t,{fs,b,c:doc.c1,ff:"Montserrat"});o.h=mT(o);addObj(o)};w.append(k)});
+  w.append(el("h4","","Font combinations"));[["Playfair Display","Elegant Title",34],["Oswald","BOLD IMPACT",32],["Merriweather","Classic reading",22],["Noto Naskh Arabic","اردو عنوان",30]].forEach(([f,t,s])=>{const k=el("button","txb",t);k.style.fontFamily=f;k.style.fontSize=Math.min(s,26)+"px";k.onclick=()=>{const o=mkT(80,PH/2-40,420,t,{fs:s,ff:f,c:doc.c1,b:1});o.h=mT(o);addObj(o)};w.append(k)});return w},
+ br(){const w=el("div");w.append(el("h4","","Color palettes"));const g=el("div","g2");PAL.forEach(p=>{const b=el("button","bt",`<span class="swi" style="background:${p[0]}"></span> <span class="swi" style="background:${p[1]}"></span>`);b.style.cssText+=";display:flex;gap:6px;justify-content:center";b.onclick=()=>recolor(p);g.append(b)});w.append(g,el("h4","","Page color"));const i=el("input");i.type="color";i.value=doc.bg;i.oninput=()=>setBg(i.value);w.append(i);return w},
+ up(){const w=el("div"),b=el("button","pb","⇪ Upload image");b.style.width="100%";b.onclick=()=>pickImg((k,ar)=>{const ww=240;addObj(mkI(PW/2-ww/2,PH/2-ww/ar/2,ww,ww/ar,{src:k,shape:"rect"}))});w.append(b,el("h4","","Your uploads"));const g=el("div","g3");Object.keys(UP).forEach(k=>{const c=el("button","bt");c.style.cssText="padding:0;aspect-ratio:1;overflow:hidden";c.innerHTML=`<img src="${UP[k]}" style="width:100%;height:100%;object-fit:cover">`;c.onclick=()=>addObj(mkI(PW/2-100,PH/2-100,200,200,{src:k,shape:"rect"}));g.append(c)});w.append(g);return w},
+ pr(){const w=el("div"),s=el("button","pb","💾 Save current CV");s.style.width="100%";s.onclick=()=>{saveProj();$("fin").replaceChildren(tabs.pr())};w.append(s,el("h4","","Saved CVs"));projs().forEach((p,i)=>{const r=el("div","pr-i",`<span>${esc(p.title)}</span>`),a=el("span");const o=el("button","tb","Open"),d=el("button","tb","🗑");o.onclick=()=>{loadDoc(p.doc,p.UP);closeSheet()};d.onclick=()=>{const a2=projs();a2.splice(i,1);localStorage.setItem("cc_cv2_p",JSON.stringify(a2));$("fin").replaceChildren(tabs.pr())};a.append(o,d);r.append(a);w.append(r)});return w}};
+let curTab=null;
+function tab(p){const dom=tabs[p]();if(isMob()){$("sht").textContent=NAV.find(n=>n[0]===p)[2];$("shb").replaceChildren(dom);$("sheet").classList.add("on");return}
+ const f=$("fly");if(curTab===p&&f.classList.contains("on")){f.classList.remove("on");curTab=null}else{$("fin").replaceChildren(dom);f.classList.add("on");curTab=p}
+ document.querySelectorAll("#rail button").forEach(b=>b.classList.toggle("on",b.dataset.p===curTab))}
+$("rail").onclick=e=>{const b=e.target.closest("[data-p]");if(b)tab(b.dataset.p)};$("shx").onclick=closeSheet;
+function recolor(p){snap(1);const m={};m[doc.c1.toLowerCase()]=p[0];m[doc.c2.toLowerCase()]=p[1];m[tintOf(doc.bg,doc.c1).toLowerCase()]=tintOf(doc.bg,p[0]);
+ doc.objs.forEach(o=>["fill","c","stroke","bg","hc"].forEach(k=>{const v=(o[k]||"").toLowerCase();if(m[v])o[k]=m[v]}));doc.c1=p[0];doc.c2=p[1];render();schedSave()}
+
+/* ---------- header / menus ---------- */
+function printPdf(){select(null);const r=$("printRoot");r.innerHTML="";const p=el("div","pp");p.style.background=doc.bg;doc.objs.forEach(o=>p.appendChild(nodeFor(o)));r.appendChild(p);setTimeout(()=>print(),200)}
+function menu(anchor,items){const w=el("div","pn");w.style.minWidth="200px";items.forEach(([t,f])=>{const b=el("button","bt",t);b.style.textAlign="left";b.onclick=()=>{closePop();closeSheet();f()};w.append(b)});openPanel(anchor,"Menu",w)}
+const MENU=[["🌐 Language",()=>toggleLang()],["🎨 Theme",()=>themeMenu($("eMore"))],["📄 Download as PDF",printPdf],["💾 Save to Projects",saveProj],["＋ New blank CV",newBlank],["▦ Browse templates",()=>go("home")],["← File index",()=>goPage("../home")]];
+$("eFile").onclick=e=>menu(e.currentTarget,MENU);$("eMore").onclick=e=>menu(e.currentTarget,[...MENU,["↶ Undo",doUndo],["↷ Redo",doRedo]]);
+$("eShare").onclick=e=>menu(e.currentTarget,[["📄 PDF (print / save)",printPdf],["💾 Save to Projects",saveProj]]);
+$("eEdit").onclick=e=>menu(e.currentTarget,[["✎ Editing",()=>{}]]);
+$("eHome").onclick=()=>{endEdit();go("home")};$("eUn").onclick=doUndo;$("eRe").onclick=doRedo;
+$("eTitle").oninput=e=>{doc.title=e.target.value;schedSave()};$("addp").onclick=()=>toast("A CV is a single A4 page");
+function morePop(o,a){const w=el("div","pn");w.style.minWidth="180px";[["Forward",()=>arrange(o,"fwd")],["Backward",()=>arrange(o,"bwd")],["To front",()=>arrange(o,"front")],["To back",()=>arrange(o,"back")],["Copy",()=>{clip=clone(o);toast("Copied")}],["Paste",()=>{if(clip){const c=clone(clip);c.x+=24;c.y+=24;addObj(c)}}]].forEach(([t,f])=>{const b=el("button","bt",t);b.onclick=()=>{closePop();closeSheet();f()};w.append(b)});openPanel(a,"More",w)}
+
+/* ---------- home / modal ---------- */
+let hCat="all",mI=0;
+function go(v){document.body.dataset.v=v;closePop();closeSheet();if(v==="ed"){autoFit=true;requestAnimationFrame(()=>{fit();refThumb()});try{history.pushState({v},"")}catch(e){}}else renderHome()}
+window.addEventListener("popstate",()=>{if(document.body.dataset.v==="ed"){endEdit();go("home")}else $("mod").classList.remove("on")});
+function renderHome(){const q=$("hq").value.toLowerCase();
+ $("hc").innerHTML=["all","modern","professional","creative","minimal","dark"].map(c=>`<button class="chip${c===hCat?" on":""}" data-c="${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("");
+ const ids=CV_DESIGNS.map((_,i)=>i).filter(i=>{const d=CV_DESIGNS[i];return(hCat==="all"||CATS[d.layout]===hCat)&&(!q||[d.nameEn,d.subEn,d.name,d.role].join(" ").toLowerCase().includes(q))});
+ $("hcnt").textContent=ids.length+" designs";const g=$("hg");g.innerHTML="";
+ ids.forEach(i=>{const d=CV_DESIGNS[i],b=el("button","tc");b.append(miniEl(getObjs(i),d.bg),el("small","",dn(d)));b.onclick=()=>openModal(i);g.append(b)});
+ const g2=$("d2");g2.innerHTML="";let cur=null;try{cur=JSON.parse(localStorage.getItem("cc_cv2_cur"))}catch(e){}
+ const list=[...(cur&&cur.doc&&cur.doc.objs.length?[{title:"Continue: "+cur.doc.title,doc:cur.doc,UP:cur.UP}]:[]),...projs()];
+ $("d2t").style.display=list.length?"":"none";list.forEach(p=>{const b=el("button","tc");Object.assign(UP,p.UP||{});b.append(miniEl(p.doc.objs,p.doc.bg),el("small","",esc(p.title)));b.onclick=()=>loadDoc(p.doc,p.UP);g2.append(b)})}
+function openModal(i){mI=i;const d=CV_DESIGNS[i];history.pushState&&0;$("mbig").replaceChildren(miniEl(getObjs(i),d.bg));$("mn").textContent=dn(d);$("ms").textContent=`${T_(CATS[d.layout][0].toUpperCase()+CATS[d.layout].slice(1))} • ${LANG==="ur"?d.subUr:d.subEn} • ${T_("By Computer Center")}`;
+ const h=$("msim");h.innerHTML="";simOf(i).forEach(j=>{const b=el("button","tc");b.append(miniEl(getObjs(j),CV_DESIGNS[j].bg),el("small","",dn(CV_DESIGNS[j])));b.onclick=()=>{openModal(j);$("mod").firstChild.scrollTop=0};h.append(b)});$("mod").classList.add("on")}
+$("mx").onclick=()=>$("mod").classList.remove("on");$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").classList.remove("on")};
+$("mgo").onclick=()=>{$("mod").classList.remove("on");openTpl(mI)};$("mfav").onclick=e=>{const b=e.currentTarget;b.classList.toggle("on");b.textContent=b.classList.contains("on")?"★":"☆"};
+$("hc").onclick=e=>{const c=e.target.closest("[data-c]");if(c){hCat=c.dataset.c;renderHome()}};$("hq").oninput=renderHome;
+$("hNew").onclick=$("hNew2").onclick=()=>{newBlank()};$("hBack").onclick=()=>goPage("../home");
+$("hBackTop").onclick=()=>goPage("../home");
+$("mbk").onclick=()=>$("mod").classList.remove("on");
+$("eBack").onclick=()=>{endEdit();go("home")};
+document.querySelector("#vHome .sb").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;document.querySelectorAll("#vHome .sb [data-h]").forEach(x=>x.classList.toggle("on",x===b));b.dataset.h==="top"?$("hm").scrollTo({top:0,behavior:"smooth"}):$(b.dataset.h).scrollIntoView({behavior:"smooth",block:"start"})});
+let ft;document.fonts&&document.fonts.addEventListener("loadingdone",()=>{clearTimeout(ft);ft=setTimeout(()=>{for(const k in CACHE)delete CACHE[k];if(document.body.dataset.v==="home")renderHome();else{fixH();updateSel()}},150)});
+
+/* ---- link with home.html: shared theme + language (localStorage "pal" / "lang") ---- */
+const HPAL=[
+  {
+    bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.95)",
+    stage:"#0b1118",input:"#182433",btn:"#1a2636",
+    node1:"#18293b",node2:"#111e2c",nodeOn1:"#1e3a24",nodeOn2:"#142818",
+    text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",
+    gold:"#a3e635",lime:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",
+    line:"rgba(255,255,255,.15)",sbTrack:"#0b1118",sbThumb:"#65a30d",sw:"#111923",mode:"dark"
+  },
+  {
+    bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",
+    stage:"#e2e8f0",input:"#f1f5f9",btn:"#e2e8f0",
+    node1:"#ffffff",node2:"#e2e8f0",nodeOn1:"#dcfce7",nodeOn2:"#bbf7d0",
+    text:"#0f172a",heading:"#020617",muted:"#475569",
+    gold:"#15803d",lime:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",
+    line:"rgba(15,23,42,.18)",sbTrack:"#cbd5e1",sbThumb:"#334155",sw:"#ffffff",mode:"light"
+  },
+  {
+    bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.95)",
+    stage:"#091933",input:"#173564",btn:"#1b3d73",
+    node1:"#15315c",node2:"#0e2445",nodeOn1:"#0c4a6e",nodeOn2:"#083344",
+    text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",
+    gold:"#38bdf8",lime:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",
+    line:"rgba(147,197,253,.22)",sbTrack:"#071326",sbThumb:"#38bdf8",sw:"#1d4ed8",mode:"dark"
+  },
+  {
+    bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",
+    stage:"#e6dec8",input:"#f3ece0",btn:"#e8dfd1",
+    node1:"#fffdf9",node2:"#efe5d4",nodeOn1:"#fef3c7",nodeOn2:"#fde68a",
+    text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",
+    gold:"#b45309",lime:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",
+    line:"rgba(120,53,15,.22)",sbTrack:"#dcd0be",sbThumb:"#78350f",sw:"#f59e0b",mode:"light"
+  }
+];
+const THN=[{ur:"ڈارک گرین",en:"Dark Green"},{ur:"سفید لائٹ",en:"White Light"},{ur:"رائل بلیو",en:"Royal Blue"},{ur:"کریم گولڈ",en:"Cream Gold"}];
+const UR={"Templates": "ٹیمپلیٹس", "Elements": "عناصر", "Text": "متن", "Brand": "برانڈ", "Uploads": "اپ لوڈز", "Projects": "پروجیکٹس", "Home": "ہوم", "Index": "فہرست", "Back": "واپس", "Design": "ڈیزائن", "Search CV templates": "سی وی ٹیمپلیٹس تلاش کریں", "＋ Blank": "＋ خالی", "All": "سب", "Modern": "ماڈرن", "Professional": "پروفیشنل", "Creative": "کریٹو", "Minimal": "مینیمل", "Dark": "ڈارک", "CV Templates": "سی وی ٹیمپلیٹس", "Designs": "ڈیزائنز", "Customize this template": "یہ ٹیمپلیٹ ایڈٹ کریں", "More like this": "اس جیسے مزید", "Resume (A4, Portrait) • 21 × 29.7 cm": "سی وی (A4، عمودی) • 21 × 29.7 سینٹی میٹر", "By Computer Center": "کمپیوٹر سینٹر کی طرف سے", "Create blank CV": "خالی سی وی بنائیں", "File": "فائل", "✎ Editing ▾": "✎ ایڈیٹنگ ▾", "☁ Saved": "☁ محفوظ", "☁ Saving…": "☁ محفوظ ہو رہا ہے…", "⚠ Not saved": "⚠ محفوظ نہیں ہوا", "Download": "ڈاؤنلوڈ", "Page color": "پیج کا رنگ", "Edit": "ایڈٹ", "Font": "فونٹ", "Font size": "فونٹ سائز", "Color": "رنگ", "Text styles": "ٹیکسٹ اسٹائل", "Align": "الائن", "Spacing": "اسپیسنگ", "Highlight": "ہائی لائٹ", "Layers": "لیئرز", "Position": "پوزیشن", "Nudge": "ہلکی حرکت", "Border": "بارڈر", "Corners": "کونے", "Transparency": "شفافیت", "Replace": "تبدیل کریں", "Flip": "پلٹیں", "Rows & columns": "رو اور کالم", "Table style": "ٹیبل اسٹائل", "Cell color": "خانے کا رنگ", "Colors": "رنگ", "↑Row": "↑رو", "↓Row": "↓رو", "←Col": "←کالم", "→Col": "→کالم", "✕Row": "✕رو", "✕Col": "✕کالم", "Header": "ہیڈر", "Footer": "فوٹر", "CV templates": "سی وی ٹیمپلیٹس", "Basic shapes": "بنیادی شکلیں", "Lines": "لکیریں", "Thin line": "پتلی لکیر", "Thick line": "موٹی لکیر", "Photo frames": "فوٹو فریم", "Circle": "گول", "Rounded": "گول کونے", "Square": "چوکور", "Table": "ٹیبل", "Rows": "رو", "Columns": "کالم", "Header row": "ہیڈر رو", "Footer row": "فوٹر رو", "＋ Add table": "＋ ٹیبل شامل کریں", "Add text": "متن شامل کریں", "Add a heading": "عنوان لکھیں", "Add a subheading": "ذیلی عنوان لکھیں", "Add a little bit of body text": "تھوڑا سا متن لکھیں", "Font combinations": "فونٹ کے انداز", "Color palettes": "رنگوں کے سیٹ", "⇪ Upload image": "⇪ تصویر اپ لوڈ کریں", "Your uploads": "آپ کی اپ لوڈز", "💾 Save current CV": "💾 موجودہ سی وی محفوظ کریں", "Saved CVs": "محفوظ شدہ سی وی", "Open": "کھولیں", "Custom color": "اپنی مرضی کا رنگ", "Letter": "حروف", "Line": "لائن", "Size": "سائز", "Width": "چوڑائی", "Height": "اونچائی", "Radius": "گولائی", "Opacity": "دھندلاپن", "Rotate": "گھمائیں", "Forward": "آگے", "Backward": "پیچھے", "To front": "سب سے آگے", "To back": "سب سے پیچھے", "⇤ Left": "⇤ بائیں", "↔ Center": "↔ درمیان", "⇥ Right": "⇥ دائیں", "⤒ Top": "⤒ اوپر", "↕ Middle": "↕ بیچ", "⤓ Bottom": "⤓ نیچے", "left": "بائیں", "center": "درمیان", "right": "دائیں", "justify": "برابر", "• List": "• فہرست", "Copy": "کاپی", "Paste": "پیسٹ", "Copied": "کاپی ہو گیا", "Lock": "لاک", "Duplicate": "ڈپلیکیٹ", "Delete": "ڈیلیٹ", "More": "مزید", "Undo": "واپس", "Redo": "دوبارہ", "Fit page": "پیج فٹ کریں", "Add page": "پیج شامل کریں", "Menu": "مینیو", "Close": "بند کریں", "Theme": "تھیم", "Language": "زبان", "📄 Download as PDF": "📄 PDF ڈاؤنلوڈ کریں", "💾 Save to Projects": "💾 پروجیکٹس میں محفوظ کریں", "＋ New blank CV": "＋ نئی خالی سی وی", "▦ Browse templates": "▦ ٹیمپلیٹس دیکھیں", "← File index": "← فائل انڈیکس", "↶ Undo": "↶ واپس", "↷ Redo": "↷ دوبارہ", "📄 PDF (print / save)": "📄 PDF (پرنٹ / سیو)", "🌐 Language": "🌐 زبان", "🎨 Theme": "🎨 تھیم", "↑ Row above": "↑ اوپر رو", "↓ Row below": "↓ نیچے رو", "← Column left": "← بائیں کالم", "→ Column right": "→ دائیں کالم", "✕ Delete row": "✕ رو ہٹائیں", "✕ Delete column": "✕ کالم ہٹائیں", "＋ Add row at end": "＋ آخر میں رو", "＋ Add column at end": "＋ آخر میں کالم", "Add row": "رو شامل کریں", "Add column": "کالم شامل کریں", "Cell padding": "خانے کا فاصلہ", "Cell": "خانہ", "Row": "رو", "Column": "کالم", "More table options": "ٹیبل کے مزید آپشن", "Tap a cell (double-click) to choose where rows/columns are added": "رو/کالم جہاں جوڑنے ہوں وہاں کے خانے پر ڈبل کلک کریں", "Double-click a cell first; otherwise the first cell is used": "پہلے کسی خانے پر ڈبل کلک کریں، ورنہ پہلا خانہ استعمال ہوگا", "A table needs at least one row and column": "ٹیبل میں کم از کم ایک رو اور ایک کالم ضروری ہے", "Table added — drag it anywhere. Use the ＋ on its edges to add rows/columns": "ٹیبل شامل ہو گیا — اسے کہیں بھی کھینچیں۔ کناروں کے ＋ سے رو/کالم بڑھائیں", "Saved to Projects": "پروجیکٹس میں محفوظ ہو گیا", "Storage full — remove some projects": "اسٹوریج بھر گیا — کچھ پروجیکٹس ہٹائیں", "A CV is a single A4 page": "سی وی ایک ہی A4 صفحہ ہے", "Replace the current design with this template?": "موجودہ ڈیزائن کو اس ٹیمپلیٹ سے بدلنا ہے؟", "Untitled CV": "بغیر نام سی وی", "Tools": "ٹولز"};
+function trStr(s){const k=s.trim();if(!k)return s;if(UR[k])return s.replace(k,UR[k]);let m;
+ if(m=k.match(/^(\d+) designs$/))return s.replace(k,m[1]+" ڈیزائن");
+ if(m=k.match(/^Active cell: row (\d+), column (\d+)$/))return s.replace(k,`فعال خانہ: رو ${m[1]}، کالم ${m[2]}`);
+ if(m=k.match(/^Continue: (.*)$/))return s.replace(k,"جاری رکھیں: "+m[1]);
+ if(m=k.match(/^Ctrl/))return s;return s}
+const T_=s=>LANG==="ur"?trStr(s):s;
+const SKIP=".o,.mpg,#printRoot,script,style";
+function trNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;if(n._en===undefined)n._en=n.nodeValue;else if(n.nodeValue!==n._tr&&n.nodeValue!==n._en)n._en=n.nodeValue;const v=LANG==="ur"?trStr(n._en):n._en;if(n.nodeValue!==v){n._tr=v;n.nodeValue=v}}
+function trAttrs(e){["title","placeholder"].forEach(a=>{if(!e.hasAttribute(a))return;const k="_en_"+a,c=e.getAttribute(a);if(e[k]===undefined||(c!==e["_tr_"+a]&&c!==e[k]))e[k]=c;const v=LANG==="ur"?trStr(e[k]):e[k];if(c!==v){e["_tr_"+a]=v;e.setAttribute(a,v)}})}
+function sweep(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);root.querySelectorAll("[title],[placeholder]").forEach(trAttrs)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>{if(n.nodeType===3)trNode(n);else if(n.nodeType===1){sweep(n);if(n.hasAttribute("title")||n.hasAttribute("placeholder"))trAttrs(n)}});else if(m.type==="characterData")trNode(m.target);else if(m.type==="attributes")trAttrs(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["title","placeholder"]});
+function applyPal(){const p=HPAL[PALI],r=document.documentElement.style,m={bg1:p.bg1,bg2:p.bg2,card:p.card,card2:p.card2,"topbar-bg":p.topbar,"stage-bg":p.stage,"input-bg":p.input,"btn-bg":p.btn,text:p.text,heading:p.heading,muted:p.muted,gold:p.gold,lime:p.lime,ok:p.lime,"accent-soft":p.accentSoft,"accent-text":p.accentText,"gold-btn-text":p.goldBtnText,line:p.line,"sb-track":p.sbTrack,"sb-thumb":p.sbThumb};
+ for(const k in m)r.setProperty("--"+k,m[k]);document.documentElement.classList.toggle("light",p.mode==="light")}
+function setPal(i){PALI=i;try{localStorage.setItem("pal",i)}catch(e){}applyPal()}
+function applyLangUI(){const r=document.documentElement;r.lang=LANG;r.dir="ltr";r.setAttribute("data-dir",LANG==="ur"?"rtl":"ltr");$("hLang").textContent=$("eLang").textContent=LANG==="ur"?"English":"اردو";
+ sweep(document.body);renderHome();if($("mod").classList.contains("on"))openModal(mI);if(curTab&&$("fly").classList.contains("on"))$("fin").replaceChildren(tabs[curTab]());buildTB();sweep(document.body)}
+function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}applyLangUI()}
+const toggleLang=()=>setLang(LANG==="ur"?"en":"ur");
+function themeMenu(a){const w=el("div","pn");HPAL.forEach((p,i)=>{const b=el("button","bt"+(i===PALI?" on":""),`<i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${p.sw};border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px"></i>${THN[i][LANG]}`);b.style.textAlign="start";b.onclick=()=>{setPal(i);closePop()};w.append(b)});openPanel(a,"Theme",w,1)}
+$("hLang").onclick=$("eLang").onclick=toggleLang;$("hTheme").onclick=e=>themeMenu(e.currentTarget);$("eTheme").onclick=e=>themeMenu(e.currentTarget);
+function syncHome(){let l="ur",p=0;try{l=localStorage.getItem("lang")||"ur";p=+localStorage.getItem("pal")||0}catch(e){}if(p<0||p>=HPAL.length)p=0;if(p!==PALI){PALI=p;applyPal()}if(l!==LANG){LANG=l;applyLangUI()}}
+addEventListener("storage",e=>{if(e.key==="pal"||e.key==="lang")syncHome()});addEventListener("pageshow",syncHome);addEventListener("focus",syncHome);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncHome()});
+applyPal();
+applyLangUI();
+
+</script></body></html>

@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" data-dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Center — سرٹیفیکیٹ ڈیزائن (doc1.html)</title>
+<meta name="theme-color" content="#070b10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23a3e635%22%20stroke-width%3D%227%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2274%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%2338bdf8%22%2F%3E%3C%2Fsvg%3E" id="favIcon">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#070b10;--bg2:#101822;--card:#111923;--card2:#172230;
+  --topbar-bg:rgba(11,16,24,.97);--stage-bg:#0b1118;--input-bg:#182433;--btn-bg:#1a2636;
+  --node-on1:#1e3a24;--gold:#a3e635;--lime:#a3e635;--accent-soft:rgba(163,230,53,.18);
+  --accent-text:#d9f99d;--gold-btn-text:#071202;--line:rgba(255,255,255,.15);
+  --text:#f1f5f9;--heading:#ffffff;--muted:#94a3b8;--sb-track:#0b1118;--sb-thumb:#65a30d;
+  --rail-w:78px;--panel-w:344px;--pink:#f43f5e;
+}
+html[data-dir=rtl]{--d:rtl;--ta:right}
+html[data-dir=ltr]{--d:ltr;--ta:left}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--sb-thumb) transparent;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb-thumb);border-radius:6px}
+html,body{direction:ltr;height:100dvh;max-height:100dvh;overflow:hidden}
+body{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif;color:var(--text);
+  background:var(--bg1);display:flex;flex-direction:column;line-height:1.4;
+}
+html[lang=ur] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{opacity:.4;cursor:default}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+
+/* ---------- shared bits ---------- */
+.btn{
+  background:var(--btn-bg);color:var(--text);border:1px solid var(--line);
+  padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.16s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--gold);color:var(--heading)}
+.btn.gold,.btn.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold);font-weight:700}
+.btn.big{padding:10px 18px;font-size:14px;border-radius:11px}
+.btn.wide{width:100%}
+.btn.danger{border-color:rgba(248,113,113,.45);color:#fca5a5}
+.btn.danger:hover{background:#ef4444;border-color:#ef4444;color:#fff}
+.ibtn{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--text);transition:.15s;flex:none}
+.ibtn:hover{background:var(--btn-bg);color:var(--heading)}
+.ibtn svg.i{width:20px;height:20px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--accent-soft);border:1px solid var(--gold);color:var(--accent-text);font-weight:700;font-size:11px}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;flex:none}
+.logo{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--gold);overflow:hidden}
+.logo img{width:78%;height:78%;object-fit:contain}
+.brand-name{font-size:14px;font-weight:700;color:var(--heading)}
+.back-btn{
+  direction:var(--d);padding:6px 12px;border-radius:9px;border:1.5px solid var(--gold);
+  background:var(--accent-soft);color:var(--accent-text);font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;flex:none;
+}
+.back-btn:hover{background:var(--gold);color:var(--gold-btn-text)}
+.topbar{
+  direction:ltr;flex:none;display:flex;align-items:center;gap:10px;height:58px;padding:0 14px;
+  border-bottom:1px solid var(--line);background:var(--topbar-bg);backdrop-filter:blur(14px);z-index:40;position:relative;
+}
+.tb-sp{flex:1}
+.tb-sep{width:1px;height:24px;background:var(--line);flex:none}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--heading);border:1.5px solid var(--gold);padding:8px 16px;border-radius:10px;z-index:300;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:13px;font-weight:600;max-width:90vw;text-align:center}
+#printRoot{display:none}
+.sheet{width:297mm;height:210mm;position:relative;overflow:hidden;background:#fff}
+.sheet.port{width:210mm;height:297mm}
+.sheet img{width:100%;height:100%;display:block}
+
+/* ---------- form controls (reused by old ids) ---------- */
+.card{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px}
+.edd{padding:0;overflow:hidden}
+.edd>summary{
+  cursor:pointer;padding:10px 12px;font-weight:700;color:var(--heading);list-style:none;
+  font-size:13px;display:flex;align-items:center;justify-content:space-between;direction:var(--d);
+}
+.edd[open]>summary{border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.edd>summary::-webkit-details-marker{display:none}
+.edd>summary::after{content:"▾";opacity:.75;font-size:11px}
+.edd[open]>summary::after{content:"▴"}
+.edd>.cbody{padding:10px 12px;display:flex;flex-direction:column;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fld{direction:var(--d);text-align:var(--ta)}
+.fld label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.fld input[type=text],.fld input[type=number],.fld select,.fld textarea,.in{
+  width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:13px;outline:none;
+}
+.fld textarea{resize:vertical;min-height:54px;line-height:1.4}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--accent-soft)}
+.fld input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold);height:20px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;direction:var(--d);text-align:var(--ta)}
+.chk input{accent-color:var(--gold);width:16px;height:16px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sub-h{font-size:12px;font-weight:700;color:var(--accent-text);direction:var(--d);text-align:var(--ta);margin-top:2px}
+.hint{font-size:11.5px;color:var(--muted);direction:var(--d);text-align:var(--ta);line-height:1.5}
+.tbl-cells-wrap{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--stage-bg);display:flex;flex-direction:column;gap:4px}
+.tbl-row-ed{display:grid;gap:4px}
+.tbl-row-ed input{width:100%;padding:5px 6px;border-radius:5px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:12px;min-width:0}
+.tbl-row-ed input.hdr-in{background:var(--node-on1);border-color:var(--gold);font-weight:700;color:var(--heading)}
+.recs{display:grid;grid-template-columns:1fr;gap:8px}
+.rec{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rec b{font-size:12.5px;color:var(--heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upl{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  border:2px dashed var(--gold);background:var(--accent-soft);border-radius:14px;padding:22px 12px;cursor:pointer;
+  color:var(--accent-text);font-weight:700;font-size:13px;transition:.15s;
+}
+.upl:hover{background:var(--gold);color:var(--gold-btn-text)}
+.upl svg.i{width:28px;height:28px}
+
+/* ---------- 1. GALLERY ---------- */
+.g-top .g-search{
+  flex:1;max-width:560px;display:flex;align-items:center;gap:8px;background:var(--input-bg);
+  border:1.5px solid var(--line);border-radius:999px;padding:0 14px;height:40px;margin:0 auto;
+}
+.g-top .g-search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px var(--accent-soft)}
+.g-search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px;color:var(--text);direction:auto}
+.g-search svg.i{color:var(--gold)}
+.clr{font-size:12px;color:var(--muted);padding:2px 6px;border-radius:6px}
+.clr:hover{color:var(--text)}
+.g-scroll{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+.g-wrap{max-width:1500px;margin:0 auto;padding:18px 22px 40px}
+.g-hero{
+  border-radius:20px;padding:28px 30px;margin-bottom:18px;direction:var(--d);text-align:var(--ta);
+  background:linear-gradient(120deg,var(--accent-soft),transparent 70%),var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.g-hero h1{font-size:clamp(20px,3.2vw,32px);color:var(--heading);line-height:1.3;font-weight:800}
+.g-hero p{margin-top:6px;color:var(--muted);font-size:14px;max-width:640px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--text);font-size:13px;font-weight:600;transition:.15s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold);font-weight:700}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 12px;direction:var(--d)}
+.sec-h h2{font-size:17px;color:var(--heading);font-weight:800}
+.sec-h small{color:var(--muted);font-size:12.5px}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.tcard{display:flex;flex-direction:column;gap:8px;text-align:var(--ta);direction:var(--d);position:relative;border-radius:14px;transition:transform .18s}
+.tcard:hover{transform:translateY(-4px)}
+.tthumb{
+  position:relative;display:block;aspect-ratio:1400/990;width:100%;border-radius:12px;overflow:hidden;
+  background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite;
+  border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.28);transition:box-shadow .18s,border-color .18s;
+}
+.tthumb img{width:100%;height:100%;display:block;object-fit:cover;animation:none;background:#fff}
+.tcard:hover .tthumb{box-shadow:0 14px 30px rgba(0,0,0,.45);border-color:var(--gold)}
+@keyframes shim{to{background-position:-200% 0}}
+.tnum{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font:700 10.5px Poppins,sans-serif;padding:2px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.tover{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;display:flex;justify-content:center;opacity:0;transition:.18s;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));
+}
+.tover span{background:var(--gold);color:var(--gold-btn-text);font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px}
+.tcard:hover .tover,.tcard:focus-visible .tover{opacity:1}
+.tname{font-size:13px;font-weight:700;color:var(--heading);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsub{font-size:11.5px;color:var(--muted);margin-top:-6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcard .tdel{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;z-index:3}
+.tcard .tdel:hover{background:#ef4444}
+.empty{padding:50px 10px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- 2. DETAIL ---------- */
+.d-scroll{flex:1;min-height:0;overflow-y:auto}
+.d-wrap{max-width:1180px;margin:0 auto;padding:22px 22px 60px}
+.d-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:34px;align-items:start}
+.d-preview{
+  display:flex;justify-content:center;align-items:flex-start;background:var(--stage-bg);border:1px solid var(--line);
+  border-radius:18px;padding:26px;
+}
+.d-preview img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;box-shadow:0 18px 44px rgba(0,0,0,.55);border-radius:4px;background:#fff}
+.d-info{direction:var(--d);text-align:var(--ta);display:flex;flex-direction:column;gap:14px;position:sticky;top:0}
+.d-info h1{font-size:clamp(20px,2.4vw,28px);color:var(--heading);font-weight:800;line-height:1.3}
+.d-info p{color:var(--muted);font-size:14px}
+.d-sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-sw i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:block}
+.d-tags{display:flex;flex-wrap:wrap;gap:6px}
+.d-meta{font-size:12.5px;color:var(--muted)}
+.d-actions{display:flex;gap:10px;flex-wrap:wrap}
+.d-more{margin-top:34px}
+
+/* ---------- 3. EDITOR ---------- */
+.e-body{flex:1;min-height:0;display:flex;position:relative}
+.title-in{
+  min-width:0;width:200px;padding:7px 10px;border-radius:8px;border:1.5px solid transparent;background:transparent;
+  font-size:14px;font-weight:700;color:var(--heading);outline:none;text-overflow:ellipsis;
+}
+.title-in:hover{border-color:var(--line)}
+.title-in:focus{border-color:var(--gold);background:var(--input-bg)}
+.dl-wrap{position:relative;flex:none}
+.dl-menu{
+  position:absolute;top:48px;right:0;width:270px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 20px 44px rgba(0,0,0,.5);padding:10px;display:none;flex-direction:column;gap:8px;z-index:90;direction:var(--d);
+}
+.dl-menu.open{display:flex}
+.dl-menu h4{font-size:13px;color:var(--heading);padding:2px 4px}
+.dl-menu .btn{justify-content:flex-start;padding:10px 12px}
+
+.rail{
+  width:var(--rail-w);flex:none;display:flex;flex-direction:column;gap:4px;padding:10px 7px;
+  background:var(--topbar-bg);border-right:1px solid var(--line);overflow-y:auto;z-index:20;
+}
+.rb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 2px;border-radius:12px;
+  color:var(--muted);font-size:11px;font-weight:700;transition:.15s;line-height:1.15;text-align:center;
+}
+.rb svg.i{width:23px;height:23px}
+.rb:hover{color:var(--heading);background:var(--btn-bg)}
+.rb.on{color:var(--gold-btn-text);background:var(--gold)}
+.side-panel{
+  width:var(--panel-w);flex:none;display:flex;flex-direction:column;background:var(--card);
+  border-right:1px solid var(--line);min-height:0;z-index:15;
+}
+.side-panel.closed{display:none}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;direction:var(--d);flex:none}
+.ph b{font-size:15px;color:var(--heading);font-weight:800}
+.pbody{flex:1;min-height:0;overflow-y:auto;padding:6px 14px 18px}
+.pane{display:none;flex-direction:column;gap:13px}
+.pane.on{display:flex}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line)}
+.seg button{flex:1;padding:7px 8px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.15s}
+.seg button.on{background:var(--gold);color:var(--gold-btn-text)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pcard{display:flex;flex-direction:column;gap:5px;text-align:var(--ta);direction:var(--d);border-radius:10px;padding:4px;border:2px solid transparent;transition:.15s}
+.pcard:hover{border-color:var(--line)}
+.pcard.on{border-color:var(--gold);background:var(--accent-soft)}
+.pthumb{display:block;aspect-ratio:1400/990;width:100%;border-radius:6px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
+.pthumb img{width:100%;height:100%;display:block;object-fit:cover;background:#fff}
+.pname{font-size:11.5px;font-weight:700;color:var(--heading);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pal{height:44px;border-radius:10px;border:2px solid var(--line);overflow:hidden;display:flex;transition:.15s;padding:0}
+.pal:hover{border-color:var(--gold);transform:scale(1.04)}
+.pal i{flex:1;display:block}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.frame{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-size:12px;font-weight:700;transition:.15s}
+.frame:hover,.frame.on{border-color:var(--gold);background:var(--accent-soft);color:var(--accent-text)}
+.frame b{display:block;width:34px;height:34px;background:var(--gold)}
+.big-add{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:12px;background:var(--card2);border:1.5px solid var(--line);color:var(--heading);font-weight:800;transition:.15s;direction:var(--d)}
+.big-add:hover{border-color:var(--gold);background:var(--accent-soft)}
+.big-add.h1{font-size:25px}.big-add.h2{font-size:18px}.big-add.h3{font-size:14px;font-weight:600}
+
+.e-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.ctxbar{
+  flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px;min-height:50px;background:var(--card);
+  border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;direction:ltr;
+}
+.cx-hint{font-size:12.5px;color:var(--muted);direction:var(--d);display:flex;align-items:center;gap:8px}
+.cx-grp{display:none;align-items:center;gap:7px}
+.cx-grp.show{display:flex}
+.cx-lbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+.cx-type{font-size:12px;font-weight:800;color:var(--accent-text);padding:3px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--gold);flex:none}
+.cx-btn{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--btn-bg);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--text);transition:.15s}
+.cx-btn:hover{border-color:var(--gold)}
+.cx-btn.gold{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold)}
+.cx-btn.danger{color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.cx-btn.danger:hover{background:#ef4444;color:#fff;border-color:#ef4444}
+.cx-btn.on{background:var(--accent-soft);border-color:var(--gold);color:var(--accent-text)}
+.cx-in{width:230px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:13px;outline:none}
+.cx-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--accent-soft)}
+.cx-num{min-width:26px;text-align:center;font-weight:700;font-size:13px}
+.pop{
+  position:absolute;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 20px 44px rgba(0,0,0,.5);padding:14px;width:min(350px,94vw);display:none;flex-direction:column;gap:10px;direction:var(--d);
+}
+.pop.open{display:flex}
+#adjPop{top:56px;right:14px}
+.pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pop-h b{font-size:13.5px;color:var(--heading)}
+.nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nudge .btn{padding:8px 0}
+
+.stage-wrap{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.ed-stage{
+  position:relative;flex:1;min-height:0;display:flex;padding:26px;overflow:auto;background:var(--stage-bg);
+  overscroll-behavior:contain;
+}
+.ed-stage canvas{
+  flex:none;margin:auto;background:#fff;touch-action:none;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.55);
+  display:block;cursor:default;max-width:none!important;max-height:none!important;
+}
+.zoombar{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;height:44px;
+  background:var(--card);border-top:1px solid var(--line);direction:ltr;
+}
+.zb-l,.zb-r{display:flex;align-items:center;gap:8px}
+.zb-l{font-size:12px;color:var(--muted);font-weight:600}
+#zoomRange{width:150px}
+.zoom-pct{min-width:46px;text-align:center;font-size:12.5px;font-weight:700;color:var(--heading)}
+.zbtn{padding:5px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--text);transition:.15s}
+.zbtn:hover{border-color:var(--gold)}
+.zbtn.on{background:var(--gold);color:var(--gold-btn-text);border-color:var(--gold)}
+
+/* ---------- RESPONSIVE: tablet ---------- */
+@media (max-width:1100px){
+  :root{--panel-w:300px;--rail-w:70px}
+  .title-in{width:140px}
+  .g-wrap{padding:14px 14px 40px}
+}
+
+/* ---------- RESPONSIVE: mobile (editor like Canva app) ---------- */
+@media (max-width:820px){
+  .topbar{height:54px;padding:0 8px;gap:4px}
+  .brand-name,.back-btn .bt,.d-hide,.dsn-tag{display:none}
+  .back-btn{padding:8px 10px}
+  .g-top .g-search{height:38px;padding:0 12px}
+  .g-top .btn .bt{display:none}
+  .g-wrap{padding:12px 12px 90px}
+  .g-hero{padding:18px 16px;border-radius:16px}
+  .g-hero .btn{width:100%}
+  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tover{display:none}
+  .d-wrap{padding:12px 12px 100px}
+  .d-main{grid-template-columns:minmax(0,1fr);gap:16px}
+  .d-preview{padding:14px}
+  .d-preview img{max-height:60vh}
+  .d-info{position:static}
+  .d-actions{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--topbar-bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+  .d-actions .btn{flex:1}
+  .title-in{width:auto;flex:1;font-size:13px;padding:6px 6px}
+  .tb-hide{display:none!important}
+  .ibtn{width:36px;height:36px}
+
+  .e-body{flex-direction:column}
+  .e-main{display:contents}
+  .stage-wrap{order:1;flex:1;min-height:0}
+  .ed-stage{padding:10px}
+  .side-panel{order:2;width:100%;height:min(46dvh,400px);flex:none;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+  .side-panel::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--line);margin:8px auto 0;flex:none}
+  .ph{padding:6px 14px 4px}
+  .rail{
+    order:4;width:100%;height:auto;flex-direction:row;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden;
+    border-right:0;border-top:1px solid var(--line);
+  }
+  .rb{flex:1 0 64px;padding:7px 2px;font-size:10.5px}
+  .rb svg.i{width:22px;height:22px}
+  .ctxbar{order:5;display:none;border-bottom:0;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));min-height:60px}
+  .cx-hint{display:none}
+  .cx-in{width:200px}
+  .zoombar{position:absolute;right:10px;bottom:10px;height:auto;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--topbar-bg);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .zb-l,#zoomRange,.zb-r .zbtn.wd{display:none}
+  .pop{position:fixed}
+  #adjPop{left:8px;right:8px;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));width:auto}
+  .dl-menu{position:fixed;top:56px;right:8px;width:min(300px,94vw)}
+  .toast{bottom:150px}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media print{
+  
+  html,body{background:#fff!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important}
+}
+
+/* ---------- certificate additions ---------- */
+.g-search.mini{display:flex;align-items:center;gap:8px;background:var(--input-bg);border:1.5px solid var(--line);border-radius:999px;padding:0 12px;height:38px}
+.g-search.mini input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13px;color:var(--text)}
+.g-search.mini svg.i{color:var(--gold)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.pgrid.b3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pgrid .pthumb{aspect-ratio:1400/990}
+.tbl-cell-grid{display:grid;gap:4px;max-height:220px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--stage-bg)}
+.tbl-cell-grid input{width:100%;min-width:0;padding:5px 6px;border-radius:5px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:12px}
+.tbl-cell-grid input.hdr-in{background:var(--node-on1);border-color:var(--gold);font-weight:700;color:var(--heading)}
+.cx-color{width:36px;height:34px;padding:2px;border:1px solid var(--line);border-radius:9px;background:none;cursor:pointer}
+.cx-type:empty{display:none}
+.combos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.combo{padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);text-align:center;line-height:1.3;transition:.15s;color:var(--heading)}
+.combo:hover{border-color:var(--gold);background:var(--accent-soft)}
+.combo b{display:block;font-size:17px}.combo small{display:block;font-size:11px;color:var(--muted)}
+.pgrid.b3 .pcard .pname{text-align:center}
+body:not([data-view=editor]) .toast{bottom:30px}
+@media (max-width:820px){
+  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.has-sel:not(.panel-open) .rail{display:none}
+  body.has-sel:not(.panel-open) .ctxbar{display:flex}
+  body.has-sel.panel-open .ctxbar{display:none}
+  body.has-sel.panel-open .rail{display:flex}
+}
+
+/* ===== کینوا جیسے اضافی ٹولز ===== */
+.tb-txt{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text);background:none;border:0;cursor:pointer}
+.tb-txt:hover{background:var(--btn-bg)}
+.tb-txt svg.i{width:16px;height:16px}
+.tb-edit{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 6px}
+.tb-edit svg.i{width:15px;height:15px}
+.tb-cloud{display:inline-flex;color:var(--gold)}
+.tb-cloud svg.i{width:19px;height:19px}
+#fileMenu{top:48px;left:0;width:210px}
+#fileMenu.open{display:flex}
+#fxPop{top:56px;right:14px}
+.fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fx-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--btn-bg);color:var(--text);font-size:11px;cursor:pointer}
+.fx-b i{font-style:normal;font-size:22px;font-weight:800}
+.fx-b.on{border-color:var(--gold);background:var(--accent-soft)}
+.fx-el{display:flex;flex-direction:column;gap:10px}
+#fxPop.img .fx-el{display:none}
+.mini-bar{position:fixed;z-index:60;display:none;gap:2px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.mini-bar.show{display:flex}
+.mini-bar button{width:30px;height:30px;border:0;background:none;color:var(--text);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.mini-bar button:hover{background:var(--btn-bg);color:var(--gold)}
+.mini-bar svg.i{width:17px;height:17px}
+.zb-pg{margin-inline-start:10px;font-size:12px;color:var(--muted)}
+@media(max-width:820px){#fxPop{left:8px;right:8px;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));width:auto}.mini-bar{display:none!important}}
+
+.tb-ctrls{display:flex;flex-direction:column;gap:10px}
+.tb-ctrls.dim{opacity:.45;pointer-events:none}
+.tb-place{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.tb-place .btn{justify-content:center;padding:8px 0;font-size:16px}
+[data-tba].on{border-color:var(--gold);background:var(--accent-soft)}
+.cell-in{position:fixed;z-index:200;box-sizing:border-box;padding:2px 6px;border:2px solid var(--gold);border-radius:4px;background:#fff;color:#000;outline:none;text-align:center;font-family:Poppins,'Noto Naskh Arabic',sans-serif}
+
+</style>
+<style id="cc-uniform-buttons">
+/* ===== Computer Center: تمام فائلوں میں ایک جیسے بٹن (یہی بلاک ہر فائل میں موجود ہے) ===== */
+:root{--ccb-bg:#1a2636;--ccb-line:rgba(255,255,255,.15);--ccb-text:#f1f5f9;--ccb-acc:#a3e635;--ccb-acc-text:#071202;--ccb-soft:rgba(163,230,53,.18)}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):not(.logo),
+.back-btn,.bkb{
+  font-family:'Poppins','Noto Naskh Arabic',sans-serif!important;
+  min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;
+  background:var(--ccb-bg)!important;border:1px solid var(--ccb-line)!important;color:var(--ccb-text)!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+  box-shadow:none!important;transition:border-color .18s,filter .18s!important;cursor:pointer;
+  align-items:center;gap:6px;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr):not(#umenu button):hover,
+.back-btn:hover,.bkb:hover{border-color:var(--ccb-acc)!important}
+/* بنیادی (Save / Download / New) بٹن */
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on){
+  background:var(--ccb-acc)!important;color:var(--ccb-acc-text)!important;border-color:var(--ccb-acc)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(.gold,.go-work,.share,.pb,.newbtn,.nav-pill.on):hover{filter:brightness(1.08)}
+/* واپس (Back) بٹن */
+.back-btn,.bkb,#backBtn,#eBack,#hBackTop{
+  background:var(--ccb-soft)!important;border:1.5px solid var(--ccb-acc)!important;color:var(--ccb-text)!important;
+}
+:is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn) svg{width:16px;height:16px}
+@media (max-width:640px){
+  :is(.topbar,body>header,#hd,.srch,.g-top) :is(button,label.btn):not(.avatar):not(.clr),.back-btn,.bkb{min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+}
+</style>
+<script id="cc-uniform-theme">
+/* home.html میں چنی گئی تھیم کے مطابق بٹنوں کے رنگ (localStorage "pal") */
+(function(){
+  var P=[["#1a2636","rgba(255,255,255,.15)","#f1f5f9","#a3e635","#071202","rgba(163,230,53,.18)"],
+         ["#e2e8f0","rgba(15,23,42,.18)","#0f172a","#15803d","#ffffff","#dcfce7"],
+         ["#1b3d73","rgba(147,197,253,.22)","#e0f2fe","#38bdf8","#041326","rgba(56,189,248,.22)"],
+         ["#e8dfd1","rgba(120,53,15,.22)","#291811","#b45309","#ffffff","#fef3c7"]];
+  var K=["--ccb-bg","--ccb-line","--ccb-text","--ccb-acc","--ccb-acc-text","--ccb-soft"];
+  function apply(){var i=0;try{i=+localStorage.getItem("pal")||0}catch(e){}var p=P[i]||P[0];
+    for(var k=0;k<K.length;k++)document.documentElement.style.setProperty(K[k],p[k]);}
+  apply();window.addEventListener("storage",apply);document.addEventListener("click",function(){setTimeout(apply,0)},true);
+})();
+</script>
+
+<style id="m-fix">
+/* موبائل لے آؤٹ (صرف چھوٹی سکرین؛ کمپیوٹر پر کوئی فرق نہیں) */
+@media (max-width:640px){
+  .g-top{max-width:100%;min-width:0;gap:6px!important;padding-left:8px!important;padding-right:8px!important}
+  .g-top .g-search{flex:1 1 0!important;min-width:0!important;max-width:100%!important;width:auto!important}
+  .g-top>*{flex-shrink:0}
+  .g-top>.g-search{flex-shrink:1}
+  .g-top .btn{padding:5px 10px!important}
+  .srch{gap:6px!important;flex-wrap:wrap!important;min-width:0}
+  .srch input{min-width:0!important;flex:1 1 100%!important;order:-1;padding:0 14px!important}
+  .srch>button,.srch>label{flex:none}
+}
+</style>
+</head>
+<body>
+<!-- ===== 1. گیلری: سرٹیفیکیٹ ٹیمپلیٹس کی پوری فہرست ===== -->
+<section class="view" id="viewGallery">
+  <header class="topbar g-top">
+    <button class="back-btn" id="backHomeBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> <span class="bt" data-i18n="backHub">ہوم پیج</span></button>
+    <div class="brand" id="brandHome"><div class="logo"><span style="font-size:15px">🏆</span></div><span class="brand-name">Computer Center</span></div>
+    <div class="g-search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="gSearch" type="text" dir="auto" data-i18n-ph="gSearchPh" placeholder="" autocomplete="off">
+      <button class="clr hide" id="gSearchClr" type="button">✖</button>
+    </div>
+    <button class="btn gold" id="gContinueBtn" type="button" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span class="bt" data-i18n="gContinue">جاری رکھیں</span></button>
+  </header>
+  <div class="g-scroll" id="gScroll">
+    <div class="g-wrap">
+      <div class="g-hero">
+        <div>
+          <h1 data-i18n="gHeroTitle">آپ کون سا سرٹیفیکیٹ بنانا چاہتے ہیں؟</h1>
+          <p data-i18n="gHeroSub">کوئی بھی ٹیمپلیٹ چنیں، اس جیسے مزید ڈیزائن دیکھیں، پھر نام اور تفصیل لکھیں اور PDF ڈاؤن لوڈ کریں۔</p>
+        </div>
+        <button class="btn gold big" id="gBlankBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="gBlank">خالی سرٹیفیکیٹ بنائیں</span></button>
+      </div>
+      <div id="gMineWrap" class="hide">
+        <div class="sec-h"><h2 data-i18n="gMine">آپ کے محفوظ ڈیزائن</h2></div>
+        <div class="g-grid" id="gMine" style="margin-bottom:26px"></div>
+      </div>
+      <div class="chips" id="gChips"></div>
+      <div class="sec-h"><h2 data-i18n="gAll">سرٹیفیکیٹ ٹیمپلیٹس</h2><small id="gCount"></small></div>
+      <div class="g-grid" id="gGrid"></div>
+      <div class="empty hide" id="gEmpty" data-i18n="gNoRes">کوئی ٹیمپلیٹ نہیں ملا۔</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. تفصیل: منتخب ڈیزائن + اس جیسے مزید ڈیزائن ===== -->
+<section class="view hide" id="viewDetail">
+  <header class="topbar">
+    <button class="back-btn" id="dBackBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> <span class="bt" data-i18n="dBack">ٹیمپلیٹس</span></button>
+    <div class="tb-sp"></div>
+    <button class="btn gold" id="dEditTopBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span class="bt" data-i18n="dCustomize">یہ ٹیمپلیٹ ایڈٹ کریں</span></button>
+  </header>
+  <div class="d-scroll" id="dScroll">
+    <div class="d-wrap">
+      <div class="d-main">
+        <div class="d-preview"><img id="dImg" alt="Certificate preview"></div>
+        <div class="d-info">
+          <div><span class="tag" id="dNum">#1</span></div>
+          <h1 id="dTitle"></h1>
+          <p id="dSub"></p>
+          <div class="d-sw" id="dSw"></div>
+          <div class="d-tags" id="dTags"></div>
+          <div class="d-meta" data-i18n="dFormat">A4 • مفت • PDF اور PNG ڈاؤن لوڈ</div>
+          <div class="d-actions">
+            <button class="btn gold big" id="dEditBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span data-i18n="dCustomize">یہ ٹیمپلیٹ ایڈٹ کریں</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="d-more">
+        <div class="sec-h"><h2 data-i18n="dMore">اس جیسے مزید ڈیزائن</h2><small data-i18n="dMoreHint">کسی بھی ڈیزائن پر کلک کریں، ایڈیٹر کھل جائے گا</small></div>
+        <div class="g-grid" id="dMoreGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. ایڈیٹر ===== -->
+<section class="view hide" id="viewEditor">
+  <header class="topbar e-top">
+    <button class="back-btn" id="eBackBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> <span class="bt" data-i18n="dBack">ٹیمپلیٹس</span></button>
+    <div class="tb-sep tb-hide"></div>
+    <div class="dl-wrap tb-hide">
+      <button class="tb-txt" id="fileBtn" type="button" data-i18n="mFile">فائل</button>
+      <div class="dl-menu" id="fileMenu">
+        <button class="btn" id="fmSave" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg> <span data-i18n="save">محفوظ</span></button>
+        <button class="btn" id="fmPdf" type="button">📄 <span data-i18n="dlPdf">PDF ڈاؤنلوڈ</span></button>
+        <button class="btn" id="fmPng" type="button">🖼 <span data-i18n="dlPng">HD PNG</span></button>
+        <button class="btn" id="fmPrint" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> <span data-i18n="print">پرنٹ</span></button>
+        <button class="btn" id="fmBlank" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="gBlank">خالی سرٹیفیکیٹ</span></button>
+      </div>
+    </div>
+    <button class="tb-txt tb-hide" id="resizeBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg> <span data-i18n="mResize">سائز / رخ</span></button>
+    <span class="tb-edit tb-hide"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span data-i18n="mEditing">ایڈیٹنگ</span></span>
+    <span class="tb-cloud tb-hide" id="cloudTag" title=""><svg class="i" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span>
+    <input class="title-in" id="outName" type="text" value="certificate" dir="auto" autocomplete="off">
+    <span class="tag dsn-tag" id="dsnCountTag"></span>
+    <div class="tb-sp"></div>
+    <button class="ibtn" id="undoBtn" type="button" title="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="ibtn" id="redoBtn" type="button" title="Redo"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <div class="tb-sep tb-hide"></div>
+    <button class="ibtn tb-hide" id="topDelBtn" type="button" title="Delete"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    <button class="btn tb-hide" id="tbSaveBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg> <span data-i18n="save">محفوظ</span></button>
+    <button class="ibtn tb-hide" id="topPrintBtn" type="button" title="Print"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
+    <div class="dl-wrap">
+      <button class="btn gold" id="topPdfBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/></svg> <span data-i18n="dl">ڈاؤن لوڈ</span></button>
+      <div class="dl-menu" id="dlMenu">
+        <h4 data-i18n="dlTitle">فائل کی قسم چنیں</h4>
+        <button class="btn" id="dlPdfBtn" type="button">📄 <span data-i18n="dlPdf">PDF ڈاؤنلوڈ</span></button>
+        <button class="btn" id="dlPngBtn" type="button">🖼 <span data-i18n="dlPng">HD PNG</span></button>
+        <button class="btn" id="printBtn" type="button">🖨️ <span data-i18n="print">پرنٹ</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="e-body" id="eBody">
+    <nav class="rail" id="rail">
+      <button class="rb" data-tab="design" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><span data-i18n="tabDesign">ڈیزائن</span></button>
+      <button class="rb" data-tab="details" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span data-i18n="tabDetails">تحریر</span></button>
+      <button class="rb" data-tab="elements" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l4 7H8z"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17" cy="17.5" r="3.5"/></svg><span data-i18n="tabElements">عناصر</span></button>
+      <button class="rb" data-tab="text" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="tabText">ٹیکسٹ</span></button>
+      <button class="rb" data-tab="table" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg><span data-i18n="tabTable">ٹیبل</span></button>
+      <button class="rb" data-tab="brand" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21c-1.5 0-2-1.5-1-2.5s0-2.5-1.5-2.5"/></svg><span data-i18n="tabBrand">برانڈ</span></button>
+      <button class="rb" data-tab="uploads" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="tabUploads">اپلوڈ</span></button>
+      <button class="rb" data-tab="projects" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="tabProjects">محفوظ</span></button>
+    </nav>
+
+    <aside class="side-panel closed" id="sidePanel">
+      <div class="ph"><b id="panelTitle"></b><button class="ibtn" id="panelClose" type="button" style="width:32px;height:32px">✕</button></div>
+      <div class="pbody">
+
+        <div class="pane" data-pane="design">
+          <div class="seg" id="dsnSeg">
+            <button type="button" data-sub="templates" class="on" data-i18n="subTemplates">ٹیمپلیٹس</button>
+            <button type="button" data-sub="styles" data-i18n="subStyles">اسٹائل</button>
+          </div>
+          <div id="subTemplates" class="pane on" style="display:flex">
+            <div class="g-search mini">
+              <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="dSearch" type="text" dir="auto" data-i18n-ph="pSearch" placeholder="" autocomplete="off">
+            </div>
+            <div class="chips" id="pChips" style="padding-bottom:4px"></div>
+            <label class="chk"><input type="checkbox" id="keepTextChk"><span data-i18n="keepTxt">اپنا لکھا ہوا نام اور تصاویر برقرار رکھیں</span></label>
+            <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+              <button class="btn gold" id="prevVarBtn" type="button">◀</button>
+              <span class="tag" id="varBadge">1 / 10</span>
+              <button class="btn gold" id="nextVarBtn" type="button">▶</button>
+            </div>
+            <div class="pgrid" id="dsnGrid"></div>
+          </div>
+          <div id="subStyles" class="pane" style="display:none">
+            <div class="sub-h" data-i18n="pPalettes">رنگوں کے تیار سیٹ</div>
+            <div class="pal-grid" id="palGrid"></div>
+            <div class="sub-h" data-i18n="pBorders">بارڈر / فریم (10 اسٹائل)</div>
+            <div class="pgrid b3" id="borderGrid"></div>
+            <div class="sub-h" data-i18n="pSeals">مہر / بیج</div>
+            <div class="chips wrap" id="sealGrid"></div>
+            <div class="sub-h" data-i18n="pColors">رنگ</div>
+            <div class="grid3">
+              <div class="fld"><label data-i18n="cPrimary">بنیادی</label><input type="color" id="cPrimary" value="#0f2942"></div>
+              <div class="fld"><label data-i18n="cGold">سجاوٹ</label><input type="color" id="cAccent" value="#c59b27"></div>
+              <div class="fld"><label data-i18n="cPaper">کاغذ</label><input type="color" id="cBg" value="#fffdf7"></div>
+            </div>
+            <div class="sub-h" data-i18n="pPage">صفحے کا رخ (Resize)</div>
+            <button class="btn wide big" id="orientBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg> <span id="orientLbl">Landscape</span></button>
+            <select id="dBorder" class="hide">
+              <option value="royal">1</option><option value="modern">2</option><option value="islamic">3</option><option value="exec">4</option><option value="ribbon">5</option><option value="polygon">6</option><option value="wave">7</option><option value="vintage">8</option><option value="pillar">9</option><option value="minimal">10</option>
+            </select>
+            <select id="dSeal" class="hide">
+              <option value="star">star</option><option value="circle">circle</option><option value="shield">shield</option><option value="laurel">laurel</option><option value="hex">hex</option><option value="none">none</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="details">
+          <div class="hint" data-i18n="detHint">یہاں سے سرٹیفیکیٹ کی تحریر بدلیں، یا سیدھا سرٹیفیکیٹ پر کلک کر کے ایڈٹ کریں۔</div>
+          <div class="grid">
+            <div class="fld" style="grid-column:1/-1"><label data-i18n="fOrg">ادارے کا نام</label><input type="text" id="f_org" dir="auto"></div>
+            <div class="fld"><label data-i18n="fTitle">بڑا عنوان</label><input type="text" id="f_title" dir="auto"></div>
+            <div class="fld"><label data-i18n="fSub">ذیلی سرخی</label><input type="text" id="f_sub" dir="auto"></div>
+            <div class="fld"><label data-i18n="fName">نام</label><input type="text" id="f_name" dir="auto"></div>
+            <div class="fld"><label data-i18n="fMeta">والد / رول نمبر</label><input type="text" id="f_meta" dir="auto"></div>
+            <div class="fld" style="grid-column:1/-1"><label data-i18n="fCourse">کورس / کامیابی</label><input type="text" id="f_course" dir="auto"></div>
+            <div class="fld" style="grid-column:1/-1"><label data-i18n="fBody">تفصیلی عبارت</label><textarea id="f_body" rows="3" dir="auto"></textarea></div>
+            <div class="fld"><label data-i18n="fDate">تاریخ / نمبر</label><input type="text" id="f_date" dir="auto"></div>
+            <div class="fld"><label data-i18n="fSeal">مہر کی تحریر</label><input type="text" id="f_seal" dir="auto"></div>
+            <div class="fld"><label data-i18n="fSig1">بائیں دستخط</label><input type="text" id="f_sig1" dir="auto"></div>
+            <div class="fld"><label data-i18n="fSig2">دائیں دستخط</label><input type="text" id="f_sig2" dir="auto"></div>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="elements">
+          <div class="sub-h" data-i18n="elSeal">مہر / بیج</div>
+          <div class="chips wrap" id="sealGrid2"></div>
+          <button class="btn gold wide big" id="elTblGo" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg> <span data-i18n="tbAdd">ٹیبل شامل کریں</span></button>
+        </div>
+
+        <div class="pane" data-pane="table">
+          <button class="btn gold wide big" id="tbAddBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="tbAdd">ٹیبل شامل کریں</span></button>
+          <button class="btn danger wide" id="tbDelBtn" type="button" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> <span data-i18n="tbDel">ٹیبل ہٹائیں</span></button>
+          <div id="tbCtrls" class="tb-ctrls">
+            <div class="sub-h" data-i18n="tbQuick">فوری سائز</div>
+            <div class="chips wrap" id="tbQuick">
+              <button type="button" class="chip" data-dim="2x2">2×2</button><button type="button" class="chip" data-dim="3x3">3×3</button>
+              <button type="button" class="chip" data-dim="4x3">4×3</button><button type="button" class="chip" data-dim="5x4">5×4</button>
+              <button type="button" class="chip" data-dim="6x5">6×5</button><button type="button" class="chip" data-dim="8x3">8×3</button>
+            </div>
+            <div class="sub-h" data-i18n="tbStyles">ٹیبل اسٹائل</div>
+            <div class="chips wrap" id="tbStyleGrid"></div>
+            <div class="sub-h" data-i18n="tbPlace">صفحے پر جگہ</div>
+            <div class="tb-place">
+              <button type="button" class="btn" data-tbp="l,t">↖</button><button type="button" class="btn" data-tbp="c,t">↑</button><button type="button" class="btn" data-tbp="r,t">↗</button>
+              <button type="button" class="btn" data-tbp="l,m">←</button><button type="button" class="btn" data-tbp="c,m">●</button><button type="button" class="btn" data-tbp="r,m">→</button>
+              <button type="button" class="btn" data-tbp="l,b">↙</button><button type="button" class="btn" data-tbp="c,b">↓</button><button type="button" class="btn" data-tbp="r,b">↘</button>
+            </div>
+            <div class="sub-h" data-i18n="tbSizes">سائز اور لکیریں</div>
+            <div class="fld"><label><span data-i18n="tbFs">تحریر کا سائز</span>: <span id="tbFsV">18</span></label><input type="range" id="tbFs" min="10" max="40"></div>
+            <div class="fld"><label><span data-i18n="tbRh">قطار کی اونچائی</span>: <span id="tbRhV">34</span></label><input type="range" id="tbRh" min="22" max="90"></div>
+            <div class="fld"><label><span data-i18n="tbW">ٹیبل کی چوڑائی</span>: <span id="tbWV">72</span>%</label><input type="range" id="tbW" min="25" max="95"></div>
+            <div class="fld"><label><span data-i18n="tbOp">قطاروں کی شفافیت</span>: <span id="tbOpV">92</span>%</label><input type="range" id="tbOp" min="0" max="100"></div>
+            <div class="fld"><label><span data-i18n="tbBw">لکیر کی موٹائی</span>: <span id="tbBwV">1</span></label><input type="range" id="tbBw" min="0" max="6" step="0.5"></div>
+            <div class="sub-h" data-i18n="tbAlign">تحریر کی سمت</div>
+            <div class="row">
+              <button type="button" class="btn" data-tba="left"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button><button type="button" class="btn" data-tba="center"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button><button type="button" class="btn" data-tba="right"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+              <label class="chk"><input type="checkbox" id="tbBold"><span data-i18n="tbBold">موٹی تحریر</span></label>
+            </div>
+            <div class="sub-h" data-i18n="tbColors">ٹیبل کے رنگ</div>
+            <div class="grid3">
+              <div class="fld"><label data-i18n="tbCHdr">ہیڈر</label><input type="color" data-tbc="hdrBg"></div>
+              <div class="fld"><label data-i18n="tbCHdrT">ہیڈر تحریر</label><input type="color" data-tbc="hdrTx"></div>
+              <div class="fld"><label data-i18n="tbCBd">لکیر</label><input type="color" data-tbc="bdC"></div>
+              <div class="fld"><label data-i18n="tbCR1">قطار 1</label><input type="color" data-tbc="rowBg1"></div>
+              <div class="fld"><label data-i18n="tbCR2">قطار 2</label><input type="color" data-tbc="rowBg2"></div>
+              <div class="fld"><label data-i18n="tbCRT">قطار تحریر</label><input type="color" data-tbc="rowTx"></div>
+            </div>
+            <div class="sub-h" data-i18n="tbCells">خانے ایڈٹ کریں</div>
+                    <button class="btn gold wide big hide" id="toggleTblTopBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="tblBtn">ٹیبل شامل کریں</span></button>
+          <details class="card edd" id="secTableBuilder" open>
+            <summary data-i18n="secTableS">ٹیبل کے آپشن (ہیڈر، کالم، رو)</summary>
+            <div class="cbody">
+              <label class="chk"><input type="checkbox" id="tblShowChk"><span data-i18n="showTbl">سرٹیفیکیٹ پر ٹیبل دکھائیں</span></label>
+              <div class="grid3">
+                <div class="fld"><label data-i18n="hdrCountLbl">ہیڈر</label><input type="number" id="tblHdrCount" min="0" max="3" value="1"></div>
+                <div class="fld"><label data-i18n="colCountLbl">کالم</label><input type="number" id="tblColCount" min="1" max="8" value="4"></div>
+                <div class="fld"><label data-i18n="rowCountLbl">قطاریں</label><input type="number" id="tblRowCount" min="1" max="15" value="3"></div>
+              </div>
+              <div class="row">
+                <button class="btn gold" id="tblBuildBtn" type="button">⚡ <span data-i18n="tblUpd">اپڈیٹ</span></button>
+                <button class="btn danger" id="tblRemoveBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> <span data-i18n="hideTbl">ٹیبل ہٹائیں</span></button>
+              </div>
+              <div class="row">
+                <button class="btn" id="tblAddRowBtn" type="button">+ <span data-i18n="rowCountLbl">قطاریں</span></button>
+                <button class="btn" id="tblDelRowBtn" type="button">− <span data-i18n="rowCountLbl">قطاریں</span></button>
+                <button class="btn" id="tblAddColBtn" type="button">+ <span data-i18n="colCountLbl">کالم</span></button>
+                <button class="btn" id="tblDelColBtn" type="button">− <span data-i18n="colCountLbl">کالم</span></button>
+              </div>
+              <div class="fld"><label data-i18n="tblCellsLbl">خانے بھریں (سبز = ہیڈر)</label><div class="tbl-cell-grid" id="tblCellGrid"></div></div>
+            </div>
+          </details>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="text">
+          <button class="big-add h1" id="addHeadBtn" type="button" data-i18n="txHeading">عنوان شامل کریں</button>
+          <button class="big-add h2" id="addSubBtn" type="button" data-i18n="txSub">ذیلی عنوان شامل کریں</button>
+          <button class="big-add h3" id="addTxtBtn" type="button" data-i18n="txBody">عام تحریر شامل کریں</button>
+          <div class="sub-h" data-i18n="txCombos">فونٹ کومبی نیشن</div>
+          <div class="combos" id="combos"></div>
+          <div class="hint" data-i18n="txHint"></div>
+        </div>
+
+        <div class="pane" data-pane="uploads">
+          <label class="upl"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="upLogo">لوگو لگائیں</span><input type="file" id="upLogo" accept="image/*" hidden></label>
+          <label class="upl"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="upPhoto">فوٹو لگائیں</span><input type="file" id="upPhoto" accept="image/*" hidden></label>
+          <label class="upl"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="upSig">دستخط تصویر</span><input type="file" id="upSig" accept="image/*" hidden></label>
+          <label class="upl"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addImg">اضافی تصویر</span><input type="file" id="addExtraImg" accept="image/*" hidden></label>
+          <button class="btn danger wide" id="clearImgsBtn" type="button">✖ <span data-i18n="clrImgs">تمام تصاویر ہٹائیں</span></button>
+          <div class="hint" data-i18n="upHint"></div>
+        </div>
+
+        <div class="pane" data-pane="projects">
+          <button class="btn gold wide big" id="saveRecBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg> <span data-i18n="saveRec">اسٹور</span></button>
+          <div class="recs" id="savedList"></div>
+          <div class="hint" id="savedNone" data-i18n="prjNone"></div>
+        </div>
+
+        <select id="certModeSwitch" class="hide"><option value="comp">comp</option><option value="char">char</option></select>
+        <div id="varGrid" class="hide"></div><span id="varHeaderLbl" class="hide"></span>
+      </div>
+    </aside>
+
+    <div class="e-main">
+      <div class="ctxbar" id="ctxBar">
+        <div class="cx-hint" id="cxHint"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg> <span data-i18n="cxHint"></span></div>
+        <span class="cx-type" id="cxType"></span>
+        <div class="cx-grp" data-for="el seal">
+          <div id="selTextWrap"><input class="cx-in" type="text" id="selText" dir="auto"></div>
+        </div>
+        <div class="cx-grp" data-for="el">
+          <div id="selFontWrap"><select class="cx-in" id="selFont" style="width:150px">
+            <option value="Playfair Display, Georgia, serif">Royal Serif</option>
+            <option value="Poppins, sans-serif">Modern Sans</option>
+            <option value="Noto Naskh Arabic, Poppins, sans-serif">اردو نسخ / عربی</option>
+            <option value="Georgia, serif">Classic Diploma</option>
+          </select></div>
+          <div id="selColorWrap"><input type="color" class="cx-color" id="selColor" value="#0f2942"></div>
+          <div id="selStyleWrap" class="cx-grp show">
+            <button class="cx-btn" id="boldBtn" type="button"><b>B</b></button>
+            <button class="cx-btn" id="italicBtn" type="button"><i>I</i></button>
+            <button class="cx-btn" id="alignL" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+            <button class="cx-btn" id="alignC" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+            <button class="cx-btn" id="alignR" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+            <button class="cx-btn" id="uBtn" type="button"><u>U</u></button>
+            <button class="cx-btn" id="sBtn" type="button"><s>S</s></button>
+            <button class="cx-btn" id="caseBtn" type="button">aA</button>
+            <button class="cx-btn" id="cxFx" type="button"><span data-i18n="cxEffects">ایفیکٹس</span></button>
+          </div>
+        </div>
+        <div class="cx-grp" data-for="logo photo sig extraImg">
+          <button class="cx-btn" id="cxReplace" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg> <span data-i18n="cxReplace">تبدیل</span></button>
+          <button class="cx-btn" id="cxFlip" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7L3 17h5zM16 7l5 10h-5z"/></svg> <span data-i18n="cxFlip">پلٹیں</span></button>
+        </div>
+        <div class="cx-grp" data-for="el seal logo photo sig extraImg table">
+          <button class="cx-btn" id="cxSizeMinus" type="button">−</button><span class="cx-lbl" id="cxSizeNum">0</span><button class="cx-btn" id="cxSizePlus" type="button">+</button>
+        </div>
+        <div class="cx-grp" data-for="table">
+          <button class="cx-btn" id="cxRowMinus" type="button">−</button><span class="cx-lbl" data-i18n="rowCountLbl">قطاریں</span><button class="cx-btn" id="cxRowPlus" type="button">+</button>
+          <button class="cx-btn" id="cxColMinus" type="button">−</button><span class="cx-lbl" data-i18n="colCountLbl">کالم</span><button class="cx-btn" id="cxColPlus" type="button">+</button>
+          <button class="cx-btn" id="cxTblEdit" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span data-i18n="cxEditTable">ٹیبل ایڈٹ</span></button>
+        </div>
+        <div class="cx-grp" data-for="el seal logo photo sig extraImg table">
+          <button class="cx-btn" id="cxOp" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16" opacity=".5"/></svg> <span data-i18n="cxOpacity">شفافیت</span></button>
+          <button class="cx-btn" id="cxAdjust" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg> <span data-i18n="cxPosSize">جگہ اور سائز</span></button>
+          <button class="cx-btn" id="dupBtn" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> <span data-i18n="dup">کاپی</span></button>
+          <button class="cx-btn danger" id="delElBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> <span data-i18n="delSel">ڈیلیٹ</span></button>
+          <button class="cx-btn gold" id="cxDone" type="button" data-i18n="cxDone">مکمل</button>
+        </div>
+      </div>
+
+      <div class="pop" id="fxPop">
+        <div class="pop-h"><b data-i18n="cxEffects">ایفیکٹس</b><button class="ibtn" id="fxClose" type="button" style="width:30px;height:30px">✕</button></div>
+        <div class="fx-el">
+          <div class="fx-grid" id="fxGrid">
+            <button type="button" class="fx-b" data-fx=""><i style="color:var(--text)">Ab</i><span data-i18n="fxNone">کوئی نہیں</span></button>
+            <button type="button" class="fx-b" data-fx="shadow"><i style="text-shadow:3px 3px 4px rgba(0,0,0,.6)">Ab</i><span data-i18n="fxShadow">سایہ</span></button>
+            <button type="button" class="fx-b" data-fx="glow"><i style="text-shadow:0 0 10px var(--gold)">Ab</i><span data-i18n="fxGlow">چمک</span></button>
+            <button type="button" class="fx-b" data-fx="outline"><i style="-webkit-text-stroke:1px var(--gold);color:transparent">Ab</i><span data-i18n="fxOutline">آؤٹ لائن</span></button>
+          </div>
+          <div class="fld"><label><span data-i18n="cxSpacing">حروف کا فاصلہ</span>: <span id="fxLsV">0</span></label><input type="range" id="fxLs" min="-2" max="20" step="1" value="0"></div>
+        </div>
+        <div class="fld"><label><span data-i18n="cxOpacity">شفافیت</span>: <span id="fxOpV">100</span>%</label><input type="range" id="fxOp" min="5" max="100" step="5" value="100"></div>
+      </div>
+
+      <div class="mini-bar" id="miniBar">
+        <button type="button" id="mbDup" title="Duplicate"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button type="button" id="mbDel" title="Delete"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        <button type="button" id="mbMore" title="Position"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+      </div>
+
+      <div class="pop" id="adjPop">
+        <div class="pop-h"><b id="selTypeLabel"></b><span class="tag" id="selBadge"></span><button class="ibtn" id="adjClose" type="button" style="width:30px;height:30px">✕</button></div>
+        <div class="fld"><label><span id="selSizeTitle">Size</span>: <span id="selSizeV">60</span></label><input type="range" id="selSize" min="14" max="260" value="60"></div>
+        <div class="fld" id="selHeightWrap"><label><span data-i18n="objHeight">اونچائی</span>: <span id="selHeightV">100</span></label><input type="range" id="selHeight" min="30" max="240" value="100"></div>
+        <div class="fld"><label><span data-i18n="posX">دائیں بائیں (X)</span>: <span id="selPosXV">50</span>%</label><input type="range" id="selPosX" min="2" max="98" value="50"></div>
+        <div class="fld"><label><span data-i18n="posY">اوپر نیچے (Y)</span>: <span id="selPosYV">46</span>%</label><input type="range" id="selPosY" min="2" max="98" value="46"></div>
+        <div class="nudge">
+          <button class="btn" id="nudgeLeft" type="button">◀</button><button class="btn" id="nudgeUp" type="button">▲</button><button class="btn" id="nudgeDown" type="button">▼</button><button class="btn" id="nudgeRight" type="button">▶</button>
+        </div>
+        <button class="btn danger wide" id="delSelInspectorBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> <span data-i18n="delSel">ڈیلیٹ</span></button>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="ed-stage" id="edStage"><canvas id="certCv" width="1400" height="990"></canvas></div>
+        <div class="zoombar" id="zoomBar">
+          <div class="zb-l"><span id="zPageLbl"></span><span class="zb-pg" id="zPages">1 / 1</span></div>
+          <div class="zb-r">
+            <button class="zbtn" id="fitPageBtn" type="button" data-i18n="fitPage">پورا صفحہ</button>
+            <button class="zbtn wd" id="fitWidthBtn" type="button" data-i18n="fitWidth">بڑا سائز</button>
+            <button class="zbtn" id="zoomOut" type="button">−</button>
+            <input type="range" id="zoomRange" min="10" max="250" value="50">
+            <button class="zbtn" id="zoomIn" type="button">+</button>
+            <span class="zoom-pct" id="zoomPct">50%</span>
+            <button class="zbtn" id="zGridBtn" type="button" title="Templates"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></button>
+            <button class="zbtn" id="zFsBtn" type="button" title="Fullscreen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const goPage=(p,q,rep)=>{
+  if(location.protocol==="blob:"||location.hostname.endsWith(".goog")||location.protocol==="about:")return false;
+  const u=p+".ht"+"ml"+(q||"");
+  if(rep)location.replace(u);else location.href=u;
+  return true;
+};
+
+const TXT={
+  ur:{
+    backHub:"ہوم پیج",
+    addTxt:"نئی تحریر",addImg:"نئی تصویر",tblBtn:"ٹیبل",delSel:"منتخب ڈیلیٹ",
+    fitPage:"پورا صفحہ",fitWidth:"بڑا سائز",
+    keepTxt:"اپنا لکھا ہوا نام، تصاویر اور ٹیبل برقرار رکھیں",
+    secSelected:"1. 🎯 منتخب چیز (تصویر / تحریر / مہر / ٹیبل) کو ہلائیں، سائز بدلیں یا ڈیلیٹ کریں",
+    secAllFields:"3. سرٹیفیکیٹ کی تحریر ایڈٹ کریں (ساتھ ساتھ پری ویو دیکھیں)",
+    fOrg:"ادارے / سینٹر کا نام",fTitle:"بڑا عنوان (Main Title)",fSub:"ذیلی سرخی (Subtitle)",
+    fName:"طالب علم / شخص کا نام",fMeta:"والد کا نام / رول نمبر",
+    fCourse:"کورس / کامیابی کا عنوان",fBody:"تفصیلی عبارت (Paragraph)",
+    fDate:"تاریخ اور سرٹیفیکیٹ نمبر",fSig1:"بائیں دستخط کا عہدہ",fSig2:"دائیں دستخط کا عہدہ",
+    fSeal:"گولڈ مہر (Seal) کی تحریر",
+    selTextLbl:"منتخب تحریر (کینوس پر کسی بھی چیز پر کلک کریں)",fontFam:"فونٹ اسٹائل",
+    txtColor:"تحریر کا رنگ",
+    secDesign:"5. بارڈر، رنگ، لوگو، تصویر اور ڈاؤنلوڈ",
+    borderStyle:"بارڈر اسٹائل (10 ڈیزائن)",sealStyle:"مہر / بیج اسٹائل",
+    cPrimary:"بنیادی رنگ",cGold:"گولڈ / سجاوٹ رنگ",cPaper:"کاغذ کا رنگ",
+    upLogo:"لوگو لگائیں",upPhoto:"فوٹو لگائیں",upSig:"دستخط تصویر",
+    fileName:"فائل کا نام",
+    dlPdf:"PDF ڈاؤنلوڈ",dlPng:"HD PNG",print:"پرنٹ",saveRec:"اسٹور",
+    savedMsg:"ڈیزائن محفوظ ہو گیا!",doneMsg:"فائل تیار ہو گئی!",delMsg:"منتخب چیز ڈیلیٹ کر دی گئی!",btn:"English",
+    th0:"ڈارک گرین",th1:"سفید لائٹ",th2:"رائل بلیو",th3:"کریم گولڈ"
+  },
+  en:{
+    backHub:"Home Page",
+    addTxt:"Add Text",addImg:"Add Image",tblBtn:"Table",delSel:"Delete Selected",
+    fitPage:"Fit Page",fitWidth:"Large View",
+    keepTxt:"Keep my typed name, images & table when switching designs",
+    secSelected:"1. 🎯 Move, Resize or Delete Selected Item (Image / Text / Seal / Table)",
+    secAllFields:"3. Edit Certificate Text (Live Preview)",
+    fOrg:"Institute / Organization Name",fTitle:"Main Heading",fSub:"Subtitle",
+    fName:"Recipient / Student Name",fMeta:"Father Name / Roll No",
+    fCourse:"Course / Achievement Title",fBody:"Achievement Paragraph",
+    fDate:"Date & Certificate No",fSig1:"Left Signature",fSig2:"Right Signature",
+    fSeal:"Gold Seal Text",
+    selTextLbl:"Selected Text (Click any item on canvas)",fontFam:"Font Family",
+    txtColor:"Text Color",
+    secDesign:"5. Border, Colors, Logo, Photo & Download",
+    borderStyle:"Border Style (10 Designs)",sealStyle:"Seal Style",
+    cPrimary:"Primary Color",cGold:"Accent Color",cPaper:"Paper Color",
+    upLogo:"Upload Logo",upPhoto:"Upload Photo",upSig:"Upload Sign",
+    fileName:"File Name",
+    dlPdf:"Download PDF",dlPng:"HD PNG",print:"Print",saveRec:"Save",
+    savedMsg:"Design saved!",doneMsg:"File ready!",delMsg:"Selected item deleted!",btn:"اردو",
+    th0:"Dark Green",th1:"White Light",th2:"Royal Blue",th3:"Cream Gold"
+  }
+};
+
+let lang="ur";
+try{lang=localStorage.getItem("lang")||"ur"}catch(e){}
+const t=k=>TXT[lang][k]||k;
+
+const DESIGN_STYLES=[
+  {num:1,nameUr:"ڈیزائن 1: رائل گولڈ",nameEn:"Design 1: Royal Gold",border:"royal",seal:"star",c1:"#0f2942",c2:"#c59b27",bg:"#fffdf7",sealX:.5,sealY:.81},
+  {num:2,nameUr:"ڈیزائن 2: ماڈرن ربن",nameEn:"Design 2: Modern Ribbon",border:"modern",seal:"laurel",c1:"#1e3a8a",c2:"#d97706",bg:"#f8fafc",sealX:.5,sealY:.80},
+  {num:3,nameUr:"ڈیزائن 3: ایمرالڈ محراب",nameEn:"Design 3: Emerald Arch",border:"islamic",seal:"shield",c1:"#064e3b",c2:"#ca8a04",bg:"#fefce8",sealX:.5,sealY:.81},
+  {num:4,nameUr:"ڈیزائن 4: ایگزیکٹو مرون",nameEn:"Design 4: Executive Maroon",border:"exec",seal:"circle",c1:"#7f1d1d",c2:"#eab308",bg:"#fffbeb",sealX:.5,sealY:.80},
+  {num:5,nameUr:"ڈیزائن 5: کارپوریٹ سیش",nameEn:"Design 5: Corporate Sash",border:"ribbon",seal:"star",c1:"#1e1b4b",c2:"#d97706",bg:"#fffdf9",sealX:.5,sealY:.81},
+  {num:6,nameUr:"ڈیزائن 6: ٹیک ہیکساگون",nameEn:"Design 6: Tech Hexagon",border:"polygon",seal:"hex",c1:"#0f172a",c2:"#0284c7",bg:"#f0f9ff",sealX:.5,sealY:.80},
+  {num:7,nameUr:"ڈیزائن 7: گولڈن ویو",nameEn:"Design 7: Golden Wave",border:"wave",seal:"laurel",c1:"#0f766e",c2:"#b45309",bg:"#f0fdfa",sealX:.5,sealY:.81},
+  {num:8,nameUr:"ڈیزائن 8: وکٹورین فریم",nameEn:"Design 8: Victorian Frame",border:"vintage",seal:"shield",c1:"#4c1d95",c2:"#ca8a04",bg:"#faf5ff",sealX:.5,sealY:.80},
+  {num:9,nameUr:"ڈیزائن 9: رائل پلر",nameEn:"Design 9: Royal Pillar",border:"pillar",seal:"circle",c1:"#14532d",c2:"#b45309",bg:"#fffdf5",sealX:.5,sealY:.81},
+  {num:10,nameUr:"ڈیزائن 10: وی آئی پی گولڈ",nameEn:"Design 10: VIP Gold",border:"minimal",seal:"star",c1:"#111827",c2:"#d4af37",bg:"#fcfaf2",sealX:.5,sealY:.80}
+];
+
+const PERSONAL_MODES={
+  comp:{
+    id:"comp",nameUr:"سرٹیفیکیٹ ڈیزائن",nameEn:"Certificate Design",
+    org:"AL-NOOR COMPUTER & IT TRAINING INSTITUTE",
+    title:"CERTIFICATE OF COMPLETION",subTitle:"THIS DIPLOMA CERTIFICATE IS PROUDLY AWARDED TO",
+    name:"Muhammad Ali Khan",meta:"S/O Abdul Rehman   •   Roll No: CC-2026-104",
+    sig1:"Course Instructor",sig2:"Director / Principal",
+    variants:[
+      {vUr:"ڈیزائن 1: DIT کمپیوٹر ڈپلومہ",vEn:"Design 1: DIT Diploma",course:"6-Month Diploma in Information Technology (DIT)",body:"For successfully completing the 6-Month Professional Computer Diploma with Grade A+ and demonstrating outstanding practical proficiency in IT & Office Automation.",seal:"DIT A+"},
+      {vUr:"ڈیزائن 2: آفس آٹومیشن کورس",vEn:"Design 2: MS Office Course",course:"Certificate in MS Office (Word, Excel, PowerPoint & InPage)",body:"For successfully completing the 3-Month Office Automation & Composing Course with distinction and mastering professional business documentation.",seal:"OFFICE PRO"},
+      {vUr:"ڈیزائن 3: گرافک ڈیزائننگ پرو",vEn:"Design 3: Graphic Design",course:"Professional Graphic Designing (Photoshop, CorelDraw & Canva)",body:"For demonstrating creative excellence and completing the Intensive Graphic Designing & Digital Media Course with Grade A+.",seal:"DESIGN PRO"},
+      {vUr:"ڈیزائن 4: تعریفی سرٹیفیکیٹ ایوارڈ",vEn:"Design 4: Appreciation Award",title:"CERTIFICATE OF APPRECIATION",subTitle:"THIS AWARD IS PROUDLY PRESENTED TO",course:"For Outstanding Performance & Professional Dedication",body:"In recognition of exceptional dedication, hard work, and valuable contributions toward organizational excellence during the year 2026.",seal:"EXCELLENCE"},
+      {vUr:"ڈیزائن 5: انگلش و اردو ٹائپنگ",vEn:"Design 5: Typing Master",course:"English & Urdu Speed Typing Proficiency (55+ WPM)",body:"For achieving 55+ Words Per Minute with 98% accuracy in both English and Urdu InPage composing examinations.",seal:"55+ WPM"},
+      {vUr:"ڈیزائن 6: ویب ڈیزائننگ کورس",vEn:"Design 6: Web Development",course:"Full-Stack Web Designing & Frontend Development",body:"For successfully building responsive web applications and completing the Professional Web Development Training Program.",seal:"WEB DEV"},
+      {vUr:"ڈیزائن 7: اسکول و اسپورٹس میرٹ",vEn:"Design 7: Academic Merit",title:"CERTIFICATE OF MERIT",subTitle:"PROUDLY AWARDED FOR EXCELLENCE TO",course:"Secured 1st Position in Annual Examination & Gala 2026",body:"For achieving the highest marks and demonstrating outstanding academic and co-curricular brilliance throughout the year.",seal:"1ST PLACE"},
+      {vUr:"ڈیزائن 8: کمپیوٹر اکاؤنٹنگ کورس",vEn:"Design 8: Accounting Pro",course:"Computerized Accounting (QuickBooks, Tally & Advanced Excel)",body:"For successfully completing the Financial Accounting, Billing & Advanced Spreadsheet Modeling Certification.",seal:"ACCOUNTS"},
+      {vUr:"ڈیزائن 9: اسلامی / مدرسہ سند",vEn:"Design 9: Islamic Sanad",org:"جامعہ دارالعلوم الاسلامیہ و القراءت اکیڈمی",title:"سندِ فراغت و تحسین",subTitle:"یہ بابرکت سند اعزاز کے ساتھ پیش کی جاتی ہے",name:"حافظ محمد عبید اللہ",meta:"ولدیت: محمد اسماعیل  •  رجسٹریشن نمبر: 412",course:"تکمیلِ حفظ و تجوید القرآن مع الامتیاز",body:"جنہوں نے اللہ رب العزت کے فضل و کرم سے ہمارے ادارے سے قرآنِ کریم اور تجوید کا نصاب امتیازی نمبروں کے ساتھ مکمل کیا۔",sig1:"استاذ القراء",sig2:"مہتمم جامعہ",seal:"ممتاز"},
+      {vUr:"ڈیزائن 10: اسپوکن انگلش و ہنر",vEn:"Design 10: Spoken English",course:"Spoken English Language & Professional Communication",body:"For achieving fluency in spoken English, public speaking, vocabulary, and professional communication skills.",seal:"FLUENT A+"}
+    ]
+  },
+  char:{
+    id:"char",nameUr:"کریکٹر سرٹیفیکیٹ",nameEn:"Character Certificate",
+    org:"GOVT. DEGREE COLLEGE & MODEL HIGH SCHOOL",
+    title:"CHARACTER CERTIFICATE",subTitle:"TO WHOM IT MAY CONCERN — OFFICIAL VERIFICATION",
+    name:"Hamza Tariq Mehmood",meta:"S/O Tariq Mehmood   •   Reg No: 2026-GC-889",
+    sig1:"Registrar / Admin Officer",sig2:"Principal / Head of Institute",
+    variants:[
+      {vUr:"ڈیزائن 1: اسکول کریکٹر سرٹیفیکیٹ",vEn:"Design 1: School Character",course:"Bears an Exemplary Moral Character & Good Conduct",body:"Certified that the above-named student remained a regular student of this school during session 2024–2026 and nothing was ever found against his moral character and discipline.",seal:"VERIFIED"},
+      {vUr:"ڈیزائن 2: کالج کریکٹر سرٹیفیکیٹ",vEn:"Design 2: College Character",course:"Good Moral Character & Disciplined Academic Record",body:"He/She passed the Annual Examination from this college in Grade A+. During the stay, his/her conduct with teachers and fellows remained admirable.",seal:"COLLEGE SEAL"},
+      {vUr:"ڈیزائن 3: اکیڈمی و انسٹیٹیوٹ سند",vEn:"Design 3: Institute Character",course:"Punctual, Honest & Well-Mannered Trainee",body:"Certified that the candidate attended our training institute regularly and demonstrated high moral values, punctuality, and discipline.",seal:"APPROVED"},
+      {vUr:"ڈیزائن 4: ملازمت کریکٹر سرٹیفیکیٹ",vEn:"Design 4: Employment Conduct",course:"Honest, Trustworthy & Law-Abiding Professional",body:"During employment with our organization, this individual exhibited complete honesty, integrity, and unblemished professional conduct.",seal:"CLEARED"},
+      {vUr:"ڈیزائن 5: یونیورسٹی کریکٹر سند",vEn:"Design 5: University Conduct",course:"Exemplary University Conduct & Academic Integrity",body:"This is to certify that the student abided by all university regulations and maintained an honorable academic and moral record.",seal:"REGISTRAR"},
+      {vUr:"ڈیزائن 6: سرکاری گزٹ فارمیٹ",vEn:"Design 6: Official Gazette",course:"Certified Good Citizen & Moral Standing",body:"On the basis of official institutional records, it is certified that the applicant bears a clean, respectable, and law-abiding character.",seal:"OFFICIAL"},
+      {vUr:"ڈیزائن 7: اردو کریکٹر سرٹیفیکیٹ",vEn:"Design 7: Urdu Character Sanad",org:"گورنمنٹ پوسٹ گریجویٹ کالج و ماڈل ہائی اسکول، اسلام آباد",title:"کریکٹر سرٹیفیکیٹ (صداقت نامہ)",subTitle:"تصدیق نامہ برائے حسنِ اخلاق و چال چلن",name:"محمد حمزہ طارق",meta:"ولدیت: طارق محمود   •   رول نمبر: 889",course:"مثالی اخلاق، ۱۰۰ فیصد حاضری اور بہترین چال چلن",body:"تصدیق کی جاتی ہے کہ مذکورہ بالا طالب علم ہمارے ادارے میں باقاعدہ زیرِ تعلیم رہا ہے اور اس دوران اس کا اخلاق، نظم و ضبط اور رویہ نہایت قابلِ ستائش رہا۔",sig1:"رجسٹرار / ایڈمن",sig2:"پرنسپل / سربراہ ادارہ",seal:"مصدقہ"},
+      {vUr:"ڈیزائن 8: اسکالرشپ و داخلہ سند",vEn:"Design 8: Scholarship Conduct",course:"Recommended for Higher Studies & Merit Scholarship",body:"The candidate possesses admirable study habits, discipline, and moral character, and is strongly recommended for higher education.",seal:"MERIT"},
+      {vUr:"ڈیزائن 9: اوورسیز / ویزا فارمیٹ",vEn:"Design 9: Visa Conduct Format",course:"Clean Institutional & Personal Conduct Record",body:"Issued upon request for overseas education and employment documentation. The candidate holds an unblemished character record.",seal:"ATTESTED"},
+      {vUr:"ڈیزائن 10: پروویژنل کم کریکٹر",vEn:"Design 10: Provisional & Character",course:"Provisional Cum Character Certificate (Grade A+)",body:"Certified that the student has passed the Annual Examination with Grade A+ and bears an excellent moral character.",seal:"PROVISIONAL"}
+    ]
+  }
+};
+
+const STATE={
+  modeKey:"comp",
+  varIdx:0,
+  land:true,
+  fitMode:"page",
+  border:"royal",
+  seal:"star",
+  cPrimary:"#0f2942",
+  cAccent:"#c59b27",
+  cBg:"#fffdf7",
+  sealText:"DIT A+",
+  sealPos:{x:.5,y:.83,r:.068},
+  logoImg:null,logoPos:{x:.14,y:.16,w:.11,h:.15},
+  photoImg:null,photoPos:{x:.86,y:.24,w:.11,h:.17},
+  sigImg:null,sigPos:{x:.76,y:.77,w:.14,h:.07},
+  extraImgs:[],
+  table:{
+    show:false,
+    hdrCount:1,
+    colCount:4,
+    rowCount:3,
+    x:.5,
+    y:.72,
+    w:.72,
+    rowH:34,
+    fontSize:18,
+    headers:[["مضمون / ماڈیول","کل نمبر","حاصل کردہ","گریڈ"]],
+    rows:[
+      ["MS Office Automation","100","92","A+"],
+      ["Graphic Design & Canva","100","95","A+"],
+      ["IT & Operating System","100","89","A"]
+    ]
+  },
+  elements:[],
+  selType:"el", // "el" | "logo" | "photo" | "sig" | "seal" | "table" | "extraImg"
+  selId:"name",
+  undo:[],
+  _bboxes:[]
+};
+
+function makeElementsFromFields(f,isUrdu,varIdx){
+  const mainFont=isUrdu?"Noto Naskh Arabic, Poppins, sans-serif":"Playfair Display, Georgia, serif";
+  const bodyFont=isUrdu?"Noto Naskh Arabic, Poppins, sans-serif":"Poppins, sans-serif";
+  const titleSize=isUrdu?54:(varIdx%2===0?56:52);
+  const nameItalic=!isUrdu&&(varIdx%3!==2);
+  return [
+    {id:"org",key:"org",text:f.org,x:.5,y:.16,size:33,font:bodyFont,color:STATE.cPrimary,bold:true,italic:false,align:"center"},
+    {id:"title",key:"title",text:f.title,x:.5,y:.27,size:titleSize,font:mainFont,color:STATE.cPrimary,bold:true,italic:false,align:"center"},
+    {id:"sub",key:"sub",text:f.sub,x:.5,y:.355,size:22,font:bodyFont,color:STATE.cAccent,bold:true,italic:false,align:"center"},
+    {id:"name",key:"name",text:f.name,x:.5,y:.445,size:58,font:mainFont,color:STATE.cPrimary,bold:true,italic:nameItalic,align:"center"},
+    {id:"meta",key:"meta",text:f.meta,x:.5,y:.525,size:22,font:bodyFont,color:"#334155",bold:true,italic:false,align:"center"},
+    {id:"course",key:"course",text:f.course,x:.5,y:.595,size:30,font:bodyFont,color:STATE.cAccent,bold:true,italic:false,align:"center"},
+    {id:"body",key:"body",text:f.body,x:.5,y:.68,size:22,font:bodyFont,color:"#1e293b",bold:true,italic:false,align:"center"},
+    {id:"date",key:"date",text:f.date,x:.5,y:.92,size:20,font:bodyFont,color:"#334155",bold:true,italic:false,align:"center"},
+    {id:"sig1",key:"sig1",text:f.sig1,x:.24,y:.86,size:23,font:bodyFont,color:STATE.cPrimary,bold:true,italic:false,align:"center"},
+    {id:"sig2",key:"sig2",text:f.sig2,x:.76,y:.86,size:23,font:bodyFont,color:STATE.cPrimary,bold:true,italic:false,align:"center"}
+  ];
+}
+
+function pushUndo(){
+  STATE.undo.push(JSON.stringify({
+    modeKey:STATE.modeKey,varIdx:STATE.varIdx,border:STATE.border,seal:STATE.seal,
+    cPrimary:STATE.cPrimary,cAccent:STATE.cAccent,cBg:STATE.cBg,
+    sealText:STATE.sealText,sealPos:STATE.sealPos,
+    logoPos:STATE.logoPos,photoPos:STATE.photoPos,sigPos:STATE.sigPos,
+    table:STATE.table,elements:STATE.elements
+  }));
+  if(STATE.undo.length>20)STATE.undo.shift();
+}
+
+function ensureTableDimensions(){
+  const tb=STATE.table;
+  tb.hdrCount=Math.max(0,Math.min(3,+tb.hdrCount||0));
+  tb.colCount=Math.max(1,Math.min(8,+tb.colCount||1));
+  tb.rowCount=Math.max(1,Math.min(15,+tb.rowCount||1));
+  while(tb.headers.length<tb.hdrCount){
+    tb.headers.push(Array.from({length:tb.colCount},(_,c)=>`ہیڈر ${c+1}`));
+  }
+  tb.headers.length=tb.hdrCount;
+  tb.headers.forEach(r=>{
+    while(r.length<tb.colCount)r.push(`کالم ${r.length+1}`);
+    r.length=tb.colCount;
+  });
+  while(tb.rows.length<tb.rowCount){
+    tb.rows.push(Array.from({length:tb.colCount},(_,c)=>c===0?`قطار ${tb.rows.length+1}`:"—"));
+  }
+  tb.rows.length=tb.rowCount;
+  tb.rows.forEach(r=>{
+    while(r.length<tb.colCount)r.push("—");
+    r.length=tb.colCount;
+  });
+}
+
+function renderTableCellGrid(){
+  ensureTableDimensions();
+  const tb=STATE.table;
+  $("tblShowChk").checked=!!tb.show;
+  $("tblHdrCount").value=tb.hdrCount;
+  $("tblColCount").value=tb.colCount;
+  $("tblRowCount").value=tb.rowCount;
+  const grid=$("tblCellGrid");
+  grid.style.gridTemplateColumns=`repeat(${tb.colCount}, minmax(65px, 1fr))`;
+  let html="";
+  for(let h=0;h<tb.hdrCount;h++){
+    for(let c=0;c<tb.colCount;c++){
+      const val=String(tb.headers[h][c]||"").replace(/"/g,"&quot;");
+      html+=`<input type="text" class="hdr-in" data-th="${h}" data-tc="${c}" value="${val}" placeholder="ہیڈر ${c+1}" dir="auto">`;
+    }
+  }
+  for(let r=0;r<tb.rowCount;r++){
+    for(let c=0;c<tb.colCount;c++){
+      const val=String(tb.rows[r][c]||"").replace(/"/g,"&quot;");
+      html+=`<input type="text" data-tr="${r}" data-tc="${c}" value="${val}" placeholder="R${r+1}C${c+1}" dir="auto">`;
+    }
+  }
+  grid.innerHTML=html;
+}
+
+$("tblCellGrid").addEventListener("input",e=>{
+  const inp=e.target;
+  const tc=+inp.dataset.tc;
+  if(inp.dataset.th!==undefined){
+    STATE.table.headers[+inp.dataset.th][tc]=inp.value;
+  }else if(inp.dataset.tr!==undefined){
+    STATE.table.rows[+inp.dataset.tr][tc]=inp.value;
+  }
+  STATE.table.show=true;
+  $("tblShowChk").checked=true;
+  drawCertificate();
+});
+
+$("tblShowChk").onchange=e=>{
+  STATE.table.show=e.target.checked;
+  if(STATE.table.show){STATE.selType="table";STATE.selId="table";syncSelectedInspector()}
+  drawCertificate();
+};
+$("toggleTblTopBtn").onclick=()=>{
+  STATE.table.show=!STATE.table.show;
+  $("secTableBuilder").open=true;
+  if(STATE.table.show){STATE.selType="table";STATE.selId="table"}
+  renderTableCellGrid();syncSelectedInspector();drawCertificate();
+};
+$("tblBuildBtn").onclick=()=>{
+  pushUndo();
+  STATE.table.hdrCount=+$("tblHdrCount").value;
+  STATE.table.colCount=+$("tblColCount").value;
+  STATE.table.rowCount=+$("tblRowCount").value;
+  STATE.table.show=true;
+  renderTableCellGrid();
+  STATE.selType="table";STATE.selId="table";syncSelectedInspector();drawCertificate();
+};
+$("tblRemoveBtn").onclick=()=>{
+  pushUndo();STATE.table.show=false;$("tblShowChk").checked=false;drawCertificate();
+};
+$("tblAddRowBtn").onclick=()=>{pushUndo();STATE.table.rowCount=Math.min(15,STATE.table.rowCount+1);STATE.table.show=true;renderTableCellGrid();drawCertificate()};
+$("tblDelRowBtn").onclick=()=>{pushUndo();STATE.table.rowCount=Math.max(1,STATE.table.rowCount-1);renderTableCellGrid();drawCertificate()};
+$("tblAddColBtn").onclick=()=>{pushUndo();STATE.table.colCount=Math.min(8,STATE.table.colCount+1);STATE.table.show=true;renderTableCellGrid();drawCertificate()};
+$("tblDelColBtn").onclick=()=>{pushUndo();STATE.table.colCount=Math.max(1,STATE.table.colCount-1);renderTableCellGrid();drawCertificate()};
+
+function loadVariant(varIdx,keepText=false){
+  const cat=PERSONAL_MODES[STATE.modeKey]||PERSONAL_MODES.comp;
+  const vIdx=Math.max(0,Math.min(9,varIdx||0));
+  const v=cat.variants[vIdx]||cat.variants[0];
+  const st=DESIGN_STYLES[vIdx]||DESIGN_STYLES[0];
+
+  const prevName=STATE.elements.find(e=>e.key==="name")?.text;
+  const prevMeta=STATE.elements.find(e=>e.key==="meta")?.text;
+  const prevOrg=STATE.elements.find(e=>e.key==="org")?.text;
+
+  STATE.varIdx=vIdx;
+  STATE.border=st.border;
+  STATE.seal=st.seal;
+  STATE.cPrimary=st.c1;
+  STATE.cAccent=st.c2;
+  STATE.cBg=st.bg;
+  STATE.sealPos={x:st.sealX,y:st.sealY,r:STATE.sealPos.r||.068};
+  STATE.sealText=v.seal;
+
+  const fields={
+    org:(keepText&&prevOrg)?prevOrg:(v.org||cat.org),
+    title:v.title||cat.title,
+    sub:v.subTitle||cat.subTitle,
+    name:(keepText&&prevName)?prevName:(v.name||cat.name),
+    meta:(keepText&&prevMeta)?prevMeta:(v.meta||cat.meta),
+    course:v.course,
+    body:v.body,
+    date:`Date: 20 Oct 2026   |   Cert No: CC-${20260+vIdx}`,
+    sig1:v.sig1||cat.sig1,
+    sig2:v.sig2||cat.sig2
+  };
+  const isUr=/[\u0600-\u06FF]/.test(fields.title)||/[\u0600-\u06FF]/.test(fields.course);
+  STATE.elements=makeElementsFromFields(fields,isUr,vIdx);
+  STATE.selType="el";
+  STATE.selId="name";
+  syncControlsFromState();
+  renderDesignCards();
+  renderTableCellGrid();
+  drawCertificate();
+}
+
+function syncControlsFromState(){
+  const cat=PERSONAL_MODES[STATE.modeKey]||PERSONAL_MODES.comp;
+  const pTitle=lang==="ur"?cat.nameUr:cat.nameEn;
+  $("certModeSwitch").value=STATE.modeKey;
+  document.title=`Computer Center — ${pTitle} (doc1.html)`;
+  $("dBorder").value=STATE.border;
+  $("dSeal").value=STATE.seal;
+  $("cPrimary").value=STATE.cPrimary;
+  $("cAccent").value=STATE.cAccent;
+  $("cBg").value=STATE.cBg;
+  $("f_seal").value=STATE.sealText;
+  $("varBadge").textContent=`${STATE.varIdx+1} / 10`;
+  ["org","title","sub","name","meta","course","body","date","sig1","sig2"].forEach(k=>{
+    const el=STATE.elements.find(e=>e.key===k);
+    if($("f_"+k))$("f_"+k).value=el?el.text:"";
+  });
+  syncSelectedInspector();
+}
+
+function getSelectedTarget(){
+  if(STATE.noSel)return null;
+  if(STATE.selType==="logo"&&STATE.logoImg)return{type:"logo",label:"لوگو (Logo)",obj:STATE.logoPos};
+  if(STATE.selType==="photo"&&STATE.photoImg)return{type:"photo",label:"تصویر (Photo)",obj:STATE.photoPos};
+  if(STATE.selType==="sig"&&STATE.sigImg)return{type:"sig",label:"دستخط تصویر (Signature)",obj:STATE.sigPos};
+  if(STATE.selType==="seal"&&STATE.seal!=="none")return{type:"seal",label:"گولڈ مہر (Seal)",obj:STATE.sealPos};
+  if(STATE.selType==="table"&&STATE.table.show)return{type:"table",label:"ٹیبل (Table)",obj:STATE.table};
+  if(STATE.selType==="extraImg"){
+    const ex=STATE.extraImgs.find(x=>x.id===STATE.selId);
+    if(ex)return{type:"extraImg",label:"اضافی تصویر (Image)",obj:ex};
+  }
+  const el=STATE.elements.find(e=>e.id===STATE.selId)||STATE.elements[0];
+  if(el){STATE.selType="el";STATE.selId=el.id;return{type:"el",label:`تحریر (${el.key||"Custom"})`,obj:el}}
+  return null;
+}
+
+function syncSelectedInspector(){
+  const tObj=getSelectedTarget();
+  if(!tObj){
+    $("selBadge").textContent="None";
+    $("selTypeLabel").textContent="کوئی چیز منتخب نہیں";
+    return;
+  }
+  $("selBadge").textContent=tObj.label;
+  $("selTypeLabel").textContent=`منتخب: ${tObj.label}`;
+  const isText=tObj.type==="el";
+  const isSeal=tObj.type==="seal";
+  const isTbl=tObj.type==="table";
+  $("selTextWrap").classList.toggle("hide",!(isText||isSeal));
+  $("selFontWrap").classList.toggle("hide",!isText);
+  $("selColorWrap").classList.toggle("hide",!isText);
+  $("selStyleWrap").classList.toggle("hide",!isText);
+  $("selHeightWrap").classList.toggle("hide",isText||isSeal);
+
+  if(isText){
+    const el=tObj.obj;
+    $("selText").value=el.text;
+    $("selFont").value=el.font;
+    $("selSizeTitle").textContent="فونٹ سائز (Font Size)";
+    $("selSize").min=14;$("selSize").max=120;$("selSize").value=el.size;
+    $("selSizeV").textContent=el.size+"px";
+    $("selPosX").value=Math.round(el.x*100);$("selPosXV").textContent=Math.round(el.x*100);
+    $("selPosY").value=Math.round(el.y*100);$("selPosYV").textContent=Math.round(el.y*100);
+    $("selColor").value=el.color;
+    $("boldBtn").classList.toggle("gold",!!el.bold);
+    $("italicBtn").classList.toggle("gold",!!el.italic);
+  }else if(isSeal){
+    $("selText").value=STATE.sealText;
+    $("selSizeTitle").textContent="مہر کا سائز (Seal Size)";
+    const sz=Math.round((STATE.sealPos.r||.068)*1000);
+    $("selSize").min=30;$("selSize").max=160;$("selSize").value=sz;
+    $("selSizeV").textContent=sz;
+    $("selPosX").value=Math.round(STATE.sealPos.x*100);$("selPosXV").textContent=Math.round(STATE.sealPos.x*100);
+    $("selPosY").value=Math.round(STATE.sealPos.y*100);$("selPosYV").textContent=Math.round(STATE.sealPos.y*100);
+  }else if(isTbl){
+    $("selSizeTitle").textContent="ٹیبل چوڑائی (Width %)";
+    const wPct=Math.round((STATE.table.w||.72)*100);
+    $("selSize").min=25;$("selSize").max=92;$("selSize").value=wPct;
+    $("selSizeV").textContent=wPct+"%";
+    $("selHeight").min=22;$("selHeight").max=70;$("selHeight").value=STATE.table.rowH||34;
+    $("selHeightV").textContent=(STATE.table.rowH||34)+"px";
+    $("selPosX").value=Math.round(STATE.table.x*100);$("selPosXV").textContent=Math.round(STATE.table.x*100);
+    $("selPosY").value=Math.round(STATE.table.y*100);$("selPosYV").textContent=Math.round(STATE.table.y*100);
+  }else{
+    const box=tObj.obj;
+    $("selSizeTitle").textContent="تصویر چوڑائی (Width %)";
+    const wPct=Math.round((box.w||.12)*100);
+    const hPct=Math.round((box.h||.15)*100);
+    $("selSize").min=4;$("selSize").max=65;$("selSize").value=wPct;
+    $("selSizeV").textContent=wPct+"%";
+    $("selHeight").min=4;$("selHeight").max=65;$("selHeight").value=hPct;
+    $("selHeightV").textContent=hPct+"%";
+    $("selPosX").value=Math.round(box.x*100);$("selPosXV").textContent=Math.round(box.x*100);
+    $("selPosY").value=Math.round(box.y*100);$("selPosYV").textContent=Math.round(box.y*100);
+  }
+}
+
+function renderDesignCards(){
+  const curCat=PERSONAL_MODES[STATE.modeKey]||PERSONAL_MODES.comp;
+  const catTitle=lang==="ur"?curCat.nameUr:curCat.nameEn;
+  $("varHeaderLbl").textContent=lang==="ur"
+    ?`2. "${catTitle}" کے 10 تیار کینوا ڈیزائن (کلک کریں)`
+    :`2. 10 Ready Canva Designs for "${catTitle}"`;
+
+  $("varGrid").innerHTML=curCat.variants.map((v,idx)=>{
+    const st=DESIGN_STYLES[idx];
+    return `<button type="button" class="tpl-card ${idx===STATE.varIdx?"on":""}" data-var="${idx}">
+      <div class="tpl-sw">
+        <div class="tpl-dots">
+          <span style="background:${st.c1}"></span>
+          <span style="background:${st.c2}"></span>
+        </div>
+        <span class="tpl-num">#${idx+1}</span>
+      </div>
+      <b>${lang==="ur"?v.vUr:v.vEn}</b>
+    </button>`;
+  }).join("");
+}
+
+function wrapTextLines(ctx,text,maxWidth){
+  const rawLines=String(text||"").split("\n");
+  const out=[];
+  for(const raw of rawLines){
+    const words=raw.split(" ");
+    let cur="";
+    for(const w of words){
+      const test=cur?cur+" "+w:w;
+      if(ctx.measureText(test).width>maxWidth&&cur){out.push(cur);cur=w}else cur=test;
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+function drawBorders(ctx,W,H){
+  const p=STATE.cPrimary,a=STATE.cAccent,b=STATE.border;
+  ctx.save();
+  if(b==="royal"){
+    ctx.strokeStyle=p;ctx.lineWidth=14;ctx.strokeRect(32,32,W-64,H-64);
+    ctx.strokeStyle=a;ctx.lineWidth=4;ctx.strokeRect(50,50,W-100,H-100);
+    ctx.lineWidth=2;ctx.strokeRect(60,60,W-120,H-120);
+    [[50,50,1,1],[W-50,50,-1,1],[50,H-50,1,-1],[W-50,H-50,-1,-1]].forEach(([cx,cy,dx,dy])=>{
+      ctx.fillStyle=a;ctx.beginPath();ctx.arc(cx+dx*18,cy+dy*18,10,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=p;ctx.lineWidth=3;ctx.strokeRect(cx,cy,dx*44,dy*44);
+    });
+  }else if(b==="modern"){
+    ctx.fillStyle=p;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(240,0);ctx.lineTo(0,240);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(W,H);ctx.lineTo(W-240,H);ctx.lineTo(W,H-240);ctx.closePath();ctx.fill();
+    ctx.fillStyle=a;
+    ctx.beginPath();ctx.moveTo(0,180);ctx.lineTo(180,0);ctx.lineTo(230,0);ctx.lineTo(0,230);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(W,H-180);ctx.lineTo(W-180,H);ctx.lineTo(W-230,H);ctx.lineTo(W,H-230);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=a;ctx.lineWidth=4;ctx.strokeRect(44,44,W-88,H-88);
+  }else if(b==="islamic"){
+    ctx.strokeStyle=a;ctx.lineWidth=10;ctx.strokeRect(32,32,W-64,H-64);
+    ctx.strokeStyle=p;ctx.lineWidth=4;ctx.strokeRect(50,50,W-100,H-100);
+    ctx.fillStyle=p;ctx.beginPath();
+    ctx.moveTo(W*.22,50);ctx.quadraticCurveTo(W*.5,112,W*.78,50);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=a;ctx.lineWidth=3;ctx.stroke();
+  }else if(b==="exec"){
+    ctx.fillStyle=p;ctx.fillRect(0,0,W,30);ctx.fillRect(0,H-30,W,30);
+    ctx.fillStyle=a;ctx.fillRect(0,30,W,8);ctx.fillRect(0,H-38,W,8);
+    ctx.strokeStyle=p;ctx.lineWidth=4;ctx.strokeRect(42,56,W-84,H-112);
+    ctx.strokeStyle=a;ctx.lineWidth=1.5;ctx.strokeRect(52,66,W-104,H-132);
+  }else if(b==="ribbon"){
+    ctx.strokeStyle=p;ctx.lineWidth=8;ctx.strokeRect(38,38,W-76,H-76);
+    ctx.strokeStyle=a;ctx.lineWidth=3;ctx.strokeRect(52,52,W-104,H-104);
+    ctx.fillStyle=p;
+    ctx.beginPath();ctx.moveTo(W-210,0);ctx.lineTo(W,0);ctx.lineTo(W,210);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,H-210);ctx.lineTo(0,H);ctx.lineTo(210,H);ctx.closePath();ctx.fill();
+  }else if(b==="polygon"){
+    ctx.fillStyle=p;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(300,0);ctx.lineTo(130,90);ctx.lineTo(0,210);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(W,H);ctx.lineTo(W-300,H);ctx.lineTo(W-130,H-90);ctx.lineTo(W,H-210);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=p;ctx.lineWidth=4;ctx.strokeRect(46,46,W-92,H-92);
+  }else if(b==="wave"){
+    ctx.fillStyle=p;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,90);ctx.quadraticCurveTo(W*.5,155,0,90);ctx.closePath();ctx.fill();
+    ctx.fillStyle=a;
+    ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W,H);ctx.lineTo(W,H-50);ctx.quadraticCurveTo(W*.5,H-95,0,H-50);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=a;ctx.lineWidth=3;ctx.strokeRect(42,42,W-84,H-84);
+  }else if(b==="vintage"){
+    ctx.strokeStyle=p;ctx.lineWidth=12;ctx.strokeRect(36,36,W-72,H-72);
+    ctx.strokeStyle=a;ctx.lineWidth=3;ctx.strokeRect(54,54,W-108,H-108);
+    [[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([cx,cy])=>{
+      ctx.strokeStyle=a;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,24,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=p;ctx.beginPath();ctx.arc(cx,cy,9,0,Math.PI*2);ctx.fill();
+    });
+  }else if(b==="pillar"){
+    ctx.fillStyle=p;ctx.fillRect(32,32,26,H-64);ctx.fillRect(W-58,32,26,H-64);
+    ctx.fillStyle=a;ctx.fillRect(64,32,6,H-64);ctx.fillRect(W-70,32,6,H-64);
+    ctx.fillStyle=p;ctx.fillRect(32,32,W-64,20);ctx.fillRect(32,H-52,W-64,20);
+    ctx.strokeStyle=a;ctx.lineWidth=3;ctx.strokeRect(80,62,W-160,H-124);
+  }else{
+    ctx.strokeStyle=p;ctx.lineWidth=5;ctx.strokeRect(40,40,W-80,H-80);
+    ctx.strokeStyle=a;ctx.lineWidth=2;ctx.strokeRect(52,52,W-104,H-104);
+    ctx.fillStyle=a;ctx.fillRect(W/2-140,37,280,8);ctx.fillRect(W/2-140,H-45,280,8);
+  }
+  ctx.restore();
+}
+
+function drawSeal(ctx,W,H){
+  if(STATE.seal==="none")return;
+  const cx=STATE.sealPos.x*W,cy=STATE.sealPos.y*H,R=Math.min(W,H)*(STATE.sealPos.r||.068);
+  ctx.save();
+  if(STATE.seal==="star"||STATE.seal==="laurel"){
+    ctx.fillStyle=STATE.cPrimary;
+    ctx.beginPath();ctx.moveTo(cx-R*.55,cy+R*.5);ctx.lineTo(cx-R*.85,cy+R*1.55);ctx.lineTo(cx-R*.35,cy+R*1.3);ctx.lineTo(cx-R*.1,cy+R*1.6);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx+R*.55,cy+R*.5);ctx.lineTo(cx+R*.85,cy+R*1.55);ctx.lineTo(cx+R*.35,cy+R*1.3);ctx.lineTo(cx+R*.1,cy+R*1.6);ctx.closePath();ctx.fill();
+    ctx.fillStyle=STATE.cAccent;ctx.beginPath();
+    const spikes=STATE.seal==="laurel"?32:24;
+    for(let i=0;i<spikes*2;i++){
+      const r=i%2===0?R:R*.84,ang=i*Math.PI/spikes;
+      const x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R*.68,0,Math.PI*2);ctx.stroke();
+  }else if(STATE.seal==="circle"){
+    ctx.strokeStyle=STATE.cAccent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=STATE.cPrimary;ctx.beginPath();ctx.arc(cx,cy,R*.68,0,Math.PI*2);ctx.fill();
+  }else if(STATE.seal==="shield"){
+    ctx.fillStyle=STATE.cAccent;ctx.beginPath();
+    ctx.moveTo(cx,cy-R);ctx.lineTo(cx+R*.85,cy-R*.45);ctx.lineTo(cx+R*.65,cy+R*.55);ctx.lineTo(cx,cy+R*1.05);
+    ctx.lineTo(cx-R*.65,cy+R*.55);ctx.lineTo(cx-R*.85,cy-R*.45);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=STATE.cPrimary;ctx.lineWidth=4;ctx.stroke();
+  }else if(STATE.seal==="hex"){
+    ctx.fillStyle=STATE.cPrimary;ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const ang=i*Math.PI/3-Math.PI/6;
+      const x=cx+Math.cos(ang)*R,y=cy+Math.sin(ang)*R;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle=STATE.cAccent;ctx.lineWidth=5;ctx.stroke();
+  }
+  ctx.fillStyle="#ffffff";
+  ctx.font=`700 ${Math.round(R*.28)}px 'Poppins','Noto Naskh Arabic',sans-serif`;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(STATE.sealText||"SEAL",cx,cy);
+  ctx.restore();
+  STATE._bboxes.push({type:"seal",id:"seal",x:cx-R*1.1,y:cy-R*1.1,w:R*2.2,h:R*2.5});
+}
+
+function tbOpt(tb){
+  return{hdrBg:tb.hdrBg||STATE.cPrimary,hdrBg2:tb.hdrBg2||STATE.cAccent,hdrTx:tb.hdrTx||"#ffffff",
+    rowBg1:tb.rowBg1||"#ffffff",rowBg2:tb.rowBg2||"#f1f5f9",rowTx:tb.rowTx||"#0f172a",
+    bd:tb.bdC||STATE.cPrimary,bw:tb.bdW==null?1.2:tb.bdW,al:tb.al||"center",op:tb.op==null?.92:tb.op,bold:tb.bold!==false};
+}
+function tbGeom(W,H){
+  const tb=STATE.table,tw=tb.w*W,cols=tb.colCount,rh=tb.rowH||34,th=(tb.hdrCount+tb.rowCount)*rh;
+  return{tw,cols,cw:tw/cols,rh,th,x0:tb.x*W-tw/2,y0:tb.y*H-th/2};
+}
+function drawTableOnCanvas(ctx,W,H){
+  const tb=STATE.table;
+  if(!tb||!tb.show)return;
+  ensureTableDimensions();
+  const o=tbOpt(tb),g=tbGeom(W,H),{tw,cols,cw,rh,th,x0,y0}=g;
+  const fs=tb.fontSize||18,pad=12;
+  const txX=c=>o.al==="left"?x0+c*cw+pad:o.al==="right"?x0+(c+1)*cw-pad:x0+c*cw+cw/2;
+  let curY=y0;
+  ctx.save();
+  ctx.textBaseline="middle";ctx.textAlign=o.al;
+  const rowDraw=(fill,alpha,txt,tc,font,vals)=>{
+    ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.fillRect(x0,curY,tw,rh);ctx.restore();
+    if(o.bw>0){
+      ctx.strokeStyle=o.bd;ctx.lineWidth=o.bw;ctx.strokeRect(x0,curY,tw,rh);
+      for(let c=1;c<cols;c++){ctx.beginPath();ctx.moveTo(x0+c*cw,curY);ctx.lineTo(x0+c*cw,curY+rh);ctx.stroke()}
+    }
+    ctx.fillStyle=tc;ctx.font=font;ctx.textAlign=o.al;
+    for(let c=0;c<cols;c++){
+      let s=String(vals[c]==null?"":vals[c]);
+      const mw=cw-pad*1.5;
+      while(s.length>1&&ctx.measureText(s).width>mw)s=s.slice(0,-1);
+      ctx.fillText(s,txX(c),curY+rh/2);
+    }
+    curY+=rh;
+  };
+  for(let h=0;h<tb.hdrCount;h++)
+    rowDraw(h===0?o.hdrBg:o.hdrBg2,1,0,o.hdrTx,`${o.bold?700:500} ${fs}px 'Poppins','Noto Naskh Arabic',sans-serif`,tb.headers[h]);
+  for(let r=0;r<tb.rowCount;r++)
+    rowDraw(r%2===0?o.rowBg1:o.rowBg2,o.op,0,o.rowTx,`${o.bold?600:400} ${fs-1}px 'Poppins','Noto Naskh Arabic',sans-serif`,tb.rows[r]);
+  ctx.restore();
+  STATE._bboxes.push({type:"table",id:"table",x:x0,y:y0,w:tw,h:th});
+}
+
+function drawSelectionBox(ctx,bb){
+  if(!bb)return;
+  ctx.save();
+  ctx.strokeStyle="#65a30d";
+  ctx.lineWidth=3;
+  ctx.setLineDash([7,4]);
+  ctx.strokeRect(bb.x,bb.y,bb.w,bb.h);
+  ctx.setLineDash([]);
+  ctx.fillStyle="#a3e635";
+  ctx.strokeStyle="#0f172a";
+  ctx.lineWidth=2;
+  const hs=14;
+  [[bb.x,bb.y],[bb.x+bb.w,bb.y],[bb.x,bb.y+bb.h],[bb.x+bb.w,bb.y+bb.h]].forEach(([hx,hy])=>{
+    ctx.fillRect(hx-hs/2,hy-hs/2,hs,hs);
+    ctx.strokeRect(hx-hs/2,hy-hs/2,hs,hs);
+  });
+  ctx.restore();
+}
+
+function drawCertificate(exportMode=false){
+  const cv=$("certCv");
+  const W=STATE.land?1400:990,H=STATE.land?990:1400;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext("2d");
+  STATE._bboxes=[];
+
+  ctx.fillStyle=STATE.cBg;ctx.fillRect(0,0,W,H);
+
+  ctx.save();
+  ctx.strokeStyle=STATE.cAccent;ctx.globalAlpha=0.06;ctx.lineWidth=8;
+  ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.28,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+
+  drawBorders(ctx,W,H);
+
+  const s1=STATE.elements.find(e=>e.key==="sig1"),s2=STATE.elements.find(e=>e.key==="sig2");
+  ctx.save();ctx.strokeStyle=STATE.cPrimary;ctx.lineWidth=2.5;
+  if(s1){ctx.beginPath();ctx.moveTo(s1.x*W-145,s1.y*H-28);ctx.lineTo(s1.x*W+145,s1.y*H-28);ctx.stroke()}
+  if(s2){ctx.beginPath();ctx.moveTo(s2.x*W-145,s2.y*H-28);ctx.lineTo(s2.x*W+145,s2.y*H-28);ctx.stroke()}
+  ctx.restore();
+
+  const nm=STATE.elements.find(e=>e.key==="name");
+  if(nm){
+    ctx.save();ctx.strokeStyle=STATE.cAccent;ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(nm.x*W-260,nm.y*H+38);ctx.lineTo(nm.x*W+260,nm.y*H+38);ctx.stroke();
+    ctx.restore();
+  }
+
+  if(STATE.logoImg){
+    const lw=STATE.logoPos.w*W,lh=STATE.logoPos.h*H,lx=STATE.logoPos.x*W-lw/2,ly=STATE.logoPos.y*H-lh/2;
+    dImg(ctx,STATE.logoImg,lx,ly,lw,lh,STATE.logoPos);
+    STATE._bboxes.push({type:"logo",id:"logo",x:lx,y:ly,w:lw,h:lh});
+  }
+  if(STATE.photoImg){
+    const pw=STATE.photoPos.w*W,ph=STATE.photoPos.h*H,px=STATE.photoPos.x*W-pw/2,py=STATE.photoPos.y*H-ph/2;
+    ctx.save();ctx.fillStyle="#fff";ctx.fillRect(px-4,py-4,pw+8,ph+8);
+    ctx.strokeStyle=STATE.cAccent;ctx.lineWidth=3;ctx.strokeRect(px-4,py-4,pw+8,ph+8);
+    dImg(ctx,STATE.photoImg,px,py,pw,ph,STATE.photoPos);ctx.restore();
+    STATE._bboxes.push({type:"photo",id:"photo",x:px-4,y:py-4,w:pw+8,h:ph+8});
+  }
+  if(STATE.sigImg){
+    const sw=STATE.sigPos.w*W,sh=STATE.sigPos.h*H,sx=STATE.sigPos.x*W-sw/2,sy=STATE.sigPos.y*H-sh/2;
+    dImg(ctx,STATE.sigImg,sx,sy,sw,sh,STATE.sigPos);
+    STATE._bboxes.push({type:"sig",id:"sig",x:sx,y:sy,w:sw,h:sh});
+  }
+  STATE.extraImgs.forEach(ex=>{
+    if(!ex.img)return;
+    const ew=ex.w*W,eh=ex.h*H,ex0=ex.x*W-ew/2,ey0=ex.y*H-eh/2;
+    dImg(ctx,ex.img,ex0,ey0,ew,eh,ex);
+    STATE._bboxes.push({type:"extraImg",id:ex.id,x:ex0,y:ey0,w:ew,h:eh});
+  });
+
+  drawTableOnCanvas(ctx,W,H);
+  drawSeal(ctx,W,H);
+
+  STATE.elements.forEach(el=>{
+    ctx.save();
+    const isWaveHdr=STATE.border==="wave"&&el.key==="org"&&Math.abs(el.y-.16)<.03;
+    const style=`${el.italic?"italic ":""}${el.bold?"700 ":"500 "}${el.size}px ${el.font}`;
+    ctx.font=style;
+    try{ctx.letterSpacing=(el.ls||0)+"px"}catch(_){}
+    ctx.globalAlpha=el.op==null?1:el.op;
+    ctx.fillStyle=isWaveHdr?"#ffffff":el.color;
+    ctx.textAlign=el.align||"center";
+    ctx.textBaseline="middle";
+    const maxW=W*.78;
+    const lines=wrapTextLines(ctx,el.caps?String(el.text).toUpperCase():el.text,maxW);
+    const lh=el.size*1.34;
+    const drawY=(isWaveHdr?.06:el.y);
+    const startY=drawY*H-((lines.length-1)*lh)/2;
+    let maxLineW=80;
+    lines.forEach((ln,i)=>{
+      const lw=ctx.measureText(ln).width;
+      if(lw>maxLineW)maxLineW=lw;
+      const yy=startY+i*lh,xx=el.x*W;
+      ctx.save();
+      if(el.fx==="shadow"){ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=8;ctx.shadowOffsetX=3;ctx.shadowOffsetY=4}
+      if(el.fx==="glow"){ctx.shadowColor=el.color;ctx.shadowBlur=22}
+      if(el.fx==="outline"){ctx.lineJoin="round";ctx.lineWidth=Math.max(2,el.size/12);ctx.strokeStyle=STATE.cAccent;ctx.strokeText(ln,xx,yy)}
+      ctx.fillText(ln,xx,yy);ctx.restore();
+      if(el.u||el.st){
+        const x0=(el.align==="left")?xx:(el.align==="right")?xx-lw:xx-lw/2;
+        ctx.save();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=Math.max(1.5,el.size/16);
+        if(el.u){ctx.beginPath();ctx.moveTo(x0,yy+el.size*.5);ctx.lineTo(x0+lw,yy+el.size*.5);ctx.stroke()}
+        if(el.st){ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x0+lw,yy);ctx.stroke()}
+        ctx.restore();
+      }
+    });
+    const bb={
+      type:"el",id:el.id,
+      x:el.x*W-(el.align==="left"?0:el.align==="right"?maxLineW:maxLineW/2)-14,
+      y:startY-el.size*.65-8,
+      w:maxLineW+28,
+      h:lines.length*lh+16
+    };
+    el._bbox=bb;
+    STATE._bboxes.push(bb);
+    ctx.restore();
+  });
+
+  if(!exportMode){
+    const activeBB=(STATE.noSel?null:STATE._bboxes.find(b=>b.type===STATE.selType&&b.id===STATE.selId));
+    if(activeBB)drawSelectionBox(ctx,activeBB);
+  }
+}
+
+function setFitMode(m){
+  STATE.fitMode=m;
+  const cv=$("certCv");
+  cv.classList.toggle("fit-page",m==="page");
+  cv.classList.toggle("fit-width",m==="width");
+  $("fitPageBtn").classList.toggle("on",m==="page");
+  $("fitWidthBtn").classList.toggle("on",m==="width");
+}
+$("fitPageBtn").onclick=()=>setFitMode("page");
+$("fitWidthBtn").onclick=()=>setFitMode("width");
+
+/* ماؤس یا ٹچ سے کسی بھی چیز کو سلیکٹ کریں، ادھر ادھر لے جائیں یا کونے سے سائز چھوٹا بڑا کریں */
+(function(){
+  const cv=$("certCv");
+  let drag=null;
+  const getPt=e=>{
+    const r=cv.getBoundingClientRect();
+    return{
+      x:(e.clientX-r.left)/r.width*cv.width,
+      y:(e.clientY-r.top)/r.height*cv.height,
+      nx:(e.clientX-r.left)/r.width,
+      ny:(e.clientY-r.top)/r.height
+    };
+  };
+  function hitCorner(bb,px,py){
+    const hs=18;
+    const corners=[["nw",bb.x,bb.y],["ne",bb.x+bb.w,bb.y],["sw",bb.x,bb.y+bb.h],["se",bb.x+bb.w,bb.y+bb.h]];
+    for(const [name,cx,cy] of corners){
+      if(Math.abs(px-cx)<=hs&&Math.abs(py-cy)<=hs)return name;
+    }
+    return null;
+  }
+  cv.addEventListener("pointerdown",e=>{
+    const p=getPt(e);
+    const activeBB=(STATE.noSel?null:STATE._bboxes.find(b=>b.type===STATE.selType&&b.id===STATE.selId));
+    if(activeBB){
+      const corner=hitCorner(activeBB,p.x,p.y);
+      if(corner){
+        pushUndo();
+        const tObj=getSelectedTarget();
+        drag={mode:"resize",corner,target:tObj,startNx:p.nx,startNy:p.ny,
+          origSize:tObj.obj.size||50,origW:tObj.obj.w||.12,origH:tObj.obj.h||.15,origR:tObj.obj.r||.068};
+        cv.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
+    for(let i=STATE._bboxes.length-1;i>=0;i--){
+      const bb=STATE._bboxes[i];
+      if(p.x>=bb.x&&p.x<=bb.x+bb.w&&p.y>=bb.y&&p.y<=bb.y+bb.h){
+        STATE.selType=bb.type;
+        STATE.selId=bb.id;
+        syncSelectedInspector();
+        const tObj=getSelectedTarget();
+        if(tObj){
+          pushUndo();
+          drag={mode:"move",target:tObj,ox:p.nx-tObj.obj.x,oy:p.ny-tObj.obj.y};
+          cv.setPointerCapture(e.pointerId);
+        }
+        drawCertificate();
+        return;
+      }
+    }
+  });
+  cv.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const p=getPt(e);
+    const obj=drag.target.obj;
+    if(drag.mode==="move"){
+      obj.x=Math.max(.03,Math.min(.97,p.nx-drag.ox));
+      obj.y=Math.max(.03,Math.min(.97,p.ny-drag.oy));
+      syncSelectedInspector();
+      drawCertificate();
+    }else if(drag.mode==="resize"){
+      const dx=(p.nx-drag.startNx)*(drag.corner.includes("w")?-1:1);
+      const dy=(p.ny-drag.startNy)*(drag.corner.includes("n")?-1:1);
+      const delta=dx+dy;
+      if(drag.target.type==="el"){
+        obj.size=Math.max(14,Math.min(125,Math.round(drag.origSize*(1+delta*1.8))));
+      }else if(drag.target.type==="seal"){
+        obj.r=Math.max(.03,Math.min(.16,drag.origR*(1+delta*1.8)));
+      }else if(drag.target.type==="table"){
+        obj.w=Math.max(.25,Math.min(.92,drag.origW+dx*1.6));
+      }else{
+        obj.w=Math.max(.04,Math.min(.65,drag.origW+dx*1.6));
+        obj.h=Math.max(.04,Math.min(.65,drag.origH+dy*1.6));
+      }
+      syncSelectedInspector();
+      drawCertificate();
+    }
+  });
+  ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=null}));
+})();
+
+/* منتخب چیز کو ڈیلیٹ کرنے کا مکمل فنکشن (تصویر، لوگو، دستخط، مہر، ٹیبل یا تحریر) */
+function deleteSelectedItem(){
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  pushUndo();
+  if(tObj.type==="logo"){STATE.logoImg=null}
+  else if(tObj.type==="photo"){STATE.photoImg=null}
+  else if(tObj.type==="sig"){STATE.sigImg=null}
+  else if(tObj.type==="seal"){STATE.seal="none";$("dSeal").value="none"}
+  else if(tObj.type==="table"){STATE.table.show=false;$("tblShowChk").checked=false}
+  else if(tObj.type==="extraImg"){
+    STATE.extraImgs=STATE.extraImgs.filter(x=>x.id!==STATE.selId);
+  }else if(tObj.type==="el"){
+    if(STATE.elements.length>1){
+      const delKey=tObj.obj.key;
+      STATE.elements=STATE.elements.filter(x=>x.id!==STATE.selId);
+      if(delKey&&$("f_"+delKey))$("f_"+delKey).value="";
+    }else{
+      tObj.obj.text="";
+    }
+  }
+  if(STATE.elements.length){
+    STATE.selType="el";STATE.selId=STATE.elements[0].id;
+  }
+  syncControlsFromState();
+  drawCertificate();
+  toast(t("delMsg"));
+}
+
+$("delElBtn").onclick=deleteSelectedItem;
+$("topDelBtn").onclick=deleteSelectedItem;
+$("delSelInspectorBtn").onclick=deleteSelectedItem;
+
+document.addEventListener("keydown",e=>{
+  if((e.key==="Delete"||e.key==="Backspace")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){
+    e.preventDefault();
+    deleteSelectedItem();
+  }
+});
+
+function nudgeSelected(dx,dy){
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  tObj.obj.x=Math.max(.02,Math.min(.98,(tObj.obj.x||.5)+dx));
+  tObj.obj.y=Math.max(.02,Math.min(.98,(tObj.obj.y||.5)+dy));
+  syncSelectedInspector();
+  drawCertificate();
+}
+$("nudgeLeft").onclick=()=>nudgeSelected(-.015,0);
+$("nudgeRight").onclick=()=>nudgeSelected(.015,0);
+$("nudgeUp").onclick=()=>nudgeSelected(0,-.015);
+$("nudgeDown").onclick=()=>nudgeSelected(0,.015);
+
+$("certModeSwitch").onchange=e=>{
+  pushUndo();
+  STATE.modeKey=e.target.value;
+  loadVariant(0,false);
+};
+
+$("varGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-var]");
+  if(b){pushUndo();loadVariant(+b.dataset.var,$("keepTextChk").checked)}
+});
+$("prevVarBtn").onclick=()=>{pushUndo();loadVariant((STATE.varIdx+9)%10,$("keepTextChk").checked)};
+$("nextVarBtn").onclick=()=>{pushUndo();loadVariant((STATE.varIdx+1)%10,$("keepTextChk").checked)};
+
+$("selText").addEventListener("input",e=>{
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  if(tObj.type==="el"){
+    tObj.obj.text=e.target.value;
+    if(tObj.obj.key&&$("f_"+tObj.obj.key))$("f_"+tObj.obj.key).value=tObj.obj.text;
+  }else if(tObj.type==="seal"){
+    STATE.sealText=e.target.value;
+    $("f_seal").value=STATE.sealText;
+  }
+  drawCertificate();
+});
+$("selFont").addEventListener("input",e=>{
+  const tObj=getSelectedTarget();
+  if(tObj&&tObj.type==="el"){tObj.obj.font=e.target.value;drawCertificate()}
+});
+$("selSize").addEventListener("input",e=>{
+  const v=+e.target.value;
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  if(tObj.type==="el"){
+    tObj.obj.size=v;$("selSizeV").textContent=v+"px";
+  }else if(tObj.type==="seal"){
+    STATE.sealPos.r=v/1000;$("selSizeV").textContent=v;
+  }else if(tObj.type==="table"){
+    STATE.table.w=v/100;$("selSizeV").textContent=v+"%";
+  }else{
+    tObj.obj.w=v/100;$("selSizeV").textContent=v+"%";
+  }
+  drawCertificate();
+});
+$("selHeight").addEventListener("input",e=>{
+  const v=+e.target.value;
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  if(tObj.type==="table"){
+    STATE.table.rowH=v;$("selHeightV").textContent=v+"px";
+  }else if(tObj.obj&&tObj.type!=="el"){
+    tObj.obj.h=v/100;$("selHeightV").textContent=v+"%";
+  }
+  drawCertificate();
+});
+$("selPosX").addEventListener("input",e=>{
+  const v=+e.target.value;$("selPosXV").textContent=v;
+  const tObj=getSelectedTarget();
+  if(tObj){tObj.obj.x=v/100;drawCertificate()}
+});
+$("selPosY").addEventListener("input",e=>{
+  const v=+e.target.value;$("selPosYV").textContent=v;
+  const tObj=getSelectedTarget();
+  if(tObj){tObj.obj.y=v/100;drawCertificate()}
+});
+$("selColor").addEventListener("input",e=>{
+  const tObj=getSelectedTarget();
+  if(tObj&&tObj.type==="el"){tObj.obj.color=e.target.value;drawCertificate()}
+});
+$("boldBtn").onclick=()=>{const tObj=getSelectedTarget();if(tObj&&tObj.type==="el"){tObj.obj.bold=!tObj.obj.bold;syncSelectedInspector();drawCertificate()}};
+$("italicBtn").onclick=()=>{const tObj=getSelectedTarget();if(tObj&&tObj.type==="el"){tObj.obj.italic=!tObj.obj.italic;syncSelectedInspector();drawCertificate()}};
+$("alignL").onclick=()=>{const tObj=getSelectedTarget();if(tObj&&tObj.type==="el"){tObj.obj.align="left";drawCertificate()}};
+$("alignC").onclick=()=>{const tObj=getSelectedTarget();if(tObj&&tObj.type==="el"){tObj.obj.align="center";drawCertificate()}};
+$("alignR").onclick=()=>{const tObj=getSelectedTarget();if(tObj&&tObj.type==="el"){tObj.obj.align="right";drawCertificate()}};
+
+["org","title","sub","name","meta","course","body","date","sig1","sig2"].forEach(k=>{
+  $("f_"+k).addEventListener("focus",()=>{
+    const el=STATE.elements.find(x=>x.key===k);
+    if(el){STATE.selType="el";STATE.selId=el.id;syncSelectedInspector();drawCertificate()}
+  });
+  $("f_"+k).addEventListener("input",e=>{
+    let el=STATE.elements.find(x=>x.key===k);
+    if(!el){
+      el={id:k,key:k,text:e.target.value,x:.5,y:.5,size:26,font:"Poppins, sans-serif",color:STATE.cPrimary,bold:true,italic:false,align:"center"};
+      STATE.elements.push(el);
+    }else{
+      el.text=e.target.value;
+    }
+    STATE.selType="el";STATE.selId=el.id;
+    $("selText").value=el.text;
+    drawCertificate();
+  });
+});
+$("f_seal").addEventListener("input",e=>{
+  STATE.sealText=e.target.value;
+  STATE.selType="seal";STATE.selId="seal";
+  syncSelectedInspector();drawCertificate();
+});
+
+["dBorder","dSeal","cPrimary","cAccent","cBg"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    STATE.border=$("dBorder").value;
+    STATE.seal=$("dSeal").value;
+    STATE.cPrimary=$("cPrimary").value;
+    STATE.cAccent=$("cAccent").value;
+    STATE.cBg=$("cBg").value;
+    drawCertificate();
+  });
+});
+
+$("addTxtBtn").onclick=()=>{
+  pushUndo();
+  const id="custom_"+Date.now();
+  STATE.elements.push({
+    id,key:"",text:lang==="ur"?"نئی تحریر (ایڈٹ کریں)":"New Custom Text",
+    x:.5,y:.5,size:30,font:"Poppins, sans-serif",color:STATE.cPrimary,bold:true,italic:false,align:"center"
+  });
+  STATE.selType="el";STATE.selId=id;syncSelectedInspector();drawCertificate();
+  $("selText").focus();
+};
+$("orientBtn").onclick=()=>{
+  STATE.land=!STATE.land;
+  $("orientLbl").textContent=STATE.land?"Landscape":"Portrait";
+  drawCertificate();
+};
+$("undoBtn").onclick=()=>{
+  if(!STATE.undo.length)return;
+  const s=JSON.parse(STATE.undo.pop());
+  Object.assign(STATE,s);syncControlsFromState();renderDesignCards();renderTableCellGrid();drawCertificate();
+};
+$("dupBtn").onclick=()=>{
+  const tObj=getSelectedTarget();
+  if(!tObj)return;
+  pushUndo();
+  if(tObj.type==="el"){
+    const copy={...tObj.obj,id:"dup_"+Date.now(),key:"",y:Math.min(.93,tObj.obj.y+.05)};
+    STATE.elements.push(copy);STATE.selType="el";STATE.selId=copy.id;
+  }else if(tObj.type==="extraImg"){
+    const copy={...tObj.obj,id:"img_"+Date.now(),x:Math.min(.9,tObj.obj.x+.06),y:Math.min(.9,tObj.obj.y+.06)};
+    STATE.extraImgs.push(copy);STATE.selType="extraImg";STATE.selId=copy.id;
+  }
+  syncSelectedInspector();drawCertificate();
+};
+
+function readImg(file,cb){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>cb(im);im.src=r.result};
+  r.readAsDataURL(file);
+}
+$("upLogo").onchange=e=>{
+  readImg(e.target.files[0],im=>{
+    pushUndo();STATE.logoImg=im;STATE.selType="logo";STATE.selId="logo";
+    syncSelectedInspector();drawCertificate();
+  });e.target.value="";
+};
+$("upPhoto").onchange=e=>{
+  readImg(e.target.files[0],im=>{
+    pushUndo();STATE.photoImg=im;STATE.selType="photo";STATE.selId="photo";
+    syncSelectedInspector();drawCertificate();
+  });e.target.value="";
+};
+$("upSig").onchange=e=>{
+  readImg(e.target.files[0],im=>{
+    pushUndo();STATE.sigImg=im;STATE.selType="sig";STATE.selId="sig";
+    syncSelectedInspector();drawCertificate();
+  });e.target.value="";
+};
+$("addExtraImg").onchange=e=>{
+  readImg(e.target.files[0],im=>{
+    pushUndo();
+    const id="img_"+Date.now();
+    STATE.extraImgs.push({id,img:im,x:.5,y:.5,w:.14,h:.18});
+    STATE.selType="extraImg";STATE.selId=id;
+    syncSelectedInspector();drawCertificate();
+  });e.target.value="";
+};
+$("clearImgsBtn").onclick=()=>{
+  pushUndo();STATE.logoImg=null;STATE.photoImg=null;STATE.sigImg=null;STATE.extraImgs=[];
+  syncSelectedInspector();drawCertificate();
+};
+
+async function makePdfBlob(cv,land){
+  const blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/jpeg",.95));
+  const b=new Uint8Array(await blob.arrayBuffer());
+  const Wm=land?297:210,Hm=land?210:297;
+  const W=(Wm/25.4*72).toFixed(2),H=(Hm/25.4*72).toFixed(2);
+  const enc=new TextEncoder(),parts=[],offs=[];let pos=0;
+  const add=x=>{if(typeof x==="string")x=enc.encode(x);parts.push(x);pos+=x.length};
+  const obj=(n,body)=>{offs[n]=pos;add(`${n} 0 obj\n${body}\nendobj\n`)};
+  add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Count 1 /Kids [3 0 R] >>");
+  const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`);
+  obj(4,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  offs[5]=pos;
+  add(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`);
+  add(b);add("\nendstream\nendobj\n");
+  const xr=pos;let x="xref\n0 6\n0000000000 65535 f \n";
+  for(let n=1;n<6;n++)x+=String(offs[n]).padStart(10,"0")+" 00000 n \n";
+  add(x+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+function saveBlob(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function toast(m){const x=$("toast");x.textContent=m;x.style.display="block";clearTimeout(x._t);x._t=setTimeout(()=>x.style.display="none",2400)}
+
+async function doDlPdf(){
+  drawCertificate(true);
+  const pdf=await makePdfBlob($("certCv"),STATE.land);
+  drawCertificate(false);
+  saveBlob(pdf,($("outName").value.trim()||"certificate")+".pdf");
+  toast(t("doneMsg"));
+}
+function doPrintCert(){
+  drawCertificate(true);
+  const url=$("certCv").toDataURL("image/jpeg",.96);
+  drawCertificate(false);
+  $("printRoot").innerHTML=`<div class="sheet ${STATE.land?"":"port"}"><img src="${url}"></div>`;
+  setTimeout(()=>window.print(),120);
+}
+$("dlPdfBtn").onclick=doDlPdf;
+$("topPdfBtn").onclick=doDlPdf;
+$("printBtn").onclick=doPrintCert;
+$("topPrintBtn").onclick=doPrintCert;
+$("dlPngBtn").onclick=()=>{
+  drawCertificate(true);
+  $("certCv").toBlob(b=>{
+    drawCertificate(false);
+    saveBlob(b,($("outName").value.trim()||"certificate")+".png");
+    toast(t("doneMsg"));
+  },"image/png");
+};
+
+function loadSavedList(){
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_certs")||"[]")}catch(e){}
+  const box=$("savedList");
+  if(!arr.length){box.innerHTML="";return}
+  box.innerHTML=arr.map((r,i)=>`<div class="rec"><b>${r.title}</b><div class="row"><button class="btn" data-open="${i}" type="button">📂</button><button class="btn danger" data-del="${i}" type="button">🗑</button></div></div>`).join("");
+}
+$("saveRecBtn").onclick=()=>{
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_certs")||"[]")}catch(e){}
+  const nm=STATE.elements.find(e=>e.key==="name")?.text||("Cert "+(arr.length+1));
+  arr.unshift({title:nm,state:{modeKey:STATE.modeKey,varIdx:STATE.varIdx,border:STATE.border,seal:STATE.seal,cPrimary:STATE.cPrimary,cAccent:STATE.cAccent,cBg:STATE.cBg,sealText:STATE.sealText,table:STATE.table,elements:STATE.elements,land:STATE.land,sealPos:STATE.sealPos}});
+  try{localStorage.setItem("cc_certs",JSON.stringify(arr.slice(0,20)))}catch(e){}
+  loadSavedList();toast(t("savedMsg"));
+};
+$("savedList").addEventListener("click",e=>{
+  let arr=[];try{arr=JSON.parse(localStorage.getItem("cc_certs")||"[]")}catch(_){}
+  const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+  if(o&&arr[+o.dataset.open]){
+    Object.assign(STATE,arr[+o.dataset.open].state);
+    syncControlsFromState();renderDesignCards();renderTableCellGrid();drawCertificate();
+  }
+  if(d){
+    arr.splice(+d.dataset.del,1);
+    try{localStorage.setItem("cc_certs",JSON.stringify(arr))}catch(_){}
+    loadSavedList();
+  }
+});
+
+$("backHomeBtn").onclick=()=>goPage("../home");
+
+const PAL=[
+  {bg1:"#070b10",bg2:"#101822",card:"#111923",card2:"#172230",topbar:"rgba(11,16,24,.96)",stage:"#0b1118",input:"#182433",btn:"#1a2636",nodeOn1:"#1e3a24",text:"#f1f5f9",heading:"#ffffff",muted:"#94a3b8",gold:"#a3e635",accentSoft:"rgba(163,230,53,.18)",accentText:"#d9f99d",goldBtnText:"#071202",line:"rgba(255,255,255,.15)",sbTrack:"#0b1118",sbThumb:"#65a30d",sw:"#111923"},
+  {bg1:"#edf2f7",bg2:"#f8fafc",card:"#ffffff",card2:"#f1f5f9",topbar:"rgba(255,255,255,.96)",stage:"#cbd5e1",input:"#f1f5f9",btn:"#e2e8f0",nodeOn1:"#dcfce7",text:"#0f172a",heading:"#020617",muted:"#475569",gold:"#15803d",accentSoft:"#dcfce7",accentText:"#14532d",goldBtnText:"#ffffff",line:"rgba(15,23,42,.18)",sbTrack:"#cbd5e1",sbThumb:"#334155",sw:"#ffffff"},
+  {bg1:"#071326",bg2:"#0d2142",card:"#0f2547",card2:"#16325e",topbar:"rgba(10,23,46,.96)",stage:"#091933",input:"#173564",btn:"#1b3d73",nodeOn1:"#0c4a6e",text:"#e0f2fe",heading:"#ffffff",muted:"#93c5fd",gold:"#38bdf8",accentSoft:"rgba(56,189,248,.22)",accentText:"#bae6fd",goldBtnText:"#041326",line:"rgba(147,197,253,.22)",sbTrack:"#071326",sbThumb:"#38bdf8",sw:"#1d4ed8"},
+  {bg1:"#f3ede2",bg2:"#faf6f0",card:"#fffdf9",card2:"#f4ece1",topbar:"rgba(255,253,249,.96)",stage:"#dcd0be",input:"#f3ece0",btn:"#e8dfd1",nodeOn1:"#fef3c7",text:"#291811",heading:"#1c0f0a",muted:"#6b4c3b",gold:"#b45309",accentSoft:"#fef3c7",accentText:"#78350f",goldBtnText:"#ffffff",line:"rgba(120,53,15,.22)",sbTrack:"#dcd0be",sbThumb:"#78350f",sw:"#f59e0b"}
+];
+let pal=0;try{pal=+localStorage.getItem("pal")||0}catch(e){}
+function applyPal(){
+  const p=PAL[pal]||PAL[0],r=document.documentElement.style;
+  r.setProperty("--bg1",p.bg1);r.setProperty("--bg2",p.bg2);r.setProperty("--card",p.card);r.setProperty("--card2",p.card2);
+  r.setProperty("--topbar-bg",p.topbar);r.setProperty("--stage-bg",p.stage);r.setProperty("--input-bg",p.input);r.setProperty("--btn-bg",p.btn);
+  r.setProperty("--node-on1",p.nodeOn1);r.setProperty("--text",p.text);r.setProperty("--heading",p.heading);r.setProperty("--muted",p.muted);
+  r.setProperty("--gold",p.gold);r.setProperty("--accent-soft",p.accentSoft);r.setProperty("--accent-text",p.accentText);
+  r.setProperty("--gold-btn-text",p.goldBtnText);r.setProperty("--line",p.line);r.setProperty("--sb-track",p.sbTrack);r.setProperty("--sb-thumb",p.sbThumb);
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir="ltr";
+  document.documentElement.setAttribute("data-dir",lang==="ur"?"rtl":"ltr");
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  syncControlsFromState();renderDesignCards();applyPal();if(window.renderAllUI)renderAllUI();
+}
+
+const urlP=new URLSearchParams(location.search);
+let initType=urlP.get("type")||"";
+let initIdx=urlP.has("i")?+urlP.get("i"):-1;
+if(!initType&&initIdx<0){
+  try{
+    initType=localStorage.getItem("cc_docType")||"";
+    initIdx=+(localStorage.getItem("cc_selI")||0);
+  }catch(e){}
+}
+STATE.modeKey=(initType==="char"||initIdx===18)?"char":"comp";
+/* भाषा और रंग सिर्फ होम से बदलते हैं — यहाँ सिर्फ पढ़कर लागू होते हैं */
+function syncFromHome(){
+  let nl="ur",np=0;
+  try{nl=localStorage.getItem("lang")||"ur";np=+localStorage.getItem("pal")||0}catch(e){}
+  if(np!==pal){pal=np;applyPal()}
+  if(nl!==lang){lang=nl;applyLang()}
+}
+window.addEventListener("storage",syncFromHome);
+window.addEventListener("pageshow",syncFromHome);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFromHome()});
+
+/* ======================================================================
+   کینوا جیسا نیا شیل: گیلری ← ملتے جلتے ڈیزائن ← ایڈیٹر
+   (سرٹیفیکیٹ بنانے کا پرانا انجن اوپر جوں کا توں ہے، صرف شکل اور راستہ نیا ہے)
+   ====================================================================== */
+Object.assign(TXT.ur,{
+  gContinue:"جاری رکھیں",gHeroTitle:"آپ کون سا سرٹیفیکیٹ بنانا چاہتے ہیں؟",
+  gHeroSub:"کوئی بھی ٹیمپلیٹ چنیں، اس جیسے مزید ڈیزائن دیکھیں، پھر نام اور تفصیل لکھیں اور PDF ڈاؤن لوڈ کریں۔",
+  gBlank:"خالی سرٹیفیکیٹ بنائیں",gMine:"آپ کے محفوظ ڈیزائن",gAll:"سرٹیفیکیٹ ٹیمپلیٹس",gNoRes:"کوئی ٹیمپلیٹ نہیں ملا — دوسرا لفظ آزمائیں۔",
+  gSearchPh:"ٹیمپلیٹ تلاش کریں — مثلاً ٹائپنگ، کریکٹر، ایوارڈ…",pSearch:"ٹیمپلیٹ تلاش کریں",
+  chipAll:"سب",chipComp:"کورس / ڈپلومہ",chipAward:"ایوارڈ / میرٹ",chipChar:"کریکٹر سرٹیفیکیٹ",chipUrdu:"اردو / اسلامی",chipGold:"گولڈ",chipModern:"ماڈرن",chipClassic:"کلاسک",
+  dBack:"ٹیمپلیٹس",dCustomize:"یہ ٹیمپلیٹ ایڈٹ کریں",dFormat:"A4 سائز • مفت • PDF اور PNG ڈاؤن لوڈ",dMore:"اس جیسے مزید ڈیزائن",dMoreHint:"کسی بھی ڈیزائن پر کلک کریں، ایڈیٹر کھل جائے گا",
+  dl:"ڈاؤن لوڈ",dlTitle:"فائل کی قسم چنیں",save:"محفوظ",
+  tabDesign:"ڈیزائن",tabDetails:"تحریر",tabElements:"عناصر",tabText:"ٹیکسٹ",tabUploads:"اپلوڈ",tabProjects:"محفوظ",
+  pt_design:"ٹیمپلیٹس اور اسٹائل",pt_details:"سرٹیفیکیٹ کی تحریر",pt_elements:"عناصر",pt_text:"ٹیکسٹ",pt_uploads:"اپلوڈ",pt_projects:"میرے ڈیزائن",
+  subTemplates:"ٹیمپلیٹس",subStyles:"اسٹائل",pPalettes:"رنگوں کے تیار سیٹ",pBorders:"بارڈر / فریم (10 اسٹائل)",pSeals:"مہر / بیج",pColors:"اپنی مرضی کے رنگ",pPage:"صفحے کا رخ (Resize)",
+  detHint:"یہاں سے سرٹیفیکیٹ کی تحریر بدلیں، یا سیدھا سرٹیفیکیٹ پر کلک کر کے ایڈٹ کریں۔",
+  elSeal:"مہر / بیج",elTableTitle:"ٹیبل / جدول",tblBtn:"ٹیبل شامل کریں",secTableS:"ٹیبل کے آپشن (ہیڈر، کالم، رو)",showTbl:"سرٹیفیکیٹ پر ٹیبل دکھائیں",hideTbl:"ٹیبل ہٹائیں",
+  hdrCountLbl:"ہیڈر",colCountLbl:"کالم",rowCountLbl:"قطاریں",tblUpd:"اپڈیٹ",tblCellsLbl:"خانے بھریں (سبز = ہیڈر)",
+  txHeading:"عنوان شامل کریں",txSub:"ذیلی عنوان شامل کریں",txBody:"عام تحریر شامل کریں",txCombos:"فونٹ کومبی نیشن",
+  txHint:"تحریر کو سرٹیفیکیٹ پر انگلی یا ماؤس سے کھینچ کر کہیں بھی رکھیں۔ اس پر کلک کریں تو اوپر کی بار میں فونٹ، رنگ اور سائز کے آپشن آ جاتے ہیں۔",
+  upHint:"تصویر لگانے کے بعد اسے کھینچ کر جگہ بدلیں، کونے پکڑ کر سائز بدلیں یا اوپر کی بار سے ڈیلیٹ کریں۔",clrImgs:"تمام تصاویر ہٹائیں",
+  prjNone:"ابھی کوئی ڈیزائن محفوظ نہیں۔",cxHint:"سرٹیفیکیٹ کی کسی بھی تحریر، مہر یا تصویر پر کلک کریں — اس کے آپشن یہاں آ جائیں گے",
+  cxSize:"سائز",cxEditTable:"ٹیبل ایڈٹ",cxPosSize:"جگہ اور سائز",dup:"کاپی",delSel:"ڈیلیٹ",cxDone:"مکمل",
+  objHeight:"اونچائی",posX:"دائیں بائیں (X)",posY:"اوپر نیچے (Y)",
+  typeText:"تحریر",typeSeal:"مہر",typeLogo:"لوگو",typePhoto:"فوٹو",typeSig:"دستخط",typeImg:"تصویر",typeTable:"ٹیبل",
+  newHeading:"آپ کا عنوان",newSub:"ذیلی عنوان",newBody:"یہاں تحریر لکھیں",undoMsg:"واپس کر دیا",
+  land:"افقی (Landscape)",port:"عمودی (Portrait)",
+  s_star:"ستارہ",s_circle:"سرکاری مہر",s_shield:"شیلڈ",s_laurel:"لوریل",s_hex:"ہیکسا میڈل",s_none:"بغیر مہر",
+  tCat_comp:"کورس / ڈپلومہ",tCat_char:"کریکٹر سرٹیفیکیٹ"
+});
+Object.assign(TXT.en,{
+  gContinue:"Continue",gHeroTitle:"What kind of certificate do you want to make?",
+  gHeroSub:"Pick any template, see more designs like it, then type the name and details and download the PDF.",
+  gBlank:"Create blank certificate",gMine:"Your saved designs",gAll:"Certificate templates",gNoRes:"No template found — try another word.",
+  gSearchPh:"Search templates — e.g. typing, character, award…",pSearch:"Search templates",
+  chipAll:"All",chipComp:"Course / Diploma",chipAward:"Award / Merit",chipChar:"Character",chipUrdu:"Urdu / Islamic",chipGold:"Gold",chipModern:"Modern",chipClassic:"Classic",
+  dBack:"Templates",dCustomize:"Customize this template",dFormat:"A4 size • Free • PDF & PNG download",dMore:"More designs like this",dMoreHint:"Click any design to open the editor",
+  dl:"Download",dlTitle:"Choose file type",save:"Save",
+  tabDesign:"Design",tabDetails:"Text",tabElements:"Elements",tabText:"Add text",tabUploads:"Uploads",tabProjects:"Saved",
+  pt_design:"Templates & styles",pt_details:"Certificate text",pt_elements:"Elements",pt_text:"Add text",pt_uploads:"Uploads",pt_projects:"My designs",
+  subTemplates:"Templates",subStyles:"Styles",pPalettes:"Ready colour palettes",pBorders:"Borders / frames (10 styles)",pSeals:"Seal / badge",pColors:"Custom colours",pPage:"Page orientation (Resize)",
+  detHint:"Edit the certificate text here, or just click on the certificate itself.",
+  elSeal:"Seal / badge",elTableTitle:"Table",tblBtn:"Add a table",secTableS:"Table options (headers, columns, rows)",showTbl:"Show table on certificate",hideTbl:"Remove table",
+  hdrCountLbl:"Headers",colCountLbl:"Columns",rowCountLbl:"Rows",tblUpd:"Update",tblCellsLbl:"Fill cells (green = header)",
+  txHeading:"Add a heading",txSub:"Add a subheading",txBody:"Add a little body text",txCombos:"Font combinations",
+  txHint:"Drag any text anywhere on the certificate. Click it and the top bar shows font, colour and size options.",
+  upHint:"After adding, drag the image on the certificate, resize it from the corners, or delete it from the top bar.",clrImgs:"Remove all images",
+  prjNone:"No saved designs yet.",cxHint:"Click any text, seal or picture on the certificate — its options appear here",
+  cxSize:"Size",cxEditTable:"Edit table",cxPosSize:"Position & size",dup:"Copy",delSel:"Delete",cxDone:"Done",
+  objHeight:"Height",posX:"Horizontal (X)",posY:"Vertical (Y)",
+  typeText:"Text",typeSeal:"Seal",typeLogo:"Logo",typePhoto:"Photo",typeSig:"Signature",typeImg:"Image",typeTable:"Table",
+  newHeading:"Your heading",newSub:"Subheading",newBody:"Type your text here",undoMsg:"Undone",
+  land:"Landscape",port:"Portrait",
+  s_star:"Star",s_circle:"Stamp",s_shield:"Shield",s_laurel:"Laurel",s_hex:"Hexagon",s_none:"No seal",
+  tCat_comp:"Course / Diploma",tCat_char:"Character certificate"
+});
+
+const isMobile=()=>window.matchMedia("(max-width:820px)").matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* منتخب چیز نہ ہو (خالی جگہ پر کلک) کی حالت */
+STATE.noSel=true;STATE.redo=[];
+(function(){let v=STATE.selId;Object.defineProperty(STATE,"selId",{get(){return v},set(x){v=x;STATE.noSel=false},enumerable:true,configurable:true})})();
+
+/* ---------- ٹیمپلیٹس کی فہرست (2 قسمیں × 10 ڈیزائن) ---------- */
+const ITEMS=[];["comp","char"].forEach(m=>{for(let k=0;k<10;k++)ITEMS.push({mode:m,idx:k})});
+const STYLE_TAGS=[["gold","classic"],["modern"],["classic"],["gold"],["modern"],["modern"],["modern"],["classic"],["classic"],["gold"]];
+const AWARD_IDX={comp:[3,6],char:[]},URDU_IDX={comp:[8],char:[6]};
+function tagsOf(i){const it=ITEMS[i],a=[it.mode];if(AWARD_IDX[it.mode].includes(it.idx))a.push("award");if(URDU_IDX[it.mode].includes(it.idx))a.push("urdu");return a.concat(STYLE_TAGS[it.idx])}
+const CHIPS=[["all","chipAll"],["comp","chipComp"],["award","chipAward"],["char","chipChar"],["urdu","chipUrdu"],["gold","chipGold"],["modern","chipModern"],["classic","chipClassic"]];
+const varOf=i=>PERSONAL_MODES[ITEMS[i].mode].variants[ITEMS[i].idx];
+const dName=i=>{const v=varOf(i);return lang==="ur"?v.vUr:v.vEn};
+const catName=i=>{const c=PERSONAL_MODES[ITEMS[i].mode];return lang==="ur"?c.nameUr:c.nameEn};
+const styleOf=i=>DESIGN_STYLES[ITEMS[i].idx];
+function matchItem(i,q,chip){
+  if(chip&&chip!=="all"&&!tagsOf(i).includes(chip))return false;
+  if(!q)return true;
+  const v=varOf(i),c=PERSONAL_MODES[ITEMS[i].mode];
+  const hay=[v.vUr,v.vEn,v.course,v.title||c.title,v.body,c.nameUr,c.nameEn,styleOf(i).nameEn,styleOf(i).nameUr,tagsOf(i).join(" ")].join(" ").toLowerCase();
+  return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
+const itemIndex=()=>(STATE.modeKey==="char"?10:0)+STATE.varIdx;
+
+/* ---------- ٹیمپلیٹ کی اسنیپ شاٹ (بغیر UI بدلے) ---------- */
+function itemSnap(i){
+  const it=ITEMS[i],cat=PERSONAL_MODES[it.mode],v=varOf(i),st=styleOf(i);
+  const f={org:v.org||cat.org,title:v.title||cat.title,sub:v.subTitle||cat.subTitle,name:v.name||cat.name,meta:v.meta||cat.meta,course:v.course,body:v.body,
+    date:`Date: 20 Oct 2026   |   Cert No: CC-${20260+it.idx}`,sig1:v.sig1||cat.sig1,sig2:v.sig2||cat.sig2};
+  const isUr=/[؀-ۿ]/.test(f.title)||/[؀-ۿ]/.test(f.course);
+  const sp=STATE.cPrimary,sa=STATE.cAccent;STATE.cPrimary=st.c1;STATE.cAccent=st.c2;
+  let els;try{els=makeElementsFromFields(f,isUr,it.idx)}finally{STATE.cPrimary=sp;STATE.cAccent=sa}
+  return{modeKey:it.mode,varIdx:it.idx,border:st.border,seal:st.seal,cPrimary:st.c1,cAccent:st.c2,cBg:st.bg,sealText:v.seal,sealPos:{x:st.sealX,y:st.sealY,r:.068},elements:els,table:Object.assign({},STATE.table,{show:false}),land:true};
+}
+const SNAP_KEYS=["modeKey","varIdx","border","seal","cPrimary","cAccent","cBg","sealText","sealPos","elements","table","land","logoImg","photoImg","sigImg","extraImgs","selType","selId"];
+function renderSnap(snap,w,q){
+  const keep={};SNAP_KEYS.forEach(k=>keep[k]=STATE[k]);const kn=STATE.noSel;
+  try{
+    Object.assign(STATE,{logoImg:null,photoImg:null,sigImg:null,extraImgs:[],land:true},snap);
+    STATE.table=Object.assign({},STATE.table,{show:false});
+    STATE.noSel=true;
+    drawCertificate(true);
+    const cv=$("certCv"),o=document.createElement("canvas");o.width=w;o.height=Math.round(w*cv.height/cv.width);
+    const c=o.getContext("2d");c.imageSmoothingQuality="high";c.drawImage(cv,0,0,o.width,o.height);
+    return o.toDataURL("image/jpeg",q||.82);
+  }finally{Object.assign(STATE,keep);STATE.noSel=kn;drawCertificate(false)}
+}
+function loadFontsFirst(){
+  const f=document.fonts;if(!f||!f.load)return Promise.resolve();
+  const specs=["700 20px Poppins","500 20px Poppins","700 20px 'Playfair Display'","italic 700 20px 'Playfair Display'","700 20px 'Noto Naskh Arabic'","500 20px 'Noto Naskh Arabic'"];
+  return Promise.race([Promise.all(specs.map(s=>f.load(s,"Aa ابج").catch(()=>0))),new Promise(r=>setTimeout(r,3000))]);
+}
+const THUMBS={},BIG={};let THUMBS_READY=false;
+function buildThumbs(){
+  let i=0;
+  const step=()=>{
+    const t0=performance.now();
+    while(i<ITEMS.length&&performance.now()-t0<40){try{THUMBS[i]=renderSnap(itemSnap(i),480)}catch(e){THUMBS[i]=""}i++}
+    refreshGrids();
+    if(i<ITEMS.length)setTimeout(step,0);else{THUMBS_READY=true;renderMine()}
+  };
+  step();
+}
+function refreshGrids(){renderGallery();renderDesignCards();if(curView==="detail")renderDetailMore()}
+const thumbHTML=i=>THUMBS[i]?`<img src="${THUMBS[i]}" alt="" draggable="false">`:"";
+
+/* ---------- ویو (صفحات) بدلنا ---------- */
+let curView="gallery",EDITOR_STARTED=false,detIdx=0;
+function showView(v){
+  curView=v;
+  ["Gallery","Detail","Editor"].forEach(n=>$("view"+n).classList.toggle("hide",n.toLowerCase()!==v));
+  document.body.dataset.view=v;
+  if(v!=="editor")closePops();
+  if(v==="editor")requestAnimationFrame(()=>{applyZoom();setTimeout(applyZoom,120)});
+  $("gContinueBtn").style.display=(EDITOR_STARTED&&v==="gallery")?"inline-flex":"none";
+}
+function nav(v,idx,replace){
+  try{const st={v,idx:idx==null?null:idx},h="#"+v+(idx!=null?"-"+idx:"");if(replace)history.replaceState(st,"",h);else history.pushState(st,"",h)}catch(e){}
+  showView(v);
+}
+window.addEventListener("popstate",e=>{
+  const s=e.state||{v:"gallery"};
+  if(s.v==="detail"&&s.idx!=null){renderDetail(s.idx);showView("detail");return}
+  if(s.v==="editor"){EDITOR_STARTED?showView("editor"):showView("gallery");return}
+  showView("gallery");
+});
+
+/* ---------- 1. گیلری ---------- */
+let gChip="all",pChip="all";
+if(STATE.modeKey==="char")gChip="char";
+function cardHTML(i,attr,label){
+  return `<button type="button" class="tcard" ${attr}="${i}"><span class="tthumb">${thumbHTML(i)}<span class="tnum">#${i+1}</span><span class="tover"><span>${label}</span></span></span><span class="tname">${esc(dName(i))}</span><span class="tsub">${esc(catName(i))}</span></button>`;
+}
+function chipsHTML(cur){return CHIPS.map(([k,key])=>`<button type="button" class="chip ${k===cur?"on":""}" data-chip="${k}">${t(key)}</button>`).join("")}
+function renderGallery(){
+  const q=$("gSearch").value.trim().toLowerCase();
+  $("gSearchClr").classList.toggle("hide",!q);
+  $("gChips").innerHTML=chipsHTML(gChip);
+  const list=ITEMS.map((_,i)=>i).filter(i=>matchItem(i,q,gChip));
+  $("gGrid").innerHTML=list.map(i=>cardHTML(i,"data-g",t("gView"))).join("");
+  $("gEmpty").classList.toggle("hide",list.length>0);
+  $("gCount").textContent=list.length+" / "+ITEMS.length;
+  renderMine();
+}
+function savedArr(){try{return JSON.parse(localStorage.getItem("cc_certs")||"[]")}catch(e){return[]}}
+const MINE={};
+function renderMine(){
+  const arr=savedArr();
+  $("gMineWrap").classList.toggle("hide",!arr.length);
+  const sn=$("savedNone");if(sn)sn.classList.toggle("hide",!!arr.length);
+  if(!arr.length)return;
+  $("gMine").innerHTML=arr.map((r,i)=>{
+    const key=r.title+"|"+i+"|"+JSON.stringify(r.state||{}).length;
+    if(THUMBS_READY&&MINE[key]===undefined){try{MINE[key]=renderSnap(r.state,420)}catch(e){MINE[key]=""}}
+    return `<div class="tcard" data-saved="${i}" role="button" tabindex="0"><button type="button" class="tdel" data-del-saved="${i}" title="Delete">✕</button><span class="tthumb">${MINE[key]?`<img src="${MINE[key]}" alt="">`:""}</span><span class="tname">${esc(r.title)}</span></div>`;
+  }).join("");
+}
+$("gSearch").addEventListener("input",renderGallery);
+$("gSearchClr").onclick=()=>{$("gSearch").value="";renderGallery();$("gSearch").focus()};
+$("gChips").addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(b){gChip=b.dataset.chip;renderGallery()}});
+$("gGrid").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)openDetail(+b.dataset.g)});
+$("gMine").addEventListener("click",e=>{
+  const del=e.target.closest("[data-del-saved]");
+  if(del){e.stopPropagation();const arr=savedArr();arr.splice(+del.dataset.delSaved,1);try{localStorage.setItem("cc_certs",JSON.stringify(arr))}catch(_){}loadSavedList();return}
+  const c=e.target.closest("[data-saved]");
+  if(c){const r=savedArr()[+c.dataset.saved];if(r){
+    Object.assign(STATE,r.state,{logoImg:null,photoImg:null,sigImg:null,extraImgs:[],land:r.state.land!==false});
+    syncControlsFromState();renderDesignCards();renderTableCellGrid();drawCertificate();enterEditor();
+  }}
+});
+$("gBlankBtn").onclick=()=>{
+  pushUndo();STATE.modeKey="comp";$("keepTextChk").checked=false;loadVariant(9,false);
+  STATE.elements=[];STATE.seal="none";STATE.table.show=false;STATE.logoImg=STATE.photoImg=STATE.sigImg=null;STATE.extraImgs=[];
+  syncControlsFromState();renderTableCellGrid();drawCertificate();enterEditor();
+};
+$("gContinueBtn").onclick=()=>nav("editor");
+
+/* ---------- 2. تفصیل: منتخب ڈیزائن اور اس جیسے مزید ڈیزائن ---------- */
+function hueOf(hex){const n=parseInt(String(hex).replace("#",""),16)||0,r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0;if(mx!==mn){const d=mx-mn;h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return h}
+function simScore(a,b){
+  const A=ITEMS[a],B=ITEMS[b],SA=styleOf(a),SB=styleOf(b);let s=0;
+  tagsOf(a).forEach(x=>{if(tagsOf(b).includes(x))s+=2});
+  if(A.idx===B.idx)s+=4;
+  if(A.mode===B.mode)s+=1.5;
+  let dh=Math.abs(hueOf(SA.c1)-hueOf(SB.c1));dh=Math.min(dh,360-dh);s+=Math.max(0,3-dh/30);
+  return s;
+}
+function similarTo(i){return ITEMS.map((_,k)=>k).filter(k=>k!==i).sort((a,b)=>simScore(i,b)-simScore(i,a)||a-b).slice(0,12)}
+function renderDetailMore(){$("dMoreGrid").innerHTML=similarTo(detIdx).map(i=>cardHTML(i,"data-edit",t("gEditS"))).join("")}
+function renderDetail(i){
+  detIdx=i;const st=styleOf(i);
+  if(!BIG[i]){try{BIG[i]=renderSnap(itemSnap(i),900,.9)}catch(e){BIG[i]=THUMBS[i]||""}}
+  $("dImg").src=BIG[i];
+  $("dNum").textContent="#"+(i+1);
+  $("dTitle").textContent=dName(i);
+  $("dSub").textContent=catName(i);
+  $("dSw").innerHTML=[st.c1,st.c2,st.bg].map(c=>`<i style="background:${c}" title="${c}"></i>`).join("");
+  $("dTags").innerHTML=tagsOf(i).map(k=>`<span class="tag">${t((CHIPS.find(c=>c[0]===k)||["","chipAll"])[1])}</span>`).join("");
+  renderDetailMore();
+}
+TXT.ur.gEditS="ایڈٹ کریں";TXT.en.gEditS="Edit";TXT.ur.gView="دیکھیں";TXT.en.gView="View";
+function openDetail(i){renderDetail(i);nav("detail",i);$("dScroll").scrollTop=0}
+$("dBackBtn").onclick=()=>{try{if(history.state&&history.state.v==="detail"){history.back();return}}catch(e){}nav("gallery")};
+$("dEditBtn").onclick=$("dEditTopBtn").onclick=()=>openEditorWith(detIdx);
+$("dMoreGrid").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openEditorWith(+b.dataset.edit)});
+$("dImg").onclick=()=>openEditorWith(detIdx);
+
+/* ---------- 3. ایڈیٹر میں داخلہ ---------- */
+function applyItem(i){
+  const it=ITEMS[i];pushUndo();STATE.modeKey=it.mode;
+  loadVariant(it.idx,EDITOR_STARTED&&$("keepTextChk").checked);
+}
+function enterEditor(){
+  EDITOR_STARTED=true;STATE.noSel=true;syncSelectedInspector();
+  nav("editor");
+  if(isMobile())closePanel();else openTab("design");
+  drawCertificate();
+}
+function openEditorWith(i){applyItem(i);enterEditor()}
+$("eBackBtn").onclick=()=>{closePops();try{if(history.state&&history.state.v==="editor"){history.back();return}}catch(e){}nav("gallery")};
+
+/* ---------- سائیڈ پینل / ٹیبز ---------- */
+let curTab=null;
+function updatePanelTitle(){$("panelTitle").textContent=curTab?t("pt_"+curTab):""}
+function openTab(name){
+  curTab=name;document.body.classList.add("panel-open");
+  document.querySelectorAll("#sidePanel .pane[data-pane]").forEach(p=>p.classList.toggle("on",p.dataset.pane===name));
+  document.querySelectorAll("#rail .rb").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  $("sidePanel").classList.remove("closed");updatePanelTitle();closePops();
+  if(name==="design"){renderDesignCards();renderStyles()}
+  if(name==="elements")renderStyles();
+  if(name==="text")renderCombos();
+  setTimeout(applyZoom,30);
+}
+function closePanel(){
+  curTab=null;document.body.classList.remove("panel-open");$("sidePanel").classList.add("closed");
+  document.querySelectorAll("#rail .rb").forEach(b=>b.classList.remove("on"));
+  setTimeout(applyZoom,30);
+}
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;curTab===b.dataset.tab?closePanel():openTab(b.dataset.tab)});
+$("panelClose").onclick=closePanel;
+$("dsnSeg").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sub]");if(!b)return;
+  $("dsnSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  $("subTemplates").style.display=b.dataset.sub==="templates"?"flex":"none";
+  $("subStyles").style.display=b.dataset.sub==="styles"?"flex":"none";
+  if(b.dataset.sub==="styles")renderStyles();
+});
+function renderPChips(){$("pChips").innerHTML=chipsHTML(pChip)}
+$("pChips").addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(b){pChip=b.dataset.chip;renderPChips();renderDesignCards()}});
+$("dSearch").addEventListener("input",renderDesignCards);
+$("dsnGrid").addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(b){applyItem(+b.dataset.item);STATE.noSel=true;syncSelectedInspector();drawCertificate();if(isMobile())closePanel()}});
+
+/* ---------- اسٹائل: رنگ، بارڈر، مہر ---------- */
+const PALS=[["#0f2942","#c59b27","#fffdf7"],["#1e3a8a","#d97706","#f8fafc"],["#064e3b","#ca8a04","#fefce8"],["#7f1d1d","#eab308","#fffbeb"],["#1e1b4b","#d97706","#fffdf9"],["#0f172a","#0284c7","#f0f9ff"],["#0f766e","#b45309","#f0fdfa"],["#4c1d95","#ca8a04","#faf5ff"],["#14532d","#b45309","#fffdf5"],["#111827","#d4af37","#fcfaf2"],["#831843","#d4af37","#fff1f2"],["#0c4a6e","#f59e0b","#ffffff"],["#18181b","#a1a1aa","#fafafa"],["#1d4ed8","#16a34a","#f8fafc"],["#3f2a14","#c8963e","#fbf3e4"],["#312e81","#f472b6","#fdf2f8"]];
+const BORDERS=["royal","modern","islamic","exec","ribbon","polygon","wave","vintage","pillar","minimal"];
+const SEALS=["star","circle","shield","laurel","hex","none"];
+const COL={p:STATE.cPrimary,a:STATE.cAccent};
+function recolor(np,na){
+  STATE.elements.forEach(el=>{
+    const c=String(el.color||"").toLowerCase();
+    if(c===String(COL.p).toLowerCase())el.color=np;else if(c===String(COL.a).toLowerCase())el.color=na;
+  });
+  COL.p=np;COL.a=na;
+}
+function renderPalettes(){$("palGrid").innerHTML=PALS.map((p,i)=>`<button class="pal" type="button" data-pal="${i}"><i style="background:${p[0]}"></i><i style="background:${p[1]}"></i><i style="background:${p[2]}"></i></button>`).join("")}
+$("palGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pal]");if(!b)return;
+  pushUndo();const p=PALS[+b.dataset.pal];
+  recolor(p[0],p[1]);STATE.cPrimary=p[0];STATE.cAccent=p[1];STATE.cBg=p[2];
+  $("cPrimary").value=p[0];$("cAccent").value=p[1];$("cBg").value=p[2];
+  syncSelectedInspector();drawCertificate();renderStyles();
+});
+["cPrimary","cAccent"].forEach(id=>$(id).addEventListener("input",()=>{recolor(STATE.cPrimary,STATE.cAccent);syncSelectedInspector();clearTimeout(renderStyles._t);renderStyles._t=setTimeout(renderStyles,250)}));
+$("cBg").addEventListener("input",()=>{clearTimeout(renderStyles._t);renderStyles._t=setTimeout(renderStyles,250)});
+function borderThumb(b){
+  const sv=STATE.border,o=document.createElement("canvas");o.width=210;o.height=149;
+  const c=o.getContext("2d");c.fillStyle=STATE.cBg;c.fillRect(0,0,o.width,o.height);
+  c.save();c.scale(210/1400,149/990);STATE.border=b;
+  try{drawBorders(c,1400,990)}finally{STATE.border=sv}
+  c.restore();return o.toDataURL("image/png");
+}
+function renderStyles(){
+  if(!$("borderGrid"))return;
+  if(curTab==="design"&&$("subStyles").style.display!=="none"){
+    const nm={royal:"Royal Gold",modern:"Modern Ribbon",islamic:"Ornate Arch",exec:"Executive Bars",ribbon:"Corner Sash",polygon:"Tech Hexagon",wave:"Golden Wave",vintage:"Victorian",pillar:"Royal Pillars",minimal:"VIP Minimal"};
+    $("borderGrid").innerHTML=BORDERS.map((b,i)=>`<button type="button" class="pcard ${STATE.border===b?"on":""}" data-border="${b}"><span class="pthumb"><img src="${borderThumb(b)}" alt=""></span><span class="pname">${i+1}. ${nm[b]}</span></button>`).join("");
+  }
+  const sh=SEALS.map(s=>`<button type="button" class="chip ${STATE.seal===s?"on":""}" data-seal="${s}">${t("s_"+s)}</button>`).join("");
+  $("sealGrid").innerHTML=sh;$("sealGrid2").innerHTML=sh;
+  $("orientLbl").textContent=STATE.land?t("land"):t("port");
+}
+$("borderGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-border]");if(!b)return;
+  pushUndo();$("dBorder").value=b.dataset.border;$("dBorder").dispatchEvent(new Event("input",{bubbles:true}));renderStyles();
+});
+function sealClick(e){
+  const b=e.target.closest("[data-seal]");if(!b)return;
+  pushUndo();$("dSeal").value=b.dataset.seal;$("dSeal").dispatchEvent(new Event("input",{bubbles:true}));
+  if(b.dataset.seal!=="none"){STATE.selType="seal";STATE.selId="seal";syncSelectedInspector();drawCertificate()}
+  renderStyles();
+}
+$("sealGrid").addEventListener("click",sealClick);$("sealGrid2").addEventListener("click",sealClick);
+$("orientBtn").addEventListener("click",()=>{renderStyles();setTimeout(applyZoom,20)});
+
+/* ---------- تحریر شامل کرنا ---------- */
+function addText(text,size,o){
+  o=o||{};pushUndo();
+  const n=STATE.elements.filter(e=>!e.key).length;
+  const id="custom_"+Date.now()+"_"+n;
+  STATE.elements.push({id,key:"",text,x:.5,y:clamp(.5+n*.05,.1,.93),size,font:o.font||"Poppins, sans-serif",color:o.accent?STATE.cAccent:STATE.cPrimary,bold:o.bold!==false,italic:!!o.italic,align:"center"});
+  STATE.selType="el";STATE.selId=id;syncSelectedInspector();drawCertificate();
+  if(!isMobile())setTimeout(()=>{const i=$("selText");i.focus();i.select()},80);
+}
+$("addHeadBtn").onclick=()=>addText(t("newHeading"),56,{font:"Playfair Display, Georgia, serif"});
+$("addSubBtn").onclick=()=>addText(t("newSub"),34,{});
+$("addTxtBtn").onclick=()=>addText(t("newBody"),24,{bold:false});
+const COMBOS=[
+  {a:"Elegant",b:"Serif Display",font:"Playfair Display, Georgia, serif",size:54,italic:true},
+  {a:"Modern",b:"Clean Sans",font:"Poppins, sans-serif",size:40},
+  {a:"Classic",b:"Diploma",font:"Georgia, serif",size:40},
+  {a:"اردو نسخ",b:"Urdu / Arabic",font:"Noto Naskh Arabic, Poppins, sans-serif",size:44},
+  {a:"Accent",b:"Gold line",font:"Poppins, sans-serif",size:28,accent:true},
+  {a:"Small caps",b:"CAPTION",font:"Poppins, sans-serif",size:20,bold:false}
+];
+function renderCombos(){
+  $("combos").innerHTML=COMBOS.map((c,i)=>`<button type="button" class="combo" data-combo="${i}"><b style="font-family:${c.font};${c.italic?"font-style:italic":""}">${esc(c.a)}</b><small>${esc(c.b)}</small></button>`).join("");
+}
+$("combos").addEventListener("click",e=>{const b=e.target.closest("[data-combo]");if(!b)return;const c=COMBOS[+b.dataset.combo];addText(c.a==="Small caps"?"CAPTION TEXT":(/[؀-ۿ]/.test(c.a)?"یہاں اردو لکھیں":c.a+" text"),c.size,c)});
+$("toggleTblTopBtn").addEventListener("click",()=>{$("secTableBuilder").open=true});
+
+/* ---------- سلیکشن کی کانٹیکسٹ بار ---------- */
+const TYPEKEY={el:"typeText",seal:"typeSeal",logo:"typeLogo",photo:"typePhoto",sig:"typeSig",extraImg:"typeImg",table:"typeTable"};
+function updateCtx(){
+  const tg=STATE.noSel?null:getSelectedTarget(),type=tg?tg.type:"none";
+  document.body.classList.toggle("has-sel",!!tg);
+  $("ctxBar").dataset.sel=type;
+  $("ctxBar").querySelectorAll(".cx-grp[data-for]").forEach(g=>g.classList.toggle("show",!!tg&&g.dataset.for.split(" ").includes(type)));
+  $("cxHint").style.display=tg?"none":"flex";
+  $("cxType").textContent=tg?t(TYPEKEY[type]||"typeText"):"";
+  if(!tg)closeAdj();
+}
+(function(){const _s=syncSelectedInspector;syncSelectedInspector=function(){_s();updateCtx()}})();
+(function(){const _g=syncControlsFromState;syncControlsFromState=function(){
+  _g();COL.p=STATE.cPrimary;COL.a=STATE.cAccent;
+  $("orientLbl").textContent=STATE.land?t("land"):t("port");
+  $("zPageLbl").textContent="A4 · "+(STATE.land?t("land"):t("port"));
+  updateUndoUI();
+}})();
+function deselect(){if(STATE.noSel)return;STATE.noSel=true;drawCertificate();syncSelectedInspector()}
+$("cxDone").onclick=deselect;
+function bumpSize(dir){
+  const tg=getSelectedTarget();if(!tg)return;pushUndo();const o=tg.obj;
+  if(tg.type==="el")o.size=clamp((o.size||30)+dir*2,10,160);
+  else if(tg.type==="seal")o.r=clamp((o.r||.068)+dir*.004,.03,.16);
+  else if(tg.type==="table")o.w=clamp((o.w||.72)+dir*.03,.25,.92);
+  else{const r=1+dir*.07;o.w=clamp(o.w*r,.04,.65);o.h=clamp(o.h*r,.04,.65)}
+  syncSelectedInspector();drawCertificate();
+}
+$("cxSizeMinus").onclick=()=>bumpSize(-1);$("cxSizePlus").onclick=()=>bumpSize(1);
+$("cxRowMinus").onclick=()=>$("tblDelRowBtn").click();$("cxRowPlus").onclick=()=>$("tblAddRowBtn").click();
+$("cxColMinus").onclick=()=>$("tblDelColBtn").click();$("cxColPlus").onclick=()=>$("tblAddColBtn").click();
+$("cxTblEdit").onclick=()=>{openTab("elements");$("secTableBuilder").open=true};
+function closeAdj(){$("adjPop").classList.remove("open");$("cxAdjust").classList.remove("on")}
+function closePops(){closeAdj();$("dlMenu").classList.remove("open")}
+$("cxAdjust").onclick=e=>{e.stopPropagation();const o=!$("adjPop").classList.contains("open");closePops();$("adjPop").classList.toggle("open",o);$("cxAdjust").classList.toggle("on",o)};
+$("adjClose").onclick=closeAdj;
+$("topPdfBtn").onclick=e=>{e.stopPropagation();const o=!$("dlMenu").classList.contains("open");closePops();$("dlMenu").classList.toggle("open",o)};
+["dlPdfBtn","dlPngBtn","printBtn"].forEach(id=>$(id).addEventListener("click",()=>$("dlMenu").classList.remove("open")));
+document.addEventListener("pointerdown",e=>{
+  if(!e.target.closest("#dlMenu,#topPdfBtn"))$("dlMenu").classList.remove("open");
+  if(!e.target.closest("#adjPop,#cxAdjust"))closeAdj();
+});
+$("tbSaveBtn").onclick=()=>$("saveRecBtn").click();
+/* پرنٹ: صفحے کا رخ بھی ساتھ بدلے */
+function setPageRule(){let s=document.getElementById("pgStyle");if(!s){s=document.createElement("style");s.id="pgStyle";document.head.appendChild(s)}s.textContent=`@page{size:A4 ${STATE.land?"landscape":"portrait"};margin:0}`}
+["printBtn","topPrintBtn"].forEach(id=>$(id).addEventListener("click",setPageRule,true));
+/* ڈیلیٹ کے بعد کچھ منتخب نہ رہے (کینوا کی طرح) */
+(function(){const _d=deleteSelectedItem;deleteSelectedItem=function(){_d();STATE.noSel=true;drawCertificate();syncSelectedInspector()};
+  $("delElBtn").onclick=$("topDelBtn").onclick=$("delSelInspectorBtn").onclick=()=>deleteSelectedItem()})();
+
+/* ---------- اَن ڈو / ری ڈو ---------- */
+function snapJSON(){
+  return JSON.stringify({modeKey:STATE.modeKey,varIdx:STATE.varIdx,border:STATE.border,seal:STATE.seal,cPrimary:STATE.cPrimary,cAccent:STATE.cAccent,cBg:STATE.cBg,
+    sealText:STATE.sealText,sealPos:STATE.sealPos,logoPos:STATE.logoPos,photoPos:STATE.photoPos,sigPos:STATE.sigPos,table:STATE.table,elements:STATE.elements,land:STATE.land});
+}
+(function(){const _p=pushUndo;pushUndo=function(){_p();STATE.redo=[];updateUndoUI()}})();
+function updateUndoUI(){$("undoBtn").disabled=!STATE.undo.length;$("redoBtn").disabled=!(STATE.redo&&STATE.redo.length)}
+function afterRestore(){STATE.noSel=true;syncControlsFromState();renderDesignCards();renderStyles();renderTableCellGrid();drawCertificate();updateCtx();updateUndoUI()}
+$("undoBtn").onclick=()=>{if(!STATE.undo.length)return;STATE.redo.push(snapJSON());Object.assign(STATE,JSON.parse(STATE.undo.pop()));afterRestore()};
+$("redoBtn").onclick=()=>{if(!STATE.redo.length)return;STATE.undo.push(snapJSON());Object.assign(STATE,JSON.parse(STATE.redo.pop()));afterRestore()};
+
+/* ---------- زوم اور پنچ ---------- */
+const ZOOM={mode:"fit",abs:.5};
+function fitScales(){
+  const st=$("edStage"),cs=getComputedStyle(st),cv=$("certCv");
+  const w=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  return{fit:Math.max(.05,Math.min(w/cv.width,h/cv.height)),width:Math.max(.05,w/cv.width)};
+}
+function curScale(){const f=fitScales();return ZOOM.mode==="fit"?f.fit:ZOOM.mode==="width"?f.width:ZOOM.abs}
+function applyZoom(){
+  if(curView!=="editor")return;
+  const cv=$("certCv"),s=clamp(curScale(),.08,3);
+  cv.style.width=Math.round(cv.width*s)+"px";cv.style.height=Math.round(cv.height*s)+"px";
+  $("zoomRange").value=Math.round(s*100);$("zoomPct").textContent=Math.round(s*100)+"%";
+  $("fitPageBtn").classList.toggle("on",ZOOM.mode==="fit");$("fitWidthBtn").classList.toggle("on",ZOOM.mode==="width");
+}
+function setScale(s,anchor){
+  const st=$("edStage"),old=curScale();ZOOM.mode="custom";ZOOM.abs=clamp(s,.1,2.5);
+  const ax=anchor?anchor.x:st.clientWidth/2,ay=anchor?anchor.y:st.clientHeight/2;
+  const px=st.scrollLeft+ax,py=st.scrollTop+ay;applyZoom();
+  const r=curScale()/old;st.scrollLeft=px*r-ax;st.scrollTop=py*r-ay;
+}
+$("fitPageBtn").onclick=()=>{ZOOM.mode="fit";applyZoom()};
+$("fitWidthBtn").onclick=()=>{ZOOM.mode="width";applyZoom();$("edStage").scrollTop=0};
+$("zoomRange").addEventListener("input",e=>setScale(+e.target.value/100));
+$("zoomIn").onclick=()=>setScale(curScale()*1.15);
+$("zoomOut").onclick=()=>setScale(curScale()/1.15);
+if(window.ResizeObserver)new ResizeObserver(()=>applyZoom()).observe($("edStage"));
+window.addEventListener("resize",applyZoom);
+$("edStage").addEventListener("wheel",e=>{
+  if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();
+  const r=$("edStage").getBoundingClientRect();
+  setScale(curScale()*(e.deltaY<0?1.1:1/1.1),{x:e.clientX-r.left,y:e.clientY-r.top});
+},{passive:false});
+(function(){
+  const cv=$("certCv"),st=$("edStage"),ptrs=new Map();let pinch=null,pinched=false;
+  const two=()=>{const a=[...ptrs.values()];return{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}};
+  cv.addEventListener("pointerdown",e=>{
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size>=2){e.stopImmediatePropagation();const m=two();pinch={d:m.d,s:curScale()};pinched=true;return}
+    pinched=false;
+  },true);
+  cv.addEventListener("pointermove",e=>{
+    if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinched){
+      e.stopImmediatePropagation();
+      if(pinch&&ptrs.size>=2){const m=two();const old=curScale();ZOOM.mode="custom";ZOOM.abs=clamp(pinch.s*m.d/pinch.d,.1,2.5);applyZoom();const r=curScale()/old;
+        st.scrollLeft=(st.scrollLeft+m.x)*r-m.x;st.scrollTop=(st.scrollTop+m.y)*r-m.y}
+    }
+  },true);
+  ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,e=>{ptrs.delete(e.pointerId);if(!ptrs.size){pinch=null;setTimeout(()=>{pinched=false},0)}},true));
+  /* خالی جگہ پر کلک = ڈی سلیکٹ؛ چیز پر کلک (موبائل) = پینل بند */
+  cv.addEventListener("pointerdown",e=>{
+    if(pinched)return;
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;
+    const hit=STATE._bboxes.some(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
+    const ab=STATE.noSel?null:STATE._bboxes.find(b=>b.type===STATE.selType&&b.id===STATE.selId);
+    const corner=ab&&[[ab.x,ab.y],[ab.x+ab.w,ab.y],[ab.x,ab.y+ab.h],[ab.x+ab.w,ab.y+ab.h]].some(([cx,cy])=>Math.abs(x-cx)<=18&&Math.abs(y-cy)<=18);
+    if(!hit&&!corner){STATE.noSel=true;drawCertificate();syncSelectedInspector()}
+    else if(hit&&isMobile()&&curTab)closePanel();
+  });
+  st.addEventListener("pointerdown",e=>{if(e.target===st)deselect()});
+})();
+/* کینوس کا سائز بدلے (افقی/عمودی) تو زوم دوبارہ لگے */
+(function(){const _d=drawCertificate;let lw=0,lh=0;drawCertificate=function(x){_d(x);const cv=$("certCv");if(cv.width!==lw||cv.height!==lh){lw=cv.width;lh=cv.height;applyZoom()}}})();
+
+/* ---------- کی بورڈ شارٹ کٹ ---------- */
+document.addEventListener("keydown",e=>{
+  if(curView!=="editor")return;
+  const tag=(document.activeElement&&document.activeElement.tagName)||"";
+  const typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT";
+  if((e.ctrlKey||e.metaKey)&&!typing){
+    const k=e.key.toLowerCase();
+    if(k==="z"){e.preventDefault();(e.shiftKey?$("redoBtn"):$("undoBtn")).click();return}
+    if(k==="y"){e.preventDefault();$("redoBtn").click();return}
+    if(k==="d"){e.preventDefault();$("dupBtn").click();return}
+  }
+  if(typing)return;
+  if(e.key==="Escape"){closePops();deselect();return}
+  const st=e.shiftKey?.02:.005;
+  if(!STATE.noSel){
+    if(e.key==="ArrowLeft"){e.preventDefault();nudgeSelected(-st,0)}
+    else if(e.key==="ArrowRight"){e.preventDefault();nudgeSelected(st,0)}
+    else if(e.key==="ArrowUp"){e.preventDefault();nudgeSelected(0,-st)}
+    else if(e.key==="ArrowDown"){e.preventDefault();nudgeSelected(0,st)}
+  }
+});
+
+/* ---------- محفوظ فہرست اور رینڈر ---------- */
+loadSavedList=function(){
+  const arr=savedArr();
+  $("savedList").innerHTML=arr.map((r,i)=>`<div class="rec"><b>${esc(r.title)}</b><div class="row"><button class="btn" data-open="${i}" type="button">📂</button><button class="btn danger" data-del="${i}" type="button">🗑</button></div></div>`).join("");
+  renderMine();
+};
+function renderDesignCards(){
+  const q=($("dSearch")?$("dSearch").value:"").trim().toLowerCase();
+  const cur=itemIndex();
+  const list=ITEMS.map((_,i)=>i).filter(i=>matchItem(i,q,pChip));
+  $("dsnGrid").innerHTML=list.map(i=>`<button type="button" class="pcard ${i===cur?"on":""}" data-item="${i}"><span class="pthumb">${thumbHTML(i)}</span><span class="pname">${esc(dName(i))}</span></button>`).join("");
+  $("dsnCountTag").textContent=`#${cur+1} / ${ITEMS.length}`;
+}
+function renderAllUI(){
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  renderGallery();renderPChips();renderPalettes();renderStyles();updateCtx();updatePanelTitle();
+  if(curView==="detail")renderDetail(detIdx);
+}
+
+/* ======================================================================
+   کینوا جیسے اضافی ٹولز: ٹیکسٹ ٹول بار، تصویر ٹول بار، ایفیکٹس، شفافیت، فائل مینو
+   ====================================================================== */
+Object.assign(TXT.ur,{tabBrand:"برانڈ",mFile:"فائل",mResize:"سائز / رخ",mEditing:"ایڈیٹنگ",cxEffects:"ایفیکٹس",cxReplace:"تبدیل",cxFlip:"پلٹیں",cxOpacity:"شفافیت",cxSpacing:"حروف کا فاصلہ",fxNone:"کوئی نہیں",fxShadow:"سایہ",fxGlow:"چمک",fxOutline:"آؤٹ لائن",pt_brand:"برانڈ اور رنگ",cloudOk:"محفوظ ہو گیا",cloudNo:"ابھی محفوظ نہیں — فائل مینو سے محفوظ کریں"});
+Object.assign(TXT.en,{tabBrand:"Brand",mFile:"File",mResize:"Resize",mEditing:"Editing",cxEffects:"Effects",cxReplace:"Replace",cxFlip:"Flip",cxOpacity:"Transparency",cxSpacing:"Letter spacing",fxNone:"None",fxShadow:"Shadow",fxGlow:"Glow",fxOutline:"Outline",pt_brand:"Brand & colours",cloudOk:"Saved",cloudNo:"Not saved yet — use File > Save"});
+
+function dImg(ctx,im,x,y,w,h,o){
+  ctx.save();ctx.globalAlpha=(o&&o.op!=null)?o.op:1;
+  if(o&&o.flip){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h)}else ctx.drawImage(im,x,y,w,h);
+  ctx.restore();
+}
+function curTgt(){return STATE.noSel?null:getSelectedTarget()}
+function curEl(){const g=curTgt();return g&&g.type==="el"?g.obj:null}
+
+/* برانڈ ٹیب = اسٹائل (رنگ، بارڈر) */
+$("rail").addEventListener("click",e=>{
+  const b=e.target.closest('.rb[data-tab="brand"]');if(!b)return;
+  e.stopImmediatePropagation();
+  if(curTab==="design"&&$("subStyles").style.display!=="none"){closePanel();return}
+  openTab("design");$("dsnSeg").querySelector('[data-sub="styles"]').click();
+  document.querySelectorAll("#rail .rb").forEach(x=>x.classList.toggle("on",x===b));
+},true);
+
+/* ٹیکسٹ ٹول بار */
+[["uBtn","u"],["sBtn","st"],["caseBtn","caps"]].forEach(([id,k])=>{
+  $(id).onclick=()=>{const o=curEl();if(!o)return;pushUndo();o[k]=!o[k];drawCertificate();updateCtx2()};
+});
+$("cxFlip").onclick=()=>{const g=curTgt();if(!g)return;pushUndo();g.obj.flip=!g.obj.flip;drawCertificate();updateCtx2()};
+const repIn=document.createElement("input");repIn.type="file";repIn.accept="image/*";repIn.hidden=true;document.body.appendChild(repIn);
+$("cxReplace").onclick=()=>{
+  const g=curTgt();if(!g)return;
+  if(g.type==="logo")$("upLogo").click();else if(g.type==="photo")$("upPhoto").click();else if(g.type==="sig")$("upSig").click();
+  else if(g.type==="extraImg"){repIn._ex=g.obj;repIn.click()}
+};
+repIn.onchange=()=>{
+  const f=repIn.files[0];if(!f||!repIn._ex)return;const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{pushUndo();repIn._ex.img=im;drawCertificate();repIn.value=""};im.src=fr.result};fr.readAsDataURL(f);
+};
+
+/* ایفیکٹس / شفافیت */
+function syncFx(){
+  const g=curTgt();if(!g)return;const o=g.obj;
+  $("fxPop").classList.toggle("img",g.type!=="el");
+  $("fxOp").value=Math.round((o.op==null?1:o.op)*100);$("fxOpV").textContent=$("fxOp").value;
+  if(g.type==="el"){
+    $("fxLs").value=o.ls||0;$("fxLsV").textContent=o.ls||0;
+    $("fxGrid").querySelectorAll(".fx-b").forEach(b=>b.classList.toggle("on",(b.dataset.fx||"")===(o.fx||"")));
+  }
+}
+function openFx(){
+  if(!curTgt())return;const o=!$("fxPop").classList.contains("open");
+  closePops();if(o){$("fxPop").classList.add("open");syncFx()}
+}
+(function(){const _c=closePops;closePops=function(){_c();$("fxPop").classList.remove("open");$("fileMenu").classList.remove("open")}})();
+$("cxFx").onclick=e=>{e.stopPropagation();openFx()};
+$("cxOp").onclick=e=>{e.stopPropagation();openFx()};
+$("fxClose").onclick=()=>$("fxPop").classList.remove("open");
+$("fxGrid").addEventListener("click",e=>{const b=e.target.closest(".fx-b");const o=curEl();if(!b||!o)return;pushUndo();o.fx=b.dataset.fx;drawCertificate();syncFx()});
+["fxLs","fxOp"].forEach(id=>{
+  $(id).addEventListener("pointerdown",()=>{if(curTgt())pushUndo()});
+  $(id).addEventListener("input",()=>{
+    const g=curTgt();if(!g)return;const v=+$(id).value;
+    if(id==="fxLs"){g.obj.ls=v;$("fxLsV").textContent=v}else{g.obj.op=v/100;$("fxOpV").textContent=v}
+    drawCertificate();
+  });
+});
+document.addEventListener("pointerdown",e=>{
+  if(!e.target.closest("#fxPop,#cxFx,#cxOp"))$("fxPop").classList.remove("open");
+  if(!e.target.closest("#fileMenu,#fileBtn"))$("fileMenu").classList.remove("open");
+});
+
+/* اوپر کی پٹی: فائل / سائز */
+$("fileBtn").onclick=e=>{e.stopPropagation();const o=!$("fileMenu").classList.contains("open");closePops();$("fileMenu").classList.toggle("open",o)};
+[["fmSave","tbSaveBtn"],["fmPdf","dlPdfBtn"],["fmPng","dlPngBtn"],["fmPrint","printBtn"]].forEach(([a,b])=>$(a).onclick=()=>{$("fileMenu").classList.remove("open");$(b).click()});
+$("fmBlank").onclick=()=>{$("fileMenu").classList.remove("open");$("gBlankBtn").click()};
+$("resizeBtn").onclick=()=>{$("orientBtn").click();toast((STATE.land?t("land"):t("port")))};
+
+/* کلاؤڈ نشان: محفوظ / غیر محفوظ */
+let isSaved=false;
+function setSaved(v){isSaved=v;const c=$("cloudTag");c.style.opacity=v?"1":".4";c.title=t(v?"cloudOk":"cloudNo")}
+setSaved(false);
+$("tbSaveBtn").addEventListener("click",()=>setTimeout(()=>setSaved(true),50));
+(function(){const _p=pushUndo;pushUndo=function(){_p();if(isSaved)setSaved(false)}})();
+
+/* نیچے کی پٹی */
+$("zGridBtn").onclick=()=>$("eBackBtn").click();
+$("zFsBtn").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+
+/* حالت کے مطابق بٹن اور فلوٹنگ مینی بار */
+function updateCtx2(){
+  const g=curTgt();
+  const o=g?g.obj:null,isEl=g&&g.type==="el",isImg=g&&["logo","photo","sig","extraImg"].includes(g.type);
+  if(isEl){
+    $("uBtn").classList.toggle("on",!!o.u);$("sBtn").classList.toggle("on",!!o.st);$("caseBtn").classList.toggle("on",!!o.caps);
+    $("cxFx").classList.toggle("on",!!o.fx);
+  }
+  if(isImg)$("cxFlip").classList.toggle("on",!!o.flip);
+  $("cxOp").style.display=(isEl||isImg)?"":"none";
+  if(g){
+    $("cxSizeNum").textContent=isEl?Math.round(o.size):g.type==="seal"?Math.round((o.r||.068)*1000):Math.round((o.w||0)*100);
+  }
+  posMini();
+}
+function posMini(){
+  const m=$("miniBar"),g=curTgt();
+  if(!g||isMobile()||curView!=="editor"){m.classList.remove("show");return}
+  const bb=STATE._bboxes.find(b=>b.type===STATE.selType&&b.id===STATE.selId);
+  if(!bb){m.classList.remove("show");return}
+  const cv=$("certCv"),r=cv.getBoundingClientRect(),k=r.width/cv.width,sr=$("edStage").getBoundingClientRect();
+  m.classList.add("show");
+  let x=r.left+(bb.x+bb.w/2)*k-m.offsetWidth/2,y=r.top+bb.y*k-m.offsetHeight-8;
+  if(y<sr.top+4)y=r.top+(bb.y+bb.h)*k+8;
+  if(y>sr.bottom-m.offsetHeight-4||y<sr.top-2){m.classList.remove("show");return}
+  x=clamp(x,sr.left+4,sr.right-m.offsetWidth-4);
+  m.style.left=x+"px";m.style.top=y+"px";
+}
+(function(){const _u=updateCtx;updateCtx=function(){_u();updateCtx2()}})();
+(function(){const _d=drawCertificate;drawCertificate=function(a){const r=_d(a);posMini();return r}})();
+(function(){const _z=applyZoom;applyZoom=function(){_z();posMini()}})();
+$("edStage").addEventListener("scroll",posMini);window.addEventListener("resize",posMini);
+$("mbDup").onclick=()=>$("dupBtn").click();
+$("mbDel").onclick=()=>$("delElBtn").click();
+$("mbMore").onclick=e=>{e.stopPropagation();$("cxAdjust").click()};
+
+/* ======================================================================
+   ٹیبل ٹیب: ٹیبل شامل کریں، اسٹائل، رنگ، سائز، جگہ، سیل ایڈیٹ
+   ====================================================================== */
+Object.assign(TXT.ur,{tabTable:"ٹیبل",pt_table:"ٹیبل",tbAdd:"ٹیبل شامل کریں",tbAddedHint:"ٹیبل شامل ہو گیا — اسے کھینچ کر کہیں بھی رکھیں، سیل پر ڈبل کلک کر کے لکھیں",tbQuick:"فوری سائز (قطاریں × کالم)",tbStyles:"ٹیبل اسٹائل",tbSizes:"سائز اور لکیریں",tbFs:"تحریر کا سائز",tbRh:"قطار کی اونچائی",tbW:"ٹیبل کی چوڑائی",tbOp:"قطاروں کی شفافیت",tbBw:"لکیر کی موٹائی",tbColors:"ٹیبل کے رنگ",tbCHdr:"ہیڈر",tbCHdrT:"ہیڈر تحریر",tbCR1:"قطار 1",tbCR2:"قطار 2",tbCRT:"قطار تحریر",tbCBd:"لکیر",tbAlign:"تحریر کی سمت",tbBold:"موٹی تحریر",tbPlace:"صفحے پر جگہ",tbCells:"خانے ایڈٹ کریں",tbDel:"ٹیبل ہٹائیں",tbStClassic:"کلاسک",tbStGold:"سنہری",tbStMin:"سادہ",tbStBold:"موٹی لکیر",tbStSoft:"نرم",tbStDark:"گہرا",tbNone:"پہلے ٹیبل شامل کریں"});
+Object.assign(TXT.en,{tabTable:"Table",pt_table:"Table",tbAdd:"Add table",tbAddedHint:"Table added — drag it anywhere, double-click a cell to type",tbQuick:"Quick size (rows × columns)",tbStyles:"Table styles",tbSizes:"Size & lines",tbFs:"Text size",tbRh:"Row height",tbW:"Table width",tbOp:"Row transparency",tbBw:"Line thickness",tbColors:"Table colours",tbCHdr:"Header",tbCHdrT:"Header text",tbCR1:"Row 1",tbCR2:"Row 2",tbCRT:"Row text",tbCBd:"Lines",tbAlign:"Text align",tbBold:"Bold text",tbPlace:"Place on page",tbCells:"Edit cells",tbDel:"Remove table",tbStClassic:"Classic",tbStGold:"Gold",tbStMin:"Minimal",tbStBold:"Bold lines",tbStSoft:"Soft",tbStDark:"Dark",tbNone:"Add a table first"});
+
+const TB_STYLES=[
+  ["classic","tbStClassic",{hdrBg:null,hdrBg2:null,hdrTx:null,rowBg1:null,rowBg2:null,rowTx:null,bdC:null,bdW:null,op:null}],
+  ["gold","tbStGold",{hdrBg:"#c59b27",hdrBg2:"#e7c766",hdrTx:"#1f1500",rowBg1:"#fffaf0",rowBg2:"#f8ecd0",rowTx:"#3b2a05",bdC:"#c59b27",bdW:1.5,op:1}],
+  ["min","tbStMin",{hdrBg:"#ffffff",hdrBg2:"#f1f5f9",hdrTx:"#0f172a",rowBg1:"#ffffff",rowBg2:"#ffffff",rowTx:"#1e293b",bdC:"#94a3b8",bdW:1,op:.0}],
+  ["bold","tbStBold",{hdrBg:"#111827",hdrBg2:"#374151",hdrTx:"#ffffff",rowBg1:"#ffffff",rowBg2:"#ffffff",rowTx:"#111827",bdC:"#111827",bdW:3,op:1}],
+  ["soft","tbStSoft",{hdrBg:"#dbeafe",hdrBg2:"#e0e7ff",hdrTx:"#1e3a8a",rowBg1:"#f8fafc",rowBg2:"#eff6ff",rowTx:"#1e293b",bdC:"#bfdbfe",bdW:1.5,op:1}],
+  ["dark","tbStDark",{hdrBg:"#0f172a",hdrBg2:"#1e293b",hdrTx:"#fde68a",rowBg1:"#1e293b",rowBg2:"#334155",rowTx:"#f1f5f9",bdC:"#475569",bdW:1.2,op:1}]
+];
+let tbGate=0;
+function tbUndoOnce(){if(!tbGate){pushUndo();tbGate=1;setTimeout(()=>tbGate=0,700)}}
+function tbRedraw(){STATE.table.show=true;drawCertificate();syncSelectedInspector()}
+function syncTbPane(){
+  const tb=STATE.table,o=tbOpt(tb);
+  $("tbFs").value=tb.fontSize||18;$("tbFsV").textContent=tb.fontSize||18;
+  $("tbRh").value=tb.rowH||34;$("tbRhV").textContent=tb.rowH||34;
+  $("tbW").value=Math.round(tb.w*100);$("tbWV").textContent=Math.round(tb.w*100);
+  $("tbOp").value=Math.round(o.op*100);$("tbOpV").textContent=Math.round(o.op*100);
+  $("tbBw").value=o.bw;$("tbBwV").textContent=o.bw;
+  const col={hdrBg:o.hdrBg,hdrTx:o.hdrTx,rowBg1:o.rowBg1,rowBg2:o.rowBg2,rowTx:o.rowTx,bdC:o.bd};
+  document.querySelectorAll("[data-tbc]").forEach(i=>i.value=col[i.dataset.tbc]);
+  document.querySelectorAll("[data-tba]").forEach(b=>b.classList.toggle("on",b.dataset.tba===o.al));
+  $("tbBold").checked=o.bold;
+  $("tbAddBtn").style.display=tb.show?"none":"";
+  $("tbDelBtn").style.display=tb.show?"":"none";
+  $("tbCtrls").classList.toggle("dim",!tb.show);
+}
+(function(){const _r=renderTableCellGrid;renderTableCellGrid=function(){_r();syncTbPane()}})();
+function tbSelect(){STATE.noSel=false;STATE.selType="table";STATE.selId="table";}
+$("tbAddBtn").onclick=()=>{
+  pushUndo();STATE.table.show=true;
+  if(STATE.table.y<.3||STATE.table.y>.9)STATE.table.y=.62;
+  tbSelect();renderTableCellGrid();syncSelectedInspector();drawCertificate();toast(t("tbAddedHint"));
+};
+$("tbDelBtn").onclick=()=>{pushUndo();STATE.table.show=false;STATE.noSel=true;renderTableCellGrid();syncSelectedInspector();drawCertificate()};
+$("tbQuick").addEventListener("click",e=>{
+  const b=e.target.closest("[data-dim]");if(!b)return;
+  const [r,c]=b.dataset.dim.split("x").map(Number);pushUndo();
+  Object.assign(STATE.table,{rowCount:r,colCount:c,show:true});tbSelect();renderTableCellGrid();syncSelectedInspector();drawCertificate();
+});
+function renderTbStyles(){
+  $("tbStyleGrid").innerHTML=TB_STYLES.map(([k,key])=>`<button type="button" class="chip" data-tbst="${k}">${t(key)}</button>`).join("");
+}
+$("tbStyleGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tbst]");if(!b)return;
+  const st=TB_STYLES.find(s=>s[0]===b.dataset.tbst);pushUndo();
+  Object.assign(STATE.table,st[2]);tbSelect();tbRedraw();syncTbPane();
+});
+[["tbFs","fontSize",1],["tbRh","rowH",1],["tbW","w",.01],["tbOp","op",.01],["tbBw","bdW",1]].forEach(([id,k,m])=>{
+  $(id).addEventListener("input",()=>{tbUndoOnce();STATE.table[k]=+$(id).value*m;$(id+"V").textContent=$(id).value;tbSelect();tbRedraw()});
+});
+document.querySelectorAll("[data-tbc]").forEach(i=>i.addEventListener("input",()=>{tbUndoOnce();STATE.table[i.dataset.tbc]=i.value;tbSelect();tbRedraw()}));
+document.querySelectorAll("[data-tba]").forEach(b=>b.onclick=()=>{pushUndo();STATE.table.al=b.dataset.tba;tbRedraw();syncTbPane()});
+$("tbBold").onchange=()=>{pushUndo();STATE.table.bold=$("tbBold").checked;tbRedraw()};
+document.querySelectorAll("[data-tbp]").forEach(b=>b.onclick=()=>{
+  const tb=STATE.table,[px,py]=b.dataset.tbp.split(",");pushUndo();
+  const hw=tb.w/2+.03;
+  if(px==="l")tb.x=hw;else if(px==="c")tb.x=.5;else if(px==="r")tb.x=1-hw;
+  const hh=((tb.hdrCount+tb.rowCount)*(tb.rowH||34))/(STATE.land?990:1400)/2+.03;
+  if(py==="t")tb.y=Math.max(hh,.3);else if(py==="m")tb.y=.55;else if(py==="b")tb.y=Math.min(1-hh,.7);
+  tbSelect();tbRedraw();
+});
+$("cxTblEdit").onclick=()=>openTab("table");
+$("elTblGo").onclick=()=>openTab("table");
+(function(){const _o=openTab;openTab=function(n){_o(n);if(n==="table"){renderTbStyles();syncTbPane();$("secTableBuilder").open=true}}})();
+renderTbStyles();
+
+/* ---- ڈبل کلک سے سیل میں سیدھا لکھیں ---- */
+const cellIn=document.createElement("input");cellIn.type="text";cellIn.className="cell-in";cellIn.dir="auto";cellIn.style.display="none";document.body.appendChild(cellIn);
+let cellRef=null;
+function closeCell(){cellIn.style.display="none";cellRef=null}
+function cellAt(clientX,clientY){
+  const tb=STATE.table;if(!tb.show)return null;
+  const cv=$("certCv"),r=cv.getBoundingClientRect(),k=cv.width/r.width;
+  const px=(clientX-r.left)*k,py=(clientY-r.top)*k,g=tbGeom(cv.width,cv.height);
+  if(px<g.x0||px>g.x0+g.tw||py<g.y0||py>g.y0+g.th)return null;
+  const c=Math.min(g.cols-1,Math.floor((px-g.x0)/g.cw)),ri=Math.min(tb.hdrCount+tb.rowCount-1,Math.floor((py-g.y0)/g.rh));
+  return{c,ri,g,k:1/k,left:r.left+(g.x0+c*g.cw)/k,top:r.top+(g.y0+ri*g.rh)/k,w:g.cw/k,h:g.rh/k};
+}
+function openCell(clientX,clientY){
+  const h=cellAt(clientX,clientY);if(!h)return;
+  const tb=STATE.table,isH=h.ri<tb.hdrCount;
+  cellRef={h:isH,ri:isH?h.ri:h.ri-tb.hdrCount,c:h.c};
+  cellIn.value=(isH?tb.headers[cellRef.ri]:tb.rows[cellRef.ri])[h.c]||"";
+  Object.assign(cellIn.style,{display:"block",left:h.left+"px",top:h.top+"px",width:Math.max(70,h.w)+"px",height:Math.max(28,h.h)+"px",fontSize:Math.max(12,(tb.fontSize||18)*h.k)+"px"});
+  cellIn.focus();cellIn.select();
+}
+cellIn.addEventListener("input",()=>{
+  if(!cellRef)return;const tb=STATE.table;
+  (cellRef.h?tb.headers[cellRef.ri]:tb.rows[cellRef.ri])[cellRef.c]=cellIn.value;
+  drawCertificate();if(curTab==="table")renderTableCellGrid();
+});
+cellIn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();closeCell()}});
+cellIn.addEventListener("blur",closeCell);
+$("certCv").addEventListener("dblclick",e=>openCell(e.clientX,e.clientY));
+let lastTap={t:0,x:0,y:0};
+$("certCv").addEventListener("pointerup",e=>{
+  if(e.pointerType!=="touch")return;const n=Date.now();
+  if(n-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<20){openCell(e.clientX,e.clientY);lastTap.t=0}else lastTap={t:n,x:e.clientX,y:e.clientY};
+});
+
+applyLang();
+loadVariant(0,false);
+STATE.noSel=true;syncSelectedInspector();
+loadSavedList();
+try{history.replaceState({v:"gallery"},"","#gallery")}catch(e){}
+showView("gallery");
+document.fonts&&document.fonts.ready.then(()=>drawCertificate());
+loadFontsFirst().then(buildThumbs);
+document.fonts&&document.fonts.ready.then(()=>drawCertificate());
+</script>
+</body>
+</html>
